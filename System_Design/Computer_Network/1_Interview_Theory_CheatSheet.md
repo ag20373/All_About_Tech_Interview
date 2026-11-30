@@ -211,3 +211,181 @@
 	- Example: Manager apne Register mein likh leta hai ki Table No. 5 tumhe de di gayi hai aur tumhe confirmation de deta hai: "Done! Table No. 5 ab tumhari hai."
 
 
+## Q18 :
+## Q19 :
+
+# TCP And UDP 
+## Q1. What is TCP?
+-- Jab bi Internet pe Koi Important Citical Data Send Krna hota haii.
+-- Jaise : BankTranscation , Email , File Download 
+-- Tho Hum ko 100% Gurentee Chiya hota hai ki
+	- Data Beech Pe Krab na Ho 
+	- Gayab na ho 
+	- Ek Proper Sequence pe Data mantained reha.
+-- TCP Transmission Control Protocol 
+	- internet ka wahi bharosemand (reliable) rulebook hai jo data ko surakshit aur sahi sequence mein pahunchane ki zimmedari leta hai.
+	- TCP Transport layer (Layer 4) par kaam karta hai.
+	- yeh ek connection Oriented aur Reliable Protocol hai
+	- HTTP , HTTPS , FTP , SMPT/Email Sab is ko hi use krta ha. 
+
+## Q2. How Does TCP Provide reliable Communcation(5 Pillars of TCP Reliability) ?
+-- 5 Core Mechanisms
+1. 3-Way Handshake (Connection Establishment) :  Data bhejne se pehle Sender aur Receiver ke beech ek reliable connection banta hai:
+	-- SYN (Synchronize) : Client server ko kehta hai, "Kya hum connect kar sakte hain?"
+	-- SYN-ACK (Synchronize-Acknowledge): Server KEtha hai , "Haam nain rEady hu , Kya Tum bhi ready ho?"
+	-- ACK (Acknowledge): Client kehta hai, "Haan, ab data bhejna shuru karte hain!"
+2. Sequencing (Packet Numbering): 
+	-- TCP bade data ko chhote Segments/Packets mein todta hai
+	-- har packet ko ek Sequence Number deta hai (Seq 1, Seq 2, Seq 3)
+	-- Agar packets alag-alag raston se aage-peeche pahunchein, toh receiver unhe sequence number ke hisaab se wapas sahi order mein jod leta hai.
+3. Acknowledgements (ACK) & Retransmission:
+	-- Har packet milne par receiver ek ACK signal wapas bhejta hai.
+	-- Agar sender ko ek fix time (Timeout) ke andar ACK nahi milta, toh TCP samajh jata hai ki packet raste mein drop/lose ho gaya hai, aur wo us packet ko dobara bhejta (Retransmit) hai.
+4. Error Detection (Checksum): Har TCP segment mein ek mathematical code (Checksum) hota hai. Receiver data milne par check karta hai ki raste mein data corrupt toh nahi hua. Agar corrupt hai, toh packet drop karke dobara mangwa liya jata hai.
+5. Flow Control & Congestion Control:
+	- Flow Control (Windowing): Agar receiver slow hai (jaise purana phone) aur sender fast (superfast server), toh TCP data bhejne ki speed kam kar deta hai taaki receiver ka buffer overflow na ho.
+	- Congestion Control: Agar internet network mein traffic jam hai, toh TCP sending speed adjust karke packet loss rokta hai.
+
+## Q3. What is UDP ? 
+-- Internet pe Har Kam mein 100% accuracy aur confimration zaroori nahi hota .
+-- Kahi Barr Speed(tezi) sabse zyada zaroori hoti hai. 
+-- UDP (Use Datagram Protocol)
+	-- Light weight And Super fast Protocol hai.
+	-- Jo Bina kisi connection setup ya delivery receipt ke seedha dta fire karta rehta hai. 
+	-- Isme agar 1–2 packets raste mein gir bhi jayein, toh bhi yeh rukta nahi aur na hi unhe dobara bhejta hai—bas live flow chalata rehta hai.
+	-- ConnectionLess And Unreliable Protocol
+	-- Header Size : 8 Bytes Compare to TCP which is 20 - 60 Bytes
+	-- No Handshake and No retransmission.
+	-- UDP data ko chhote tukdon (Datagrams) mein tod kar seedha destination IP aur Port par bhej deta hai. Na yeh 3-way handshake karta hai, na ACK ka wait karta hai, aur na hi lost packets ko dobara bhejta hai.
+
+## Q4 : When should we use UDP?
+-- Live Video/Audio Calls & Streaming:
+-- Online Multiplayer Gaming
+-- Stock Market LTP BroadCasting.
+
+## Q5 : Difference In TCP And UDP ? 
+-- Connection Set UP :
+	- TCP : Connection-Oriented  ,Data bhejne se pehle client aur server ke beech 3-Way Handshake (SYN, SYN-ACK, ACK) hota hai.
+	- UDP : eh Connectionless hai. Bina kisi handshake ke seedha data (Datagrams) bhejna shuru kar deta hai.
+-- Reliability & Data Recovery
+	- TCP: Har packet ka Sequence Number hota hai aur receiver se Acknowledgement (ACK) aata hai. Agar packet kho jaye, toh TCP use Retransmit karta hai.
+	- UDP: Na koi sequence number, na koi ACK, aur na hi retransmission. Lost packets hamesha ke liye drop ho jate hain.
+-- Speed and Overhead
+	- TCP : Header size 20–60 Bytes ka hota hai + handshake + ACK ka wait = Thoda slow (High Latency).
+	- UDP : Header size sirf 8 Bytes ka hota hai = Bahut fast (Low Latency).
+-- Real World Protocol 
+	- TCP : Web Browsing (HTTP/HTTPS), Email (SMTP/IMAP), File Transfer (FTP), SSH.
+	- UDP : Video/Voice Calls (Zoom, VoIP), Live Streaming, Online Gaming, DNS, DHCP.
+
+## Q6 : TCP Three Way HandShake?
+-- Purpose :
+	- Jab do computers internet par TCP ke zariye koi zaroori data bhejna chahte hain
+	- toh data bhejne se pehle unhe pakka karna hota hai ki dono taraf ke devices active hain ya nai
+	- Is liya TCP three way handshake Concept Use Krta ha
+-- Concept :
+	- Step 1 : SYN (Synchronize) (Syn : 100)
+		- Client -> Server: Client ek packet bhejta hai jisme SYN flag 1 set hota hai aur ek random Initial Sequence Number (ISN) hota hai (maan lo Seq = 100). 
+		- Matlab : Client server ko bol raha hai, "Main connection start karna chahta hoon aur mere packets 100 number se shuru honge.
+	- Step 2 : SYN-ACK (Synchronize + Acknowledge) (Syn : 300 , Ack : 101)
+		- Server -> Client : Server request accept karta hai aur ek packet wapas bhejta hai jisme SYN aur ACK dono flags 1 hote hain.
+		- Server Ack = 101 (Client ka Seq + 1) bhejta hai yeh batane ke liye ki "Mujhe tumhara 100 wala packet mil gaya hai, ab 101 bhejna."
+		- Saath hi server apna khud ka Sequence Number (Seq = 300) bhejta hai.
+	- Step 3 : ACK (Acknowledge) (Ack : 301)
+		- Client -> Server: Client server ke SYN-ACK ko confirm karne ke liye ek final packet bhejta hai jisme ACK flag 1 hota hai aur Ack = 301 (Server ka Seq + 1) hota hai.
+		- Result: Connection ESTABLISHED ho jata hai! Ab dono taraf se reliable data transfer (HTTP/HTTPS request) shuru ho sakta hai.
+
+## Q7 : Why Does TCP Required Three-Way Handshake? 
+1. TCP is Full Duplex Protocol (dono taraf se ek saath data ja aur aa sakta hai)
+	- (SYN): Confirm karta hai ki Client data bhej sakta hai Server.
+	- (SYN-ACK): Confirm karta hai ki Server data receive kar sakta hai aur wapas bhej bhi sakta hai (Client receive kar sakta hai).
+	- (ACK) : Server Ko Confirm krna ki Client Data Recieve bi kr skta ha
+2. Initial Sequence Numbers (ISN) Synchronize Karna
+	- TCP data packets ko order mein rakhne ke liye sequence numbers use karta hai
+	- 3-Way Handshake ke dauran Client aur Server apne-apne starting random Initial Sequence Numbers (ISN) exchange aur sync karte hain (Seq = 100, Seq = 300), taaki aage aane wale packets ka track rakha ja sake.
+3. Purane Duplicate SYN Packets (Delayed Packets) se Bachna: Maan lo network slow hone ki wajah se Client ka koi purana SYN packet 10 second der se Server par pahuncha, jabki Client wo connection kab ka band kar chuka tha.
+	- Agar sirf 2-Way Handshake hota, toh Server us purane SYN par turant connection khol kar apni memory/resources waste karne lagta.
+	- 3-Way Handshake mein: Server jab SYN-ACK bhejta hai, toh Client dekhta hai ki "Maine toh yeh request abhi bheji hi nahi!" aur Client ACK ki jagah RST (Reset) bhej kar us fake/purane connection ko turant band kar deta hai.
+
+## Q8 : Explain the TCP Four Way Connection Termnation.
+-- Jab do computers ke beech TCP connection ban jata hai, toh wo Full-Duplex hota hai—yani dono taraf se data aa aur ja sakta hai. 
+-- Connection ko cleanly band karne ke liye aisa nahi ho sakta ki ek side achanak taar kaat de, kyunki ho sakta hai doosri side abhi bhi kuch zaroori data bhej rahi ho! Isliye dono sides ko alag-alag ijazat lekar apna-apna connection band karna padta hai,
+-- Isi ko TCP Four-Way Connection Termination Ki HElp se Kra Jata ha
+-- Step 1 : FIN (Client -> Server)
+	- Jab Client ka saara data bhejna khatam ho jata hai, toh wo ek segment bhejta hai jisme FIN = 1 flag set hota hai (Seq = u).
+	- Client FIN_WAIT_1 state mein chala jata hai.
+	- Eg : (FIN - Tumne apni baat khatam ki): Tum kehte ho: "Bhai, meri taraf se saari baat khatam ho gayi hai, main ab kuch aur nahi bolunga."
+-- Step 2 : ACK (Server -> Client)
+	- Server ko FIN milta hai aur wo turant ek ACK (Ack = u + 1) wapas bhejta hai yeh batane ke liye ki "Mujhe pata chal gaya ki tumne bhejna band kar diya hai."
+	- Ab Client se Server ka rasta band (Half-Closed) ho gaya hai. Client FIN_WAIT_2 state mein wait karta hai, par Server abhi bhi apna bacha hua data Client ko bhej sakta hai.
+	- Eg : (ACK - Dost ne suna): Dost kehta hai: "Theek hai bhai, samajh gaya ki tumhari baat khatam ho gayi. Bas 2 second ruko, main apna aakhri point bol doon." (Yahan tumhari side band ho gayi, par dost abhi bhi bol sakta hai).
+-- Step 3: FIN (Server -> Client)
+	- Jab Server ka bhi bacha hua data bhejna poora ho jata hai, toh Server apni taraf se FIN = 1 (Seq = w) bhejta hai.
+	- Server LAST_ACK state mein chala jata hai.
+	- Eg : (FIN - Dost ne bhi apni baat khatam ki): 2 second baad dost kehta hai: "Haan, ab meri taraf se bhi baat poori ho gayi hai!"
+-- Step 4 : ACK (Client -> Server)
+	- Client is FIN ko receive karke final ACK (Ack = w + 1) bhejta hai.
+	- Server ACK milte hi connection CLOSED kar deta hai.
+	- Client TIME_WAIT state mein 2 MSL (Maximum Segment Lifetime, ~30–120 seconds) rukta hai taaki agar final ACK raste mein kho jaye toh wo dobara bhej sake, aur phir CLOSED ho jata hai.
+
+## Q9 : What are SYN, ACK, FIN and RST flags?
+-- Har TCP packet ke header mein 6 se 9 Control Flag bits hote hain (har flag ya toh 1 = Active/ON hota hai, ya 0 = Inactive/OFF):
+1. SYN (Synchronize Flag)
+	- Kaam: Naya TCP connection shuru (initiate) karne ke liye use hota hai.
+	- Technical Role: Yeh dono devices ke Initial Sequence Numbers (ISN) ko synchronize karta hai. Yeh sirf 3-Way Handshake ke pehle aur doosre packet (SYN aur SYN-ACK) mein 1 hota hai.
+2. ACK (Acknowledgement Flag):
+	- Kaam: Yeh confirm karta hai ki pichla bheja gaya packet successfully receive ho gaya hai.
+	- Technical Role: Jab ACK = 1 hota hai, toh packet ke andar Acknowledgement Number valid hota hai (jo batata hai ki receiver ab agla kaunsa byte number expect kar raha hai). Pehele SYN packet ko chhod kar lagbhag har packet mein ACK = 1 hota hai.
+3. FIN (Finish Flag):
+	- Kaam: Connection ko gracefully (tamiz se / cleanly) band karne ke liye use hota hai.
+	- Technical Role: Sender batata hai ki "Meri taraf se saara data bhejna poora ho gaya hai, ab main apni stream band kar raha hoon." Yeh 4-Way Connection Termination mein use hota hai.
+4. RST (Reset Flag):
+	- Kaam: Connection ko turant aur forcefully (abruptly) todne ke liye use hota hai.
+	- Technical Role: Jab koi unexpected error aaye, koi band (closed) port par request bheje, ya firewall/server kisi suspicious connection ko block kare, toh RST = 1 bheja jata hai. Isme 4-way handshake ka wait nahi hota—connection seedha kill ho jata hai.
+
+## Q10 : What are Sequence Numbers and Acknowledgment Numbers?
+-- Jab internet par koi badi file ya message bheja jata hai, toh wo ek saath nahi jata—balki chhote-chhote tukdon (Packets/Segments) mein toot kar alag-alag raston se travel karta hai.
+-- Raste mein yeh tukde aage-peeche ho sakte hain ya koi tukda kho sakta hai.
+-- In tukdon ko sahi order mein wapas jodne aur kaunsa tukda mil chuka hai iska hisaab rakhne ke liye TCP do numbers use karta hai: Sequence Number aur Acknowledgment Number.
+-- Sequence Number (Seq - 32-bit field):
+	- Yeh batata hai ki is TCP segment ke andar bheje ja rahe data ka pehla (first) byte number kya hai.
+	- Maan lo Client ko 300 Bytes ka data bhejna hai (100 bytes per packet), aur starting sequence number 1 hai:
+		- Packet 1: Seq = 1 (Carries Bytes 1 to 100).
+		- Packet 2: Seq = 101 (Carries Bytes 101 to 200).
+		- Packet 3: Seq = 201 (Carries Bytes 201 to 300).
+	- Benefit: Receiver in sequence numbers ko dekh kar out-of-order packets ko reassemble karta hai aur duplicate packets ko pehchan kar drop kar deta hai.
+-- Acknowledgment Number (Ack - 32-bit field):
+	- Yeh receiver ke dwara bheja gaya wo number hai jo batata hai ki "Main is byte number tak ka saara data receive kar chuka hoon, aur ab mujhe agla yeh byte number chahiye."
+	- Formula: Ack Number = Last Received Byte Number + 1 (ya Received Seq + Data Length).
+	- Example: Jab Server ko Packet 1 (Seq = 1, 100 Bytes) mil jata hai, toh Server wapas bhejta hai Ack = 101.
+	- Packet Loss Detection: Agar Packet 2 (Seq = 101) raste mein kho gaya aur Packet 3 (Seq = 201) Server par pahunch gaya, toh Server baar-baar Ack = 101 (Duplicate ACK) bhejta rahega—jisse Client samajh jayega ki byte 101 missing hai aur wo Packet 2 ko turant retransmit kar dega!
+
+## Q11 : How Does TCP handle packet Loss? 
+-- TCP packet loss ko detect aur recover karne ke liye 2 main mechanisms use karta hai:
+1.  Retransmission Timeout (RTO-Timer Based Recovery) : 
+	- Jab bhi TCP sender koi packet bhejta hai, toh wo ek internal countdown timer (RTO - Retransmission Timeout) start kar deta hai.
+	- Agar receiver ko packet mil jata hai, toh wo ek ACK wapas bhejta hai aur timer band ho jata hai.
+	- Agar packet raste mein kho jaye: Receiver ko kuch nahi milta, isliye wo koi ACK nahi bhejta. Jab sender ka RTO timer zero ho jata hai, toh sender maan leta hai ki packet lost ho gaya hai aur us packet ko retransmit kar deta hai.
+2. Fast Retransmit (3 Duplicate ACKs - Without Waiting for Timeout):
+	- Kai baar RTO timer khatam hone ka wait karne se speed bahut slow ho jati hai. Isse bachne ke liye TCP Fast Retransmit use karta hai.
+	- Kaise kaam karta hai: Maan lo Sender ne Packet 1, Packet 2, Packet 3, Packet 4 bheje, aur beech mein Packet 2 kho gaya:
+		- Packet 1 pahuncha -> Receiver ne bheja Ack = 2.
+		- Packet 3 pahuncha (Out-of-order!) -> Receiver dekhta hai Packet 2 missing hai, isliye wo phir bhejta hai Ack = 2 (1st Duplicate ACK).
+		- Packet 4 pahuncha -> Receiver phir bhejta hai Ack = 2 (2nd Duplicate ACK)
+		- Packet 5 pahuncha -> Receiver phir bhejta hai Ack = 2 (3rd Duplicate ACK).
+	- Jaise hi Sender ko 3 Duplicate ACKs ek hi number ke liye milte hain, wo timer expire hone ka wait kiye bina turant Packet 2 ko Fast Retransmit kar deta hai!
+
+## Q12 : What is TCP Flow Control?
+-- Samjo : 
+	-  Internet par har device ki data process karne ki capacity alag hoti hai
+	- ek superfast server 1 second mein 100 MB data bhej sakta hai,
+	- jabki ek purana smartphone ya slow laptop ek baar mein sirf 5 MB hi handle kar pata hai.
+	- Agar sender bina ruke tezi se data bhejta rahe, toh receiver ki memory bhar (overflow) jayegi aur saara data gir kar waste ho jayega.
+	- TCP Flow Control ek speed-matching system hai jo Sender ki speed ko Receiver ki capacity ke hisaab se control karta hai.
+
+## Q13 : How TCP Control Flow Works? (Sliding Window Mechanism)
+-- Window Size Advertise Karna : Jab bhi Receiver koi ACK packet bhejta hai, toh wo saath mein apna rwnd (Receive Window) size bhi likh kar bhejta hai—jaise rwnd = 4000 Bytes (iska matlab hai: "Mere buffer mein abhi 4000 Bytes ki khali jagah hai, itna hi bhejna").
+-- Sender ka Limit mein Rehna: Sender check karta hai ki unacknowledged data kabhi bhi Receiver ke rwnd se zyada na ho. Agar rwnd = 4000 Bytes hai, toh Sender max 4000 Bytes hi bhejega aur ruk jayega.
+-- Buffer Full Hone Par (Zero Window): Agar Receiver ki application slow hai aur buffer poora bhar gaya, toh Receiver rwnd = 0 (Zero Window) bhejta hai. Sender data bhejna bilkul rok deta hai.
+-- Window Probe & Resume: Sender thodi-thodi der mein 1-byte ka Zero Window Probe bhej kar puchta rehta hai ki "Kya jagah khali hui?". Jaise hi Receiver ka buffer khali hota hai, wo naya rwnd (e.g., rwnd = 3000 Bytes) bhejta hai aur data transfer phir shuru ho jata hai.
+
+# 
