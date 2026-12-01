@@ -1,7 +1,5 @@
 # Basics
 
-# Computer Networks
-
 ## Q1 : Computer Network Kya Hai?
 
 - Jab 2 ya 2 se jyada Computing Devices ko Wired ya Wireless Medium ke through connect kiya jata hai.
@@ -35,9 +33,6 @@ Computer Network ki need mainly 3 reasons ke liye hoti hai:
   - Email
   - Video Calls
   - APIs
-
-
-# OSI Model
 
 ## Q3 : OSI Model Kya Hai?
 
@@ -413,7 +408,302 @@ Sender                         Receiver
         Web Server
 ```
 
-## Q6 : 
+
+## Q6 : How Does Data Travel in the OSI Model?
+
+- OSI Model Explain karta hai ki Network Communication 7 Layers ke Through Kaise Hoti Hai.
+- **Sender Side:** Data Layer 7 se Layer 1 ki Taraf Move karta hai (Top to Bottom).
+- **Receiver Side:** Data Layer 1 se Layer 7 ki Taraf Move karta hai (Bottom to Top).
+- Sender Side par Data Encapsulation aur Receiver Side par Decapsulation hota hai.
+
+### Receiver Side (Step-by-Step)
+
+**Step 1 : Physical Layer**
+- Physical Layer Signals (Electrical, Light, Radio Waves) Receive karti hai.
+- Signals ko Bits (0s and 1s) mein Convert karti hai.
+- Bits ko Data Link Layer tak Forward karti hai.
+
+**Step 2 : Data Link Layer**
+- Bits ko Frames mein Organize karti hai.
+- MAC Address Check karti hai ki Frame kis Device ke liye hai.
+- FCS ke Through Transmission Errors Detect karti hai.
+- Valid Frame ka Header aur Trailer Remove karke Packet Network Layer ko Forward karti hai.
+
+**Step 3 : Network Layer**
+- IP Address Check karti hai ki Packet kis Destination ke liye hai.
+- IP Header Remove karke Payload Transport Layer ko Forward karti hai.
+- Routers Mainly Isi Layer par Operate karte hain.
+
+**Step 4 : Transport Layer**
+- Port Number Check karti hai ki Data kis Application Process ko Deliver karna hai.
+- TCP Reliability, Ordering, Acknowledgement aur Retransmission Handle karta hai.
+- UDP Simple Connectionless Communication Provide karta hai.
+- Data ko Session Layer tak Forward karti hai.
+
+**Step 5 : Session Layer**
+- Communication Session ko Manage karti hai.
+- Session Establish, Maintain aur Terminate karne mein Help karti hai.
+- Session-related information ko Process karke Data aage Forward karti hai.
+
+**Step 6 : Presentation Layer**
+- Data Formatting aur Encoding Handle karti hai.
+- Encryption / Decryption aur Compression / Decompression Handle kar sakti hai.
+- Data ko Application ke Understandable Format mein Convert karti hai.
+
+**Step 7 : Application Layer**
+- Received Data ko Application ke liye Available karati hai.
+- Example:
+    - Browser → HTML Page
+    - Email Client → Email Message
+    - API Client → JSON Response
+
+### Example : Opening an HTTPS Website
+
+Receiver Side par Data ka Flow:
+
+1. **Physical Layer:** Signals ko Bits mein Convert karti hai.
+2. **Data Link Layer:** Frame aur MAC Address Check karti hai.
+3. **Network Layer:** Packet aur IP Address Check karti hai.
+4. **Transport Layer:** TCP Segment aur Port Number Process karti hai.
+5. **Session Layer:** Communication Session Manage karti hai.
+6. **Presentation Layer:** Data Formatting aur Decryption Handle karti hai.
+7. **Application Layer:** HTTP Data Browser tak Deliver hota hai.
+
+
+# Computer Networks
+
+## Q7 : Encapsulation Kya Hai?
+
+- Encapsulation Sender Side ka Process hai.
+- Ismein Har Layer Apna Protocol-related Header (aur Data Link Layer Trailer) Add karti hai.
+- Har Layer ke Liye Previous Layer ka Data Payload ban jata hai.
+
+**Encapsulation Process (TCP/IP Model):**
+
+| Layer | Header + Data | Data Unit |
+|---|---|---|
+| Application | HTTP Header + Actual Data | Data |
+| Transport | TCP Header + Application Data | Segment |
+| Network | IP Header + TCP Segment | Packet |
+| Data Link | Ethernet Header + IP Packet + Trailer | Frame |
+| Physical | Frame converted into Bits / Signals | Bits |
+
+**Example:**
+
+```text
+Application : [ HTTP Header + Data ]
+
+Transport   : [ TCP Header + HTTP Header + Data ]
+
+Network     : [ IP Header + TCP Header + HTTP Header + Data ]
+
+Data Link   : [ Ethernet Header + IP Header + TCP Header + Data + Trailer ]
+
+Physical    : [ 0101010101010101 ]
+```
+
+## Q8 : Decapsulation Kya Hai?
+
+- Decapsulation Receiver Side ka Reverse Process hai.
+- Ismein Har Layer Apna Relevant Header / Trailer Process aur Remove karti hai.
+- Remaining Payload ko Upper Layer tak Forward karti hai.
+
+**Decapsulation Process (TCP/IP Model):**
+
+| Layer | Received Data | Action |
+|---|---|---|
+| Physical | Bits | Bits ko Receive karta hai |
+| Data Link | Frame | Ethernet Header aur Trailer Process / Remove karta hai |
+| Network | Packet | IP Header Process / Remove karta hai |
+| Transport | Segment | TCP Header Process / Remove karta hai |
+| Application | Data | Actual Application Data Receive karta hai |
+
+**Example:**
+
+```text
+Physical    : [ 0101010101010101 ]
+
+Data Link   : [ Ethernet Header + IP Header + TCP Header + Data + Trailer ]
+                         ↓ Remove Ethernet Header / Trailer
+
+Network     : [ IP Header + TCP Header + Data ]
+                         ↓ Remove IP Header
+
+Transport   : [ TCP Header + Data ]
+                         ↓ Process TCP Header
+
+Application : [ Actual Application Data ]
+```
+
+**Note:** Session aur Presentation Layers OSI Model mein Separately Explain Hoti Hain, Lekin Practical TCP/IP Stack mein Inke Functions Often Application Layer Handle Karti Hai.
+
+## Q9 : What Are Packets?
+
+- Packet Network Layer (Layer 3) ka Data Unit hai.
+- Network Layer IP Header ko Transport Layer ke Data ke Saath Add Karti Hai.
+- Routers Packets ko Different Networks ke Beech Forward Karte Hain.
+
+**Data Format:**
+
+```text
+[ IP Header + Payload ]
+```
+
+**Example:** IPv4 Packet, IPv6 Packet.
+
+## Q10 : What Are Frames?
+
+- Frame Data Link Layer (Layer 2) ka Data Unit hai.
+- Data Link Layer Network Layer ke Packet ko Frame mein Encapsulate karti Hai.
+- Frame mein Header, Payload aur Usually Trailer Hota Hai.
+
+**Data Format:**
+
+```text
+[ Data Link Header + Payload + Trailer ]
+```
+
+**Example:** Ethernet Frame, Wi-Fi Frame.
+
+## Q11 : What Are Datagrams?
+
+- Datagram Ek Independent Data Unit Hai.
+- Networking mein Ye Term Mainly UDP aur IP ke Context Mein Use Hoti Hai.
+- UDP Datagram Transport Layer (Layer 4) ka Data Unit Hai.
+- UDP Connection Establish Kiye Bina Data Send Kar Sakta Hai.
+
+**UDP Data Format:**
+
+```text
+[ UDP Header + Application Data ]
+```
+
+**Example:** DNS Queries, UDP-based Communication.
+
+**Note:** IP Datagram Network Layer (Layer 3) ke Packet ko Bhi Kaha Jata Hai.
+
+## Q12 : What Are Segments?
+
+- Segment Transport Layer (Layer 4) ka Data Unit Hai.
+- Jab TCP Application Data Receive Karta Hai, Toh Uske Saath TCP Header Add Karta Hai.
+- Is Process se TCP Segment Banta Hai.
+- TCP Segments Reliable Data Transmission mein Help Karte Hain.
+
+**Data Format:**
+
+```text
+[ TCP Header + Application Data ]
+```
+
+**Example:** TCP-based HTTP/HTTPS Communication.
+
+## Q13 : What Is MAC Address?
+
+- MAC (Media Access Control) Address Data Link Layer (Layer 2) par Network Interface ko Identify karne ke liye Use Hota Hai.
+- Ethernet MAC Address Commonly 48-bit ka Hota Hai.
+- Ye Usually Network Interface ke Saath Associated Hota Hai.
+
+**Example:**
+
+```text
+00:1A:2B:3C:4D:5E
+```
+
+## Q14 : What Is IP Address?
+
+- IP (Internet Protocol) Address Ek Logical Address Hai.
+- Ye Network Layer (Layer 3) par Use Hota Hai.
+- Ye Source aur Destination ko Identify karne aur Different Networks ke Beech Routing mein Help Karta Hai.
+
+**Types:**
+
+1. IPv4 : 32-bit Address.
+2. IPv6 : 128-bit Address.
+
+**Example:**
+
+```text
+IPv4 : 192.168.1.10
+
+IPv6 : 2001:db8::1
+```
+
+## Q15 : Difference Between MAC Address and IP Address?
+
+| Feature | MAC Address | IP Address |
+|---|---|---|
+| Layer | Data Link (Layer 2) | Network (Layer 3) |
+| Purpose | Local Network Interface Identify karna | Logical Addressing aur Routing |
+| Type | Usually Hardware / Interface-associated | Logical Address |
+| Format | Commonly 48-bit | IPv4: 32-bit, IPv6: 128-bit |
+| Example | 00:1A:2B:3C:4D:5E | 192.168.1.10 |
+| Used By | Switches | Routers |
+| Scope | Local Network Link | Different Networks ke Across |
+
+**Easy Example:**
+
+- MAC Address = Kisi Person ki Local Identity.
+- IP Address = Us Person ka Current Location / Address.
+
+**Remember:**
+- MAC Address batata hai ki Local Network par Kaunsa Interface hai.
+- IP Address batata hai ki Network par Source aur Destination Kahan Hain.
+
+## Q16 : Hub, Switch aur Router Mein Kya Difference Hai?
+
+### 1. Hub
+
+- Hub Physical Layer (Layer 1) par Work karta Hai.
+- Ye Data Receive karke Bina Destination Check Kiye Baaki Sabhi Ports par Forward Kar Deta Hai.
+- Isse Unnecessary Network Traffic Generate Hota Hai.
+
+**Real World Example:**
+
+- Ek Room mein 4 Log Hain.
+- Agar Ek Person Kisi Ek Person ko Message Bhejta Hai, Toh Hub Wahi Message Sabhi 4 Logon Tak Pahuncha Deta Hai.
+
+### 2. Switch
+
+- Switch Mainly Data Link Layer (Layer 2) par Work Karta Hai.
+- Ye MAC Address ka Use karke Correct Destination Device tak Data Forward Karta Hai.
+- Iske Liye MAC Address Table Maintain Karta Hai.
+
+**Real World Example:**
+
+- Ek Office mein 4 Computers Connected Hain.
+- Computer A ko Computer C ko Data Bhejna Hai.
+- Switch MAC Address Check karke Data Sirf Computer C ke Port par Forward Karta Hai.
+
+### 3. Router
+
+- Router Network Layer (Layer 3) par Mainly Work Karta Hai.
+- Ye IP Address ka Use karke Different Networks ke Beech Data Forward Karta Hai.
+- Ye Routing Table ki Help se Next Path Decide Karta Hai.
+
+**Real World Example:**
+
+- Tumhara Laptop Home Wi-Fi se Connected Hai.
+- Tum Google.com Open Karte Ho.
+- Router Tumhare Home Network se Data ko Internet ki Taraf Forward Karta Hai.
+- Isi Tarah Internet se Aane Wala Response Tumhare Network tak Pahunchta Hai.
+
+### Quick Comparison
+
+| Feature | Hub | Switch | Router |
+|---|---|---|---|
+| Layer | Layer 1 | Layer 2 | Layer 3 |
+| Works With | Signals / Bits | MAC Address | IP Address |
+| Purpose | Data Sabhi Ports par Send | Correct Device tak Data Send | Different Networks Connect |
+| Forwarding | All Other Ports | Selected Port (when destination known) | Next Network / Hop |
+| Example | Basic Network Hub | Office LAN | Home Wi-Fi Router |
+
+**Easy Way to Remember:**
+
+- Hub = Sabko Message Bhejta Hai.
+- Switch = Correct Device ko Message Bhejta Hai.
+- Router = Correct Network tak Message Pahunchata Hai.
+
+
 
 # Networking And Subnetting
 
