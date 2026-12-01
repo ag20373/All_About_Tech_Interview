@@ -1,5 +1,420 @@
 # Basics
 
+# Computer Networks
+
+## Q1 : Computer Network Kya Hai?
+
+- Jab 2 ya 2 se jyada Computing Devices ko Wired ya Wireless Medium ke through connect kiya jata hai.
+- Taaki wo aapas mein Data aur Resources Share kar sakein.
+- Isi ko Computer Network bolte hain.
+
+**Example:**
+- Father (Mobile) Home Wi-Fi se Connected hai.
+- Son (Laptop) Home Wi-Fi se Connected hai.
+- Mother (Tablet) Home Wi-Fi se Connected hai.
+- Ab teeno devices same Network par hain aur ek hi Printer ko use kar sakte hain.
+
+## Q2 : Why Do We Need Computer Networks?
+
+Computer Network ki need mainly 3 reasons ke liye hoti hai:
+
+### 1. Data Sharing
+- Ek Device se dusre Device tak Data Transfer karne ke liye.
+- Example:
+  - Bank Mobile App (Client Side) se Data Bank Server (Server Side) tak Transfer hota hai.
+
+### 2. Resource Sharing
+- Multiple Users ek hi Resource ko Share kar sakte hain.
+- Example:
+  - Multiple Users ek hi Printer ko use kar sakte hain.
+  - Multiple ATMs ek hi Central Bank Server se Connected ho sakte hain.
+
+### 3. Communication
+- Different Devices aur Users ke beech Communication establish karne ke liye.
+- Example:
+  - Email
+  - Video Calls
+  - APIs
+
+
+# OSI Model
+
+## Q3 : OSI Model Kya Hai?
+
+- OSI ka Full Form **Open Systems Interconnection** hai.
+- Ye ek Theoretical / Reference Model hai.
+- Jo Explain karta hai ki Network par ek Device se doosre Device tak Data Communication logically kaise hoti hai.
+- Is Model mein Communication Process ko 7 Main Layers mein Divide kiya gaya hai.
+- Har Layer ka Apna Dedicated Task hota hai.
+
+## Q4 : Why Do We Need OSI Model?
+
+- Computer Network par Data Communication ke time kaafi Different Tasks Perform hote hain.
+- Jaise:
+    - Data Creation
+    - Data Formatting
+    - Data Encryption
+    - Data Segmentation
+    - Data Transmission
+    - Data Routing
+    - Error Detection
+- In Sabhi Tasks ko Understand aur Manage karna difficult ho sakta hai.
+- OSI Model Communication Process ko Multiple Layers mein Divide karke ise Easy banata hai.
+
+**OSI Model ke Benefits:**
+
+1. **Modularity:**
+    - Har Layer Sirf Apne Dedicated Task par Focus karti hai.
+    - Isse Network Architecture ko Understand aur Manage karna Easy hota hai.
+
+2. **Troubleshooting:**
+    - Agar Network mein Koi Issue aata hai, toh Hum Identify kar sakte hain ki Problem Kis Layer par hai.
+    - Example: Cable Issue (Layer 1), IP Configuration Issue (Layer 3).
+
+3. **Standardization:**
+    - Different Vendors aur Technologies Same Communication Standards ko Follow kar sakte hain.
+
+4. **Learning Clarity:**
+    - IP Addresses, MAC Addresses, Ports, Routing, Switching aur Protocols jaise Concepts ko Understand karna Easy hota hai.
+
+5. **Interoperability:**
+    - Different Hardware aur Software use karne wale Systems bhi Aapas mein Communicate kar sakte hain.
+
+## Q5 : OSI Model Layers?
+
+OSI Model mein Total 7 Layers hoti hain:
+
+1. Layer 1 : Physical Layer
+2. Layer 2 : Data Link Layer
+3. Layer 3 : Network Layer
+4. Layer 4 : Transport Layer
+5. Layer 5 : Session Layer
+6. Layer 6 : Presentation Layer
+7. Layer 7 : Application Layer
+
+### 1. Layer 1 : Physical Layer
+
+- Physical Layer ka Main Responsibility Raw Bits (0s and 1s) ko Physical Medium ke Through Transmit karna hota hai.
+- Is Layer ka Main Concern Signals, Cables, Connectors, Radio Waves, Optical Signals aur Transmission Speed hota hai.
+- Ye Layer IP Address, MAC Address ya Port Number ko Understand nahi karti.
+- Ye Sirf Bits ko Ek Point se Doosre Point tak Transmit karti hai.
+
+**Example:**
+
+- Cables:
+    - Ethernet Cable
+    - Coaxial Cable
+    - Fiber Optic Cable
+
+- Wireless Signals:
+    - Wi-Fi
+    - Bluetooth
+    - Radio Waves
+
+- Hardware Interface:
+    - Network Interface Card (NIC)
+    - Connectors
+    - Physical Ports
+
+- Signal Properties:
+    - Voltage Levels
+    - Light Pulses
+    - Frequency
+    - Bit Rates
+
+**Diagram:**
+
+```text
+Device A                         Device B
+   |                                |
+   |  01010101                      |
+   |                                |
+   +-------- Physical Medium -------+
+           Cable / Wireless
+```
+
+### 2. Layer 2 : Data Link Layer
+
+- Data Link Layer ka Main Responsibility Same Local Network mein Devices ke Beech Frames Deliver karna hota hai.
+- Ye Raw Bits ko Frames mein Organize karti hai. Is Process ko Framing Bolte hain.
+- Ye MAC Addresses ka Use karke Local Network par Frames Deliver karti hai.
+- Switch Mainly Is Layer par Operate karta hai.
+
+**Responsibilities:**
+
+- **Framing:**
+    - Raw Bits ko Frames mein Organize karti hai.
+
+- **MAC Addressing:**
+    - Source aur Destination MAC Addresses ka Use karti hai.
+
+- **Error Detection:**
+    - FCS (Frame Check Sequence) jaise Mechanisms ke Through Frame Errors Detect karti hai.
+
+- **Medium Access Control:**
+    - Shared Medium ko Devices Kaise Access Karenge, Ye Manage karti hai.
+
+- **Local Delivery:**
+    - Same Local Network mein Devices ke Beech Frames Forward karti hai.
+
+**Example:**
+
+- Ethernet
+- Wi-Fi
+- MAC Addresses
+- VLANs
+- Switches
+
+**Diagram:**
+
+```text
+Device A                         Device B
+MAC: AA:AA                       MAC: BB:BB
+    |                                |
+    |                                |
+    +---------- Switch --------------+
+             Layer 2
+        MAC Address Based
+           Forwarding
+```
+
+### 3. Layer 3 : Network Layer
+
+- Network Layer ka Main Responsibility Different Networks ke Beech Logical Addressing aur Routing Provide karna hota hai.
+- Ye IP Addresses ka Use karke Source aur Destination Devices ko Identify karti hai.
+- Routers Mainly Is Layer par Operate karte hain.
+- Ye Packets ko Different Networks ke Beech Forward karne mein Help karti hai.
+
+**Responsibilities:**
+
+- **Logical Addressing:**
+    - IP Addresses ka Use karti hai, Jaise IPv4 aur IPv6.
+
+- **Routing:**
+    - Source aur Destination Networks ke Beech Best Available Path Find karti hai.
+
+- **Packet Forwarding:**
+    - Packets ko Ek Router se Doosre Router tak Forward karti hai.
+
+- **Fragmentation:**
+    - Kuch Situations mein Packet ko Smaller Fragments mein Divide kar sakti hai, Agar Network ki MTU Limit Require kare.
+
+- **Inter-Network Communication:**
+    - Different Networks par Connected Devices ko Communicate karne mein Help karti hai.
+
+**Example:**
+
+- IPv4
+- IPv6
+- Routers
+- IP Addressing
+- ICMP
+
+**Diagram:**
+
+```text
+Network A                         Network B
+   |                                  |
+Device A                           Device B
+   |                                  |
+   +-------- Router -----------------+
+              Layer 3
+          IP Address Based
+              Routing
+```
+
+### 4. Layer 4 : Transport Layer
+
+- Transport Layer ka Main Responsibility Process-to-Process Communication Provide karna hota hai.
+- Ye Port Numbers ka Use karke Data ko Correct Application Process tak Deliver karne mein Help karti hai.
+- Is Layer ke 2 Main Transport Protocols hain:
+
+**Protocols:**
+
+1. **TCP (Transmission Control Protocol):**
+    - Reliable Communication.
+    - Connection-Oriented.
+    - Acknowledgement Use karta hai.
+    - Lost Data ko Retransmit kar sakta hai.
+    - Data Ordering Maintain karta hai.
+
+2. **UDP (User Datagram Protocol):**
+    - Connectionless Communication.
+    - TCP ke Comparison mein Less Overhead.
+    - Delivery Guarantee Nahi deta.
+    - Automatic Retransmission Nahi karta.
+    - Data Ordering Guarantee Nahi deta.
+
+**Responsibilities:**
+
+- **Segmentation:**
+    - Data ko Smaller Units mein Divide karta hai.
+    - TCP mein In Units ko Segments aur UDP mein Datagrams Bolte hain.
+
+- **Port Addressing:**
+    - Port Numbers ka Use karke Correct Application Process Identify karta hai.
+
+- **Reliability:**
+    - TCP Lost Data ko Retransmit kar sakta hai.
+
+- **Flow Control:**
+    - Sender ko Receiver ki Capacity ke According Data Send karne mein Help karta hai.
+
+- **Connection Management:**
+    - TCP Connection Establish aur Terminate karta hai.
+
+**Example:**
+
+- TCP
+- UDP
+- Port Numbers (80, 443, 3306)
+
+**Diagram:**
+
+```text
+        Device A
+            |
+      Transport Layer
+            |
+       Port Number
+            |
+       TCP / UDP
+            |
+       Device B
+            |
+      Correct Application
+```
+
+### 5. Layer 5 : Session Layer
+
+- Session Layer ka Main Responsibility Two Systems ke Beech Communication Session Manage karna hota hai.
+- Ye Communication Session ko Start, Maintain aur End karne mein Help karti hai.
+- Modern Internet Systems mein Ye Responsibilities Often Applications aur Protocols ke Through Handle Hoti Hain, Na Ki Ek Separate Session Layer ke Through.
+
+**Responsibilities:**
+
+- **Session Establishment:**
+    - Two Systems ke Beech Communication Session Start karti hai.
+
+- **Session Management:**
+    - Ongoing Communication Session ko Maintain karti hai.
+
+- **Session Termination:**
+    - Communication Session ko Properly End karti hai.
+
+- **Synchronization:**
+    - Communication ke During Checkpoints Manage karne mein Help karti hai, Jisse Required Hone par Communication Resume Karna Easy Hota Hai.
+
+**Example:**
+
+- RPC (Remote Procedure Call)
+- NetBIOS Session Service
+
+**Diagram:**
+
+```text
+Device A                    Device B
+   |                            |
+   |------ Start Session ------>|
+   |                            |
+   |<---- Communication ------->|
+   |                            |
+   |------ End Session -------->|
+```
+
+### 6. Layer 6 : Presentation Layer
+
+- Presentation Layer Ensure karti hai ki Data Receiver ke Liye Understandable Format mein Ho.
+- Ye Data Formatting, Encryption, Decryption, Compression aur Encoding Jaise Tasks Handle karti hai.
+
+**Responsibilities:**
+
+- **Data Formatting:**
+    - Data ko Required Format mein Convert karti hai.
+
+- **Encryption and Decryption:**
+    - Data ki Confidentiality Maintain karne mein Help karti hai.
+
+- **Compression:**
+    - Transmission se Pehle Data ka Size Reduce karti hai.
+
+- **Encoding:**
+    - Data ko Different Formats mein Represent karti hai, Jaise Text, Images aur Media.
+
+**Example:**
+
+- JPEG
+- PNG
+- UTF-8
+- ASCII
+- Encryption / Decryption
+- Data Compression
+
+**Diagram:**
+
+```text
+Sender                         Receiver
+   |                               |
+   |       Original Data           |
+   |                               |
+   |       Encoding / Encryption   |
+   |                               |
+   |-------- Network ------------>|
+                                   |
+                         Decoding / Decryption
+                                   |
+                              Original Data
+```
+
+### 7. Layer 7 : Application Layer
+
+- Application Layer OSI Model ki Topmost Layer hai.
+- Ye Applications ko Network Services Provide karti hai.
+- Is Layer ke Through Applications Network par Data Send aur Receive kar sakti hain.
+- Ye Directly User ke Network Applications ke Close Hoti Hai.
+
+**Examples:**
+
+- **HTTP / HTTPS:**
+    - Web Browsing aur Web APIs ke Liye.
+
+- **DNS:**
+    - Domain Name ko IP Address mein Resolve karne ke Liye.
+
+- **FTP:**
+    - File Transfer ke Liye.
+
+- **SMTP:**
+    - Email Send karne ke Liye.
+
+- **IMAP / POP3:**
+    - Email Retrieve karne ke Liye.
+
+- **DHCP:**
+    - Devices ko Automatically IP Configuration Provide karne ke Liye.
+
+**Example:**
+
+- Jab Hum Browser mein Koi Website Open Karte Hain:
+    - Browser DNS ka Use karke Domain Name ka IP Address Find karta hai.
+    - Uske Baad HTTP / HTTPS ke Through Web Server se Communication karta hai.
+
+**Diagram:**
+
+```text
+          User
+            |
+         Browser
+            |
+     Application Layer
+            |
+      HTTP / HTTPS
+            |
+        Web Server
+```
+
+## Q6 : 
+
 # Networking And Subnetting
 
 ## 1. What is IP Address ?
