@@ -1,4 +1,4 @@
-# Basics
+# 1. Basics
 
 ## Q1 : Computer Network Kya Hai?
 
@@ -470,8 +470,6 @@ Receiver Side par Data ka Flow:
 7. **Application Layer:** HTTP Data Browser tak Deliver hota hai.
 
 
-# Computer Networks
-
 ## Q7 : Encapsulation Kya Hai?
 
 - Encapsulation Sender Side ka Process hai.
@@ -705,12 +703,173 @@ IPv6 : 2001:db8::1
 
 
 
-# Networking And Subnetting
+# 2. TCP / IP Model
+## Q1 : What Is TCP/IP Model ?
+-- TCP/IP is Pratical Model used on the intenet for Transfering data from One Device to Other.
+-- Ya bi Organizes krta ha communcation ko Layers pe with Clearly defined responsibilities ka saat.
+-- With in this Model
+	- TCP : Transmission Control Protocol prvides reliable end to end communcation.
+	- IP : Internet Protocol Handles addressing and routing across networks.
+	- together forming the foundation of modern Internet communication.
+
+## Q2 : why Protocol Needed ?
+- Computer Network par Data Communication ke time kaafi Different Tasks Perform hote hain.
+- Jaise:
+    - Data Creation
+    - Data Formatting
+    - Data Encryption
+    - Data Segmentation
+    - Data Transmission
+    - Data Routing
+    - Error Detection
+- In Sabhi Tasks ko Understand aur Manage karna difficult ho sakta hai.
+- OSI Model Communication Process ko Multiple Layers mein Divide karke ise Easy banata hai.
+
+**OSI Model ke Benefits:**
+
+1. **Modularity:**
+    - Har Layer Sirf Apne Dedicated Task par Focus karti hai.
+    - Isse Network Architecture ko Understand aur Manage karna Easy hota hai.
+
+2. **Troubleshooting:**
+    - Agar Network mein Koi Issue aata hai, toh Hum Identify kar sakte hain ki Problem Kis Layer par hai.
+    - Example: Cable Issue (Layer 1), IP Configuration Issue (Layer 3).
+
+3. **Standardization:**
+    - Different Vendors aur Technologies Same Communication Standards ko Follow kar sakte hain.
+
+4. **Learning Clarity:**
+    - IP Addresses, MAC Addresses, Ports, Routing, Switching aur Protocols jaise Concepts ko Understand karna Easy hota hai.
+
+5. **Interoperability:**
+    - Different Hardware aur Software use karne wale Systems bhi Aapas mein Communicate kar sakte hain.
+
+## Q3 : How TCP and IP Working Together. ?
+### Defination
+-- TCP/IP Model ka kaam hai sender device se receiver device tak data successfully transfer karwana.
+-- Jab hum internet par koi request send karte hain, jaise Google open karna ya kisi ko WhatsApp message bhejna, toh data TCP/IP Model ki 4 layers se pass hota hai.
+-- Har layer apni responsibility perform karti hai aur data ko next layer ke paas forward kar deti hai.
+-- Is process ko hum 2 parts mein samajh sakte hain:
+	- Sender Side: Data Application Layer se Network Access Layer tak travel karta hai. Is process ko Encapsulation kehte hain.
+	- Receiver Side: Data Network Access Layer se Application Layer tak travel karta hai. Is process ko Decapsulation kehte hain.
+
+### Diagram 
+``` text
+              SENDER DEVICE
+                    |
+                    |
+        +------------------------+
+        |    4. Application      |
+        |   Creates Application  |
+        |       Data             |
+        +------------------------+
+                    |
+        +------------------------+
+        |     3. Transport       |
+        |  Adds TCP/UDP Header   |
+        +------------------------+
+                    |
+        +------------------------+
+        |      2. Internet       |
+        |    Adds IP Header      |
+        +------------------------+
+                    |
+        +------------------------+
+        |   1. Network Access    |
+        | Adds Frame Header and  |
+        | Trailer                |
+        +------------------------+
+                    |
+                    |
+             NETWORK / INTERNET
+                    |
+                    |
+        +------------------------+
+        |   1. Network Access    |
+        | Processes Frame        |
+        | Removes Header/Trailer |
+        +------------------------+
+                    |
+        +------------------------+
+        |      2. Internet       |
+        |   Processes IP Header  |
+        +------------------------+
+                    |
+        +------------------------+
+        |     3. Transport       |
+        | Processes TCP/UDP      |
+        | Header                 |
+        +------------------------+
+                    |
+        +------------------------+
+        |    4. Application      |
+        | Receives Application   |
+        | Data                   |
+        +------------------------+
+                    |
+                    |
+              RECEIVER DEVICE
+``` 
+### Working
+-- Imagine karo aap apne browser mein www.google.com open karte ho.
+-- Ab dekhte hain ki request sender se receiver tak kaise travel karti hai.
+-- Layer 4 : Application Layer
+	- User browser mein www.google.com enter karta hai.
+	- Browser Google server ko request send karne ke liye HTTP/HTTPS protocol use karta hai.
+	- Application Layer application-level data prepare karti hai.
+	- DNS ki help se domain name ka IP address resolve kiya ja sakta hai.
+	- Example : 
+		- Aap Google ko request bhejte ho:
+		- GET / HTTP/1.1
+		- Ye application-level request data hai.
+	- OutPut : Application Data.
+-- Layer 3 : Transport Layer
+	- Transport Layer application data receive karti hai.
+	- Ye TCP ya UDP protocol use karti hai.
+	- TCP use hone par data ko segments mein divide kiya ja sakta hai.
+	- TCP header add hota hai, jisme source port, destination port aur sequence number jaise information hoti hai.
+	- TCP reliable delivery, ordering aur retransmission handle karta hai.
+	- Example : 
+		- Browser ek TCP connection establish karta hai aur Google server ke HTTPS port 443 par data send karta hai.
+		- OutPut : Data Segments
+-- Layer 2 : 
+	- Internet Layer Transport Layer se TCP Segment receive karti hai.
+	- Iske upar IP Header add karti hai.
+	- IP Header mein source IP aur destination IP address hota hai.
+	- Routers destination IP ke according packet ko correct network ki taraf forward karte hain.
+	- Example : Aapke device ka IP address source address hoga aur Google server ka IP address destination address hoga.
+	- Output : IP Packet
+-- Layer 1 : Network Access Layer
+	- Network Access Layer Internet Layer se IP Packet receive karti hai.
+	- Iske around Frame Header aur Trailer add karti hai.
+	- Ethernet ya Wi-Fi jaise technologies ka use hota hai.
+	- Frame actual network medium ke through transmit hota hai.
+	- Example : 
+		- Aapka laptop Wi-Fi router ke through frame transmit karta hai.
+		- Router aur other network devices frames ko receive aur forward karte hain.
+	- Output : Network Frame
+-- Reciever End  :  Jab data destination device (Google Server) tak pahunchta hai, toh reverse process start hota hai.  Is process ko Decapsulation kehte hain.
+
+
+
+## Q4 : TCP/Ip And OSI pe Kya Farak ha ?
+-- TCP/IP aur OSI dono hi network communication models hain. Dono define karte hain ki network par ek device se dusre device tak data kaise communicate hota hai.
+-- Lekin dono ke beech main difference unke layers, purpose aur practical implementation ka hai.
+	- OSI Model: Ek reference model hai jo network communication ko understand karne ke liye 7 layers mein divide karta hai.
+	- TCP/IP Model: Ek practical networking model hai jo actual internet communication mein use hota hai aur 4 layers mein divide hota hai.
+-- More Difference
+	- OSI :  Open Systems Interconnection , TCP : Transmission Control Protocol / Internet Protocol
+	- OSI : 7 Layers , TCP : 4 Layers
+	- OSI : Reference Model , TCP : Protocol Suite / Networking Model
+	- OSI : Networking concepts ko standardize aur understand karna , TCP : Real network communication
+
+# 3. Networking And Subnetting
 
 ## 1. What is IP Address ?
 - IP Address (Internet Protocol Address) ek unique logical address hota hai jo Network mein connected kisi Device ke Network Interface ko identify karta hai.
 - Jaise real world mein kisi ghar tak letter pahunchane ke liye uska address chahiye hota hai, waise hi Network mein ek Device se doosre Device tak data pahunchane ke liye IP Address ki zaroorat hoti hai.
 - Example: Jab tum apne Laptop se Google open karte ho, toh tumhara Laptop aur Google ka Server IP Address ki help se ek doosre ke saath communicate karte hain.
+**In Short : Unique Logical Address To Identify The Network**
 
 ## 2. What is IPv4 ?
 - IPv4 ka full form Internet Protocol Version 4 hai.
@@ -720,6 +879,7 @@ IPv6 : 2001:db8::1
 - IPv4 total 2^32 (approximately 4.3 billion) addresses support karta hai.
 - Problem ye hai ki aaj ke time mein internet-connected devices ki quantity bahut zyada ho gayi hai, jiski wajah se IPv4 Addresses limited padne lage hain.
 - Isi problem ko solve karne ke liye IPv6 introduce kiya gaya.
+**In Short : IP Version 4 -> Divided Into 4 Parts Called Octets -> Each Part Divided By "." -> Total Avilable : 2 ^ 32 -> Problem : Limited Ips for Devices**
 
 ## 3. What is IPv6 ?
 - IPv6 ka full form Internet Protocol Version 6 hai.
@@ -730,6 +890,7 @@ IPv6 : 2001:db8::1
 - IPv6 total 2^128 (approximately 3.4 x 10^38) unique addresses support karta hai.
 - Itne saare addresses hone ki wajah se future mein IP Address ki shortage ka problem practically solve ho jata hai.
 - IPv6 mein IPsec support available hai, lekin iska matlab ye nahi ki IPv6 automatically IPv4 se faster ya more secure hota hai.
+**In Short : Version 6 -> Divide into 8 Parts Called hexadecimal -> Serparated By ":" -> 2^128 Total Unlimited**
 
 ## 4. Why IPv6 is Better Then IPv4 ?
 - More IP Addresses: IPv4 sirf 4.3 billion addresses support karta hai, jabki IPv6 approximately 3.4 x 10^38 addresses support karta hai.
@@ -738,6 +899,7 @@ IPv6 : 2001:db8::1
 - Auto Configuration: IPv6 mein SLAAC (Stateless Address Autoconfiguration) ki help se devices automatically apna IP Address configure kar sakte hain.
 - Better Multicast Support: IPv6 multicast ko support karta hai aur broadcast use nahi karta.
 - Security: IPv6 mein IPsec support standardized hai, lekin actual security network configuration par depend karti hai.
+**In Short : V6 > V4 -> No NAT Required (Unlimited) -> Better Routing , Auto Configuration , Better Multi-Cast Support.** 
 
 ## 5. What is a Public IP Addresses ?
 - Public IP Address wo IP Address hota hai jo internet par globally routable hota hai.
@@ -748,6 +910,7 @@ IPv6 : 2001:db8::1
 - Example:
 	- Society -> Public IP Address (Internet par society ka common address).
 	- Society Apartments -> Private IP Addresses (Society ke andar individual apartments ke addresses).
+**In Short : Globally Accessiable Ip -> Like a Socity Location**
 
 ## 6. What is Private Ip Address ?
 - Private IP Address wo IP Address hota hai jo humare Local Network ke andar devices ko identify karne ke liye use hota hai.
@@ -761,6 +924,7 @@ IPv6 : 2001:db8::1
 	- 10.0.0.0 - 10.255.255.255
 	- 172.16.0.0 - 172.31.255.255
 	- 192.168.0.0 - 192.168.255.255
+**In Short : Local Area Network Ip Address -> Like Society Blocks**
 
 ## 7. What is Static IP Address ?
 - Static IP Address wo IP Address hota hai jo manually configure kiya jata hai ya DHCP Reservation ke through fixed rakha jata hai.
@@ -769,6 +933,7 @@ IPv6 : 2001:db8::1
 	- High-End Servers: Bank ya Company ke Servers ko stable IP Address ki zaroorat hoti hai, taaki doosre systems consistently unhe access kar sakein.
 	- Server Hosting: Agar hum koi Website ya Application host kar rahe hain, toh Static Public IP se users consistently us Server tak pahunch sakte hain.
 	- Network Devices: Printers, Routers aur doosre important Network Devices ke liye bhi Static IP use kiya ja sakta hai.
+**In Short : Manually Configured or Fixed By DCHP -> Eg : Bank Server , Popular Domains** 
 
 ## 8. What is Dynamic Ip Address ?
 - Dynamic IP Address wo IP Address hota hai jo automatically assign hota hai aur time ke saath change ho sakta hai.
@@ -780,6 +945,7 @@ IPv6 : 2001:db8::1
 	- Humare ghar ke Wi-Fi, Mobile aur Laptop mein generally Dynamic IP use hota hai.
 	- Isse Network Administrator ko har device ka IP Address manually configure nahi karna padta.
 	- DHCP automatically available IP Address assign karta hai, jisse Network Management easy ho jata hai.
+**InShort : Ips Assigned Automatically **
 
 ## 9. What is Subnet Mask ?
 - Subnet Mask ek 32-bit number hota hai jo IPv4 Address ke Network Portion aur Host Portion ko identify karne mein help karta hai.
@@ -916,10 +1082,280 @@ IPv6 : 2001:db8::1
 	- Example: Manager apne Register mein likh leta hai ki Table No. 5 tumhe de di gayi hai aur tumhe confirmation de deta hai: "Done! Table No. 5 ab tumhari hai."
 
 
-## Q18 :
-## Q19 :
+## Q18 : NAT Kya ha ?
+NAT ka full form **Network Address Translation** hai.
+
+NAT ek technique hai jo router ko private IP addresses ko public IP address mein translate karne ki facility deti hai, jab devices internet par communicate karte hain.
+
+## Q19 : NAT Kyu Chiya ?
+-- IPv4 Address Conservation : Ek is Single Public Ip se Ghar ka 20 Devices ya office ke 500 computers ek saath internet chala sakte hain
+-- Security And Privacy : Bahar ki duniya (internet) ko tumhare local network ke devices ke asli Private IPs kabhi nahi dikhte. Koi bahar se seedha tumhare laptop ko ping ya attack nahi kar sakta jab tak router mein Port Forwarding na ki gayi ho.
+
+## Q20 : What is NAT (Network Address Translation)? How Does It Work?
+
+### 1. Simple HinEnglish Explanation
+
+**Simple words mein:** Aapke ghar ya office mein multiple devices ho sakte hain, lekin sabhi devices ek hi public IP address ke through internet access kar sakte hain. Router NAT ki help se unki communication manage karta hai.
+
+### 2. Real-World Example – Ek Residential Society
+
+Imagine karo ek residential society hai:
+
+- Society mein total 5 Blocks hain.
+- Har Block mein 10 Apartments hain.
+- Total 50 Apartments hain.
+- Har apartment mein multiple people rehte hain.
+
+Ab imagine karo society ke paas ek **Main Gate aur ek Main Reception Office** hai.
+
+Society ke andar:
+
+- Block A → Apartment A101, A102 ... A110
+- Block B → Apartment B101, B102 ... B110
+- Block C → Apartment C101, C102 ... C110
+- Block D → Apartment D101, D102 ... D110
+- Block E → Apartment E101, E102 ... E110
+
+Ab society ke 50 apartments ko bahar ki duniya se communicate karna hai.
+
+Instead of har apartment ka separate public-facing address use karne ke, society ek common external address use karti hai.
+
+#### Society Address Structure
+
+```text
+             MAIN SOCIETY
+             PUBLIC ADDRESS
+              203.0.113.10
+                    |
+        +-----------+-----------+
+        |           |           |
+      BLOCK A     BLOCK B     BLOCK C
+     10 Apts     10 Apts     10 Apts
+
+        |           |           |
+      BLOCK D     BLOCK E
+     10 Apts     10 Apts
+
+Total = 5 Blocks × 10 Apartments = 50 Apartments
+```
+
+Society ka main reception office external visitors ki requests receive karta hai aur identify karta hai ki request kis apartment ke liye hai.
+
+Lekin main reception ko pata hona chahiye ki kaunsi request kis apartment se aayi thi, taaki reply correct apartment ko mil sake.
+
+Exactly isi tarah NAT router network communication manage karta hai.
+
+### 3. Society Example Ko Technical Networking Se Connect Karo
+
+| Society Example | Technical Networking |
+|---|---|
+| Complete Society | Private Network / LAN |
+| Society Main Gate / Reception | Router |
+| Society ka Common External Address | Public IP Address |
+| Individual Apartment | Individual Device |
+| Apartment ka Internal Address | Private IP Address |
+| Re#ception ka Visitor Register | NAT Translation Table |
+| Bahar se aane wala Visitor | Internet Server |
+| Visitor ka Apartment tak pahunchna | Return Traffic Routing |
+
+#### Private IP Address Assign Karna
+
+Imagine karo har apartment ko ek unique internal address diya gaya hai.
+
+| Block | Apartment | Private IP Address |
+|---|---|---|
+| Block A | A101 | 192.168.1.10 |
+| Block A | A102 | 192.168.1.11 |
+| Block B | B101 | 192.168.2.10 |
+| Block B | B102 | 192.168.2.11 |
+| Block C | C101 | 192.168.3.10 |
+| Block D | D101 | 192.168.4.10 |
+| Block E | E101 | 192.168.5.10 |
+
+Yahan:
+
+- Har apartment ka apna unique internal address hai.
+- Ye addresses private IP addresses ko represent karte hain.
+- Ye addresses public internet par directly routable nahi hote.
+- Society ka router sabhi apartments ki external communication manage karta hai.
+
+**Note:** Ye IP addresses illustrative hain. Real network mein subnet mask aur DHCP configuration ke according addresses assign hote hain.
+
+### 4. NAT Actually Kaise Kaam Karta Hai?
+
+Ab maan lo Block A ke Apartment A101 mein rehne wala person YouTube open karta hai.
+
+Uske device ka private IP address hai:
+
+`192.168.1.10`
+
+Society ka public IP address hai:
+
+`203.0.113.10`
+
+YouTube server ka IP address example ke liye:
+
+`93.184.216.34`
+
+#### Step 1 – Device Request
+
+Apartment A101 ka device YouTube server ko request send karta hai.
+
+```text
+Source IP:      192.168.1.10
+Source Port:    51500
+
+Destination IP: 93.184.216.34
+Destination Port: 443
+```
+
+#### Step 2 – Router Receives Request
+
+- Request society ke main gate (Router) tak pahunchti hai.
+- Router identify karta hai ki request kis internal device se aayi hai.
+
+#### Step 3 – NAT Translation
+
+Router private source IP ko apne public IP se replace karta hai.
+
+**Before NAT:**
+
+```text
+192.168.1.10:51500
+```
+
+**After NAT (PAT):**
+
+```text
+203.0.113.10:40001
+```
+
+Router ek NAT translation table entry maintain karta hai, taaki response correct device ko forward ho sake.
+
+#### Step 4 – Request Goes to Internet
+
+- Ab internet par request society ke public IP address se jaati hai.
+- YouTube server ko public source IP aur translated port dikhta hai.
+
+#### Step 5 – Server Sends Response
+
+YouTube server response send karta hai:
+
+```text
+Destination IP:   203.0.113.10
+Destination Port: 40001
+```
+
+Router response receive karta hai aur NAT table check karta hai.
+
+#### Step 6 – Reverse NAT Translation
+
+Router NAT table se identify karta hai ki ye response Apartment A101 ke device ke liye hai.
+
+**Before Reverse NAT:**
+
+```text
+203.0.113.10:40001
+```
+
+**After Reverse NAT:**
+
+```text
+192.168.1.10:51500
+```
+
+Finally, response correct device tak pahunch jata hai.
+
+### 5. NAT Translation Table – Most Important Concept
+
+Ab society ke reception office ka visitor register imagine karo.
+
+Jab bhi koi apartment internet par request send karta hai, router ek entry maintain karta hai.
+
+Isko **NAT Translation Table** kehte hain.
+
+Example:
+
+| Private IP:Port | Public IP:Port |
+|---|---|
+| 192.168.1.10:51500 | 203.0.113.10:40001 |
+| 192.168.1.11:51501 | 203.0.113.10:40002 |
+| 192.168.2.10:51502 | 203.0.113.10:40003 |
+| 192.168.3.10:51503 | 203.0.113.10:40004 |
+
+Ab observe karo:
+
+- 4 different devices ke private IP addresses hain.
+- Lekin sabhi devices same public IP address use kar rahe hain.
+- Router different port numbers use karke connections identify kar raha hai.
+- Jab response aata hai, router correct private device tak forward kar deta hai.
+
+**Yahi technique Port Address Translation (PAT) kehlati hai.**
+
+PAT ko commonly NAT Overload bhi kaha jata hai.
+
+### 6. Complete NAT Working Diagram
+
+```text
+          PRIVATE NETWORK (SOCIETY)
+
+     BLOCK A          BLOCK B
+   +-----------+    +-----------+
+   | Apartment |    | Apartment |
+   |   A101    |    |   B101    |
+   |           |    |           |
+   |192.168.1.10|   |192.168.2.10|
+   +-----+-----+    +-----+-----+
+         |                |
+         +-------+--------+
+                 |
+                 v
+        +-------------------+
+        |   SOCIETY ROUTER  |
+        |                   |
+        |     NAT / PAT     |
+        |                   |
+        | Translation Table |
+        +---------+---------+
+                  |
+                  |
+             PUBLIC IP
+            203.0.113.10
+                  |
+                  v
+               INTERNET
+                  |
+                  v
+          +---------------+
+          | Internet      |
+          | Server        |
+          |               |
+          | 93.184.216.34 |
+          +---------------+
+
+
+       RESPONSE COMES BACK
+
+          INTERNET SERVER
+                  |
+                  v
+          SOCIETY ROUTER
+                  |
+                  v
+           NAT TABLE CHECK
+                  |
+          +-------+-------+
+          |               |
+          v               v
+       BLOCK A          BLOCK B
+       A101             B101
+    192.168.1.10     192.168.2.10
+```
+
+
 
 # TCP And UDP 
+
 ## Q1. What is TCP?
 -- Jab bi Internet pe Koi Important Citical Data Send Krna hota haii.
 -- Jaise : BankTranscation , Email , File Download 
