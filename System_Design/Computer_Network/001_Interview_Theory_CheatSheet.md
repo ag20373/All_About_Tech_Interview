@@ -1354,7 +1354,7 @@ PAT ko commonly NAT Overload bhi kaha jata hai.
 
 
 
-# TCP And UDP 
+# 4. TCP And UDP  
 
 ## Q1. What is TCP?
 -- Jab bi Internet pe Koi Important Citical Data Send Krna hota haii.
@@ -1529,4 +1529,683 @@ PAT ko commonly NAT Overload bhi kaha jata hai.
 -- Buffer Full Hone Par (Zero Window): Agar Receiver ki application slow hai aur buffer poora bhar gaya, toh Receiver rwnd = 0 (Zero Window) bhejta hai. Sender data bhejna bilkul rok deta hai.
 -- Window Probe & Resume: Sender thodi-thodi der mein 1-byte ka Zero Window Probe bhej kar puchta rehta hai ki "Kya jagah khali hui?". Jaise hi Receiver ka buffer khali hota hai, wo naya rwnd (e.g., rwnd = 3000 Bytes) bhejta hai aur data transfer phir shuru ho jata hai.
 
-# 
+# 5. HTTP , HTTPs
+## Q1: What is HTTP?
+
+- HTTP ka full form **HyperText Transfer Protocol** hai.
+- Ye ek **Stateless Protocol** hai, iska matlab server har HTTP request ko independently treat karta hai. Server automatically previous request ka context yaad nahi rakhta.
+- HTTP, **Application Layer** par kaam karta hai.
+- HTTP define karta hai ki Client (jaise Web Browser) aur Server ek dusre ke saath web par kaise communicate karenge.
+- Ye communication **Request-Response Model** follow karta hai.
+- Traditionally, HTTP TCP Port **80** aur HTTPS TCP Port **443** use karta hai. HTTP/3, however, QUIC protocol ke through UDP use karta hai.
+
+**In Short:** HTTP ek set of rules hai jo define karta hai ki Client aur Server ke beech data kaise request aur transfer hoga.
+
+---
+
+## Q2: HTTP Request-Response Cycle
+
+HTTP Request-Response Cycle ko samajhne ke liye hum ek **Restaurant Example** lenge.
+
+Imagine karo tum ek restaurant mein jaate ho aur food order karte ho.
+
+Yahan:
+- **You (Customer)** = Client (Browser)
+- **Waiter** = Request Handler
+- **Kitchen** = Server
+- **Food** = Response (Data)
+
+Ab dekhte hain ki jab tum browser mein koi website open karte ho toh background mein kya hota hai.
+
+### Step 1: DNS Lookup and Connection Establishment
+
+- Jab hum browser mein koi website enter karte hain, jaise `www.amazon.com`, toh browser ko us website ke server ka IP Address chahiye hota hai.
+- Iske liye browser DNS (Domain Name System) se lookup karta hai.
+- DNS domain name ko corresponding IP Address mein resolve karta hai.
+- IP Address milne ke baad browser aur server ke beech connection establish hota hai.
+- HTTP/1.1 aur HTTP/2 mein generally TCP Three-Way Handshake hota hai.
+- HTTPS mein iske baad TLS Handshake bhi hota hai.
+- HTTP/3 mein TCP ki jagah QUIC connection establish hota hai.
+
+**Restaurant Example:**
+
+Imagine karo tum restaurant mein enter karte ho. Sabse pehle tumhe restaurant ki location pata honi chahiye.
+
+DNS bhi kuch aisa hi kaam karta hai. Jaise Google Maps kisi restaurant ka address locate karta hai, waise hi DNS website ka IP Address find karne mein help karta hai.
+
+**In Short:** DNS website ka IP Address find karta hai, aur uske baad browser server ke saath connection establish karta hai.
+
+### Step 2: HTTP Request (Client → Server)
+
+- Connection establish hone ke baad browser server ko ek HTTP Request bhejta hai.
+- HTTP Request ek structured message hota hai jo server ko batata hai ki client ko kya chahiye.
+- HTTP/1.1 mein request ke mainly 3 parts hote hain:
+
+#### 1. Request Line
+
+Ismein 3 cheezein hoti hain:
+
+- **HTTP Method:** Server ko batata hai ki client kya action perform karna chahta hai.
+  - GET → Data retrieve karna.
+  - POST → Server ko data send karna.
+  - PUT → Resource create ya completely update karna.
+  - DELETE → Resource delete karna.
+- **Path:** Batata hai ki server par kis resource ko access karna hai. Example: `/menu`
+- **HTTP Version:** Batata hai ki kaunsa HTTP version use ho raha hai. Example: `HTTP/1.1`
+
+#### 2. Headers
+
+Headers request ke baare mein additional information provide karte hain.
+
+Examples:
+- `Host: restaurant.com` → Kis website ko request bhejni hai.
+- `User-Agent: Chrome` → Client/browser ki information.
+- `Accept: text/html` → Client kis type ka response accept kar sakta hai.
+- `Content-Type: application/json` → Request body mein kis type ka data hai.
+
+#### 3. Body (Optional)
+
+- Body mein actual data hota hai jo client server ko send karta hai.
+- Mostly POST aur PUT requests mein use hoti hai.
+- Example: Login form ka username aur password ya registration form ka data.
+
+**Restaurant Example:**
+
+Imagine karo tum restaurant mein waiter ko bolte ho:
+
+"Mujhe ek Veg Burger order karna hai."
+
+Yahan:
+- **Method:** GET (Agar tum menu dekhna chahte ho) ya POST (Agar tum actual order place kar rahe ho).
+- **Path:** `/orders`
+- **Headers:** Extra information, jaise order kis format mein bheja ja raha hai.
+- **Body:** Burger ka naam, quantity aur other order details.
+
+Waiter tumhari request kitchen tak pahucha deta hai.
+
+**Example HTTP/1.1 Request:**
+
+```http
+POST /orders HTTP/1.1
+Host: restaurant.com
+Content-Type: application/json
+
+{
+  "item": "Veg Burger",
+  "quantity": 2
+}
+```
+
+**In Short:** HTTP Request client ki taraf se server ko batati hai ki humein kya chahiye ya hum kya data send karna chahte hain.
+
+### Step 3: Server Processing
+
+- Jab server ko HTTP Request receive hoti hai, toh server us request ko process karta hai.
+- Server request ka Method, Path aur Headers check karta hai.
+- Uske baad application logic execute hota hai.
+- Agar required data database mein available hai, toh server database se data retrieve karta hai.
+- Agar client ne koi data send kiya hai, toh server usko validate aur process karta hai.
+- Finally, server client ke liye HTTP Response prepare karta hai.
+
+**Examples of Web Servers / Server Technologies:**
+- Nginx
+- Apache
+- Node.js (Runtime environment jo server-side applications run kar sakta hai)
+
+**Restaurant Example:**
+
+Waiter tumhara order kitchen tak pahucha deta hai.
+
+Ab chef:
+1. Check karta hai ki Veg Burger available hai ya nahi.
+2. Burger prepare karta hai.
+3. Order ready hone ke baad waiter ko de deta hai.
+
+Exactly isi tarah server client ki request process karta hai aur response prepare karta hai.
+
+**In Short:** Server client ki request ko understand aur process karta hai, required data retrieve karta hai aur response prepare karta hai.
+
+### Step 4: HTTP Response (Server → Client)
+
+- Request process hone ke baad server browser ko HTTP Response bhejta hai.
+- HTTP Response mein server client ko batata hai ki request successfully process hui ya nahi.
+- HTTP/1.1 Response ke mainly 3 parts hote hain:
+
+#### 1. Status Line
+
+Ismein 3 cheezein hoti hain:
+
+- **HTTP Version:** Kaunsa HTTP version use ho raha hai.
+- **Status Code:** Request ka result batata hai.
+- **Reason Phrase:** Status Code ka short description.
+
+Examples:
+- `200 OK` → Request successfully process hui.
+- `201 Created` → New resource successfully create hua.
+- `400 Bad Request` → Client ki request mein problem hai.
+- `401 Unauthorized` → Authentication required hai ya fail hui hai.
+- `404 Not Found` → Requested resource nahi mila.
+- `500 Internal Server Error` → Server ke andar error aaya hai.
+
+#### 2. Headers
+
+Response Headers response ke baare mein additional information provide karte hain.
+
+Examples:
+- `Content-Type: text/html` → Response body mein HTML hai.
+- `Content-Length: 1024` → Response body ka size bytes mein hai.
+- `Cache-Control: max-age=3600` → Caching instructions provide karta hai.
+
+#### 3. Body (Optional)
+
+- Body mein actual response data hota hai.
+- Ye HTML, CSS, JavaScript, JSON, Image ya other data ho sakta hai.
+- Har response mein body hona zaroori nahi hai.
+
+**Restaurant Example:**
+
+Ab chef tumhara Veg Burger prepare karke waiter ko de deta hai.
+
+Waiter tumhare paas aakar bolta hai:
+
+"Sir, aapka order ready hai!"
+
+Yahan:
+- **Status Code: 200 OK** → Order successfully prepare ho gaya.
+- **Headers:** Order ki additional information.
+- **Body:** Actual Veg Burger.
+
+Agar Burger available nahi hota, toh waiter tumhe inform karta ki order complete nahi ho sakta. Ye bhi server response ke similar hai.
+
+**Example HTTP/1.1 Response:**
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "message": "Order placed successfully",
+  "item": "Veg Burger",
+  "quantity": 2
+}
+```
+
+**In Short:** HTTP Response server ki taraf se client ko bheja gaya reply hota hai, jisme request ka result aur requested data hota hai.
+
+### Step 5: Browser Rendering
+
+- Jab browser ko server se HTTP Response milta hai, toh browser response ko process karta hai.
+- Agar response mein HTML hai, toh browser HTML ko parse karke DOM (Document Object Model) create karta hai.
+- CSS ko process karke CSSOM create karta hai.
+- JavaScript ko execute karta hai.
+- In sab processes ke through browser webpage ko render karta hai aur user ko screen par display karta hai.
+
+**Restaurant Example:**
+
+Jaise waiter tumhara Veg Burger tumhari table par serve karta hai aur ab tum usse dekh aur enjoy kar sakte ho.
+
+Exactly isi tarah browser server se received data ko process karke tumhari screen par webpage display karta hai.
+
+**In Short:** Browser server se received response ko process karta hai aur user ko webpage display karta hai.
+
+---
+
+## Q3 : What is HTTPs ?
+-- HTTPS (HyperText Transfer Protocol Secure) is the secure version of HTTP that encrypts communication between a web browser and a server using TLS (Transport Layer Secirity) - Formerly known as SSL.
+-- Jab tum internet par koi password , bank card details , ya personal message bhejta ho , toh wo data beech ke kai routers aur Wi-Fi networks se hokar guzarta hai
+-- Normal HTTP mein data bilkul khule aam (plain text) jata hai, jise koi bhi hacker beech mein padh ya badal sakta hai.
+-- HTTPS (HyperText Transfer Protocol Secure) usi HTTP ke upar ek suraksha kavach (Encryption layer) laga deta hai taaki tumhara data ek secret code mein badal jaye aur sirf asli website hi use padh sake.
+IN SHORT : Secure HTTP With Encryption using TLS
+
+## Q4 : How HTTPs is Different From HTTP ?
+1. Sceurity And Enryption
+    - HTTP: Data Plain Text mein travel karta hai.
+    - HTTPS: Data TLS Encryption (Symmetric + Asymmetric encryption) se scrambled/ciphertext ban jata hai (e.g., password123 ban jata hai x9#fK2@9Lm!). Beech mein koi hacker packet pakad bhi le toh padh nahi sakta.
+2. Default Port Number:
+    - HTTP: Default TCP Port 80 use karta hai.
+    - HTTPS: Default TCP Port 443 use karta hai.
+3. Authentication (SSL/TLS Certificate):
+    - HTTP: Koi identity check nahi hoti—koi bhi nakli website bank jaisa page bana kar tumhe dhokha de sakti hai.
+    - HTTPS: Website ke paas ek trusted Certificate Authority (CA) (jaise DigiCert, Let's Encrypt) ka digital SSL/TLS Certificate hota hai jo prove karta hai ki website asli hai (browser mein Padlock 🔒 icon dikhta hai).
+4. Data Integrity & SEO :
+    - HTTP: Raste mein ISP ya hacker webpage mein ads inject kar sakta hai ya data badal sakta hai. Google Chrome aisi sites ko "Not Secure" mark karta hai.
+    - HTTPS: Hashing (MAC) ki wajah se agar data mein 1 bit ka bhi badlav hua toh browser turant pakad leta hai. Google search rankings (SEO) mein bhi HTTPS websites ko priority milti hai.
+
+## Q5 : Explain GET , POST, PUT , PATCH and DELETE.
+-- Jab Bi Browser ya Mobile app kisi server se baat karta hai
+-- toh server ko yeh batana zaroori hota hai ki tum uus data ke saath kya action karna chahte ho  
+-- Jaise Data Dekhna  hai , naya banana hai , poora badalna hai , thoda sa sudharna hai , ya mitna ha.
+-- ya Sab krna ka Liya HTTP ke pas 5 Methods ha , Jin Ko CRUD Operation Ketha hain :
+    GET , POST , PUT , PATCH , aur DELETE
+-- GET(Read / Fetch Data) :
+    - Kaam : Server se data Mangna (jaise user profile ya products list load karna).
+    - Properties : Yeh Safe (server par kuch change nahi karta) aur Idempotent (10 baar call karo toh bhi same result milega) hota hai. Data URL query parameters mein jata hai (?id=10), request body nahi hoti.
+-- POST(Create New Resource) : 
+    - Kaam : Server par naya data create karna (jaise naya account signup karna ya naya order place karna). Data Request Body (JSON) mein jata hai.
+    - Properties : Yeh Non-Idempotent hai—agar tum payment ya order ki POST request galti se 2 baar bhej doge, toh 2 alag orders create ho jayenge!
+-- PUT (Full Update / Replace) : 
+    -  Kaam : Kisi existing resource ko poora replace karna. Isme tumhe object ki saari fields bhejni padti hain (agar koi field chhod di, toh wo null ho sakti hai).
+    - Properties: Yeh Idempotent hai—ek hi data ke saath PUT 5 baar bhejo, database mein final result wahi same rahega.
+-- PATCH (Partial Update) :
+    - Kisi existing resource ki sirf kuch specific fields update karna (jaise sirf user ka password ya email badalna). Isse bandwidth bachti hai kyunki poora object nahi bhejna padta.
+-- DELETE (Remove Karna):
+    - Exisitng Data Ko System se Remove Krna.
+
+## Q6 : What is Idempotency in HTTP?
+
+### 1. Simple Explanation & Daily Life Example (Purpose)
+**Purpose:** Internet kabhi-kabhi unstable hota hai—agar tumne kisi website par button dabaya aur network glitch ki wajah se response nahi aaya, toh tumhara browser ya app automatically us request ko dobara bhej (retry kar) sakta hai. **Idempotency** ek aisi property hai jo guarantee deti hai ki **chahe tum ek hi request ko 1 baar bhejo ya galti se 10 baar bhej do, server par uska final asar (result) bilkul ek jaisa rahega**—koi duplicate entry ya nuksan nahi hoga.
+
+**Daily Life Example:**
+Socho tumhare paas **2 alag-alag buttons** hain:
+1. **Idempotent Button = Lift (Elevator) ka Call Button (`5th Floor`):**
+   Tumne 5th floor par jaane ke liye button ek baar dabaya -> lift 5th floor ke liye book ho gayi. Agar gusse ya jaldi mein tumne us button ko **10 baar aur daba diya**, toh kya 10 alag-alag lifts aa jayengi? **Nahi!** Final result wahi rahega—ek hi lift 5th floor par aayegi.
+2. **Non-Idempotent Button = Coffee Vending Machine ka "Order & Pay ₹50" Button:**
+   Tumne ek baar button dabaya -> ₹50 kat gaye aur 1 coffee bani. Agar tumne galti se **2 baar button daba diya**, toh ₹100 kat jayenge aur 2 coffees ban jayengi! Yahan har click se naya side-effect ho raha hai, isliye yeh **Idempotent nahi hai**.
+
+---
+
+### 2. Technical Connection
+Ab is Lift Button aur Coffee Machine wale example ko HTTP Methods aur REST APIs se relate karte hain:
+
+Technically, ek HTTP method **Idempotent** tab kahlata hai jab **ek hi request ko multiple times bhejne par server ka state (database ka data) bilkul wahi rahe jo pehli baar bhejne par hua tha** (bhale hi response status code alag aaye, jaise pehli baar `200 OK` aur doosri baar `404 Not Found`).
+
+**Kaunse HTTP Methods Idempotent hain aur Kaunse Nahi?**
+
+1. **Idempotent Methods (`GET`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`):**
+   * **`GET` (Idempotent & Safe):** `GET /users/10` ko 1 baar chalao ya 100 baar, database mein kuch change nahi hota—har baar wahi user data read hota hai.
+   * **`PUT` (Idempotent):** `PUT /users/10` ke saath `{ "city": "Jammu" }` 5 baar bhejoge, toh har baar `User 10` ki city `"Jammu"` hi set hogi—server ka final state bilkul same rahega.
+   * **`DELETE` (Idempotent):** `DELETE /users/10` pehli baar chalaoge toh `User 10` delete ho jayega (`200 OK`). Doosri aur teesri baar chalaoge toh `404 Not Found` aayega, par **server ka state bilkul same rahega** (yani `User 10` deleted hi rahega, koi aur user delete nahi hoga).
+
+2. **Non-Idempotent Methods (`POST` aur usually `PATCH`):**
+   * **`POST` (Not Idempotent):** `POST /orders` bhejne par har baar ek **naya** order ID create hota hai. Agar network timeout hone par client `POST /payments` dobara bhej de, toh user ke bank account se **2 baar paise kat jayenge**! (Isliye payment gateways mein developers custom **`Idempotency-Key`** header bhejte hain).
+   * **`PATCH` (Usually Not Idempotent, though can be made so):** Agar `PATCH` mein relative operation ho jaise `{ "incrementAgeBy": 1 }`, toh 3 baar chalane par age `+3` badh jayegi (state badal gaya!). Haan, agar sirf `{ "city": "Delhi" }` set karein toh wo idempotent ki tarah behave kar sakta hai.
+
+---
+
+## Q7 : Explain HTTP Status Code ?
+1. 200 OK (Success) :  
+    - Request bilkul successful rahi aur server ne requested data (HTML page ya JSON response) wapas bhej diya. Usually GET, PUT, ya PATCH ke saath aata hai.
+    - Yeh lijiye aapka passbook print ho gaya, kaam done!
+2. 201 Created (Resource Created) :
+    - Request successful rahi aur server/database mein ek naya record create ho gaya hai (jaise naya user signup ya naya order). Usually POST request ke response mein aata hai.
+    - Aapka naya bank account khul gaya hai, yeh rahi nayi account copy!
+3. 301 Bad Request (Client Input Error) : 
+    - Client ne galat syntax, missing fields, ya invalid JSON bheja hai jise server samajh ya validate nahi kar pa raha (e.g., email field mein bina @ ke text bhej dena).
+4. 401 Unauthorized (Authentication Required):
+    - Client ne khud ko authenticate (Login) nahi kiya hai, ya uska JWT Token / Session expire ho gaya hai. (Naam "Unauthorized" hai, par asli matlab "Unauthenticated" hota hai—yani "Tum kaun ho? Pehle login karo!").
+5. 403 Forbidden (Permission Denied) :
+    - Server ko pata hai ki tum kaun ho (tum logged-in ho), par tumhare paas is resource ko access karne ka adhikar (Authorization) nahi hai (jaise ek normal user ka /admin/dashboard kholne ki koshish karna).
+6. 404 Not Found (Resource Missing):
+    - Server tak connection toh pahunch gaya, par jo URL path ya record ID tum maang rahe ho wo server par exist hi nahi karta.
+7. 500 Internal Server Error (Server Crash / Bug):
+    - Client ki request bilkul sahi thi, par backend server ke code mein koi unhandled exception, null pointer error, ya database crash ho gaya.
+
+## Q8 : What are HTTP Request and Response Headers?
+-- Jab tum internet par koi data maangte ho ya server tumhe koi webpage bhejta hai, toh sirf asli content (Body) bhejna kaafi nahi hota. 
+-- Dono ko ek-doosre ko kuch extra jaankari (Metadata) bhi deni padti hai—jaise "Main kaunsa browser use kar raha hoon?", "Mujhe data English mein chahiye ya Hindi mein?", ya "Yeh file kitni badi hai aur kab expire hogi?"
+-- Isi extra jaankari ko HTTP Request aur Response Headers kehte hain.
+-- HTTP Request Headers (Client -> Server) : Yeh headers Browser ya Mobile App server ko bhejta hai taaki server ko client ki pehchan aur zaroorat pata chale:
+    - Host : Kis domain par request ja rahi hai (e.g., Host: www.google.com).
+    - User-Agent: Client kaunsa browser, OS, ya device use kar raha hai (e.g., Mozilla/5.0 (Windows NT 10.0) Chrome/120.0).
+    - Authorization: User ki login identity ya token bhejne ke liye (e.g., Bearer eyJhbGciOiJIUzI1Ni...).
+    - Accept: Client kis format mein response chahta hai (e.g., Accept: application/json ya text/html).
+    - Cookie: Purane stored session cookies server ko wapas bhejne ke liye.
+-- HTTP Response Headers (Server -> Client) : Yeh headers Server client ko bhejta hai taaki browser ko pata chale ki aane wale data ko kaise dikhana aur store karna hai:
+    - Content-Type : Response body Kis format mein hai (e.g. application/json, text/html; charset=UTF-8, image/png)
+    - Content-Length: Response body ka exact size bytes mein (e.g., Content-Length: 4520).
+    - Set-Cookie: Browser ko bolna ki yeh session ID ya token apne paas save kar le.
+    - Cache-Control: Browser ko batana ki is file ko kitni der tak cache (memory) mein save rakhna hai (e.g., max-age=3600).
+    - Location: Redirection (301/302) ke case mein naya URL batana.
+
+## Q9 : What we Need Cookies And Session?
+-- HTTP ek Stateless Protocol ha.
+-- Suppose Tum na Login kiya , phir new page open kiya , toh server bhool jata hai ki tum kaun ho,
+-- Is bhulakkadpan ko door karne aur user ko logged-in rakhne (ya shopping cart yaad rakhne) ke liye Cookies aur Sessions ka use hota hai.
+-- Cookies and Sessions are used together to maintain user state (like login status and shopping carts) across multiple requests:
+
+## Q10 : What Are Cookies?
+-- Client Side Storage 
+-- User ke Web Browser (Client machine) mein ek chhoti text file ke roop main store hoti hai (max size ~ 4KB).
+-- Kaise Kaam Karti hai ?
+    -- Server HTTP response main **Set-Cookie: session_id=xyz987** bhejta hai.
+    -- Browser ise save kar leta hai , aur uske baad us website ke har ek HTTP request ke saath automatically **Cookie: session_id=ayz987** header mein wapas bhejta hai.
+-- Security & Lifespan :  Kyunki yeh user ke device par hoti hai, user ise dekh, edit, ya delete kar sakta hai (isliye sensitive password kabhi cookie mein seedha nahi rakhte). Iski expiry set ki ja sakti hai (days/months).
+-- Example : Tumhari Kalai par Bandha Entry Wristband / Token Number (Band #505):
+    - Jab tum ticket counter par apna ID card dikha kar entry lete ho, toh guard tumhare haath par ek chhota sa paper wristband (Band #505) baandh deta hai.
+    - Yeh wristband tumhare paas (Client side) rehta hai. Ab jab bhi tum kisi ride par jaoge, tumhe baar-baar apna Aadhaar card dikhane ki zaroorat nahi—bas apna wristband dikhao aur entry mil jayegi!
+
+## Q11 : What are Session 
+-- Server Side Storage
+-- Web Server ki memory (RAM), database, ya Redis cache mein store hota hai.
+-- Kaise Kaam Karta ha 
+    - Jab user login karta hai, toh server ek unique random Session ID banata hai aur us ID ke against user ka saara data (User ID, Role, Cart items, Permissions) server par save kar leta hai.
+    - Phir sirf woh Session ID ek cookie ke zariye browser ko bhej diya jata hai.
+-- Security And LifeSpan : Yeh bahut secure hota hai kyunki client ko asli data nahi milta, sirf ek random reference ID milti hai. Jaise hi user Logout karta hai ya browser close/timeout hota hai, server par session destroy ho jata hai.
+-- Example : Hotel/Park ke Computer Register mein Likha Tumhara Poora Record
+    - Park ke main computer (Server side) mein Band #505 ke saamne tumhari poori details save hain: "Naam: Amit, VIP Package: Yes, Wallet Balance: ₹2,000, Entry Time: 10 AM".
+    - Tumhe sirf ek chhota sa number (Band #505) diya gaya hai taaki koi tumhare haath ka band badal kar apna wallet balance ₹2,000 se ₹50,000 na kar le—asli sensitive data server ke andar safe rehta hai!
+
+## Q12 : What is JWT ? 
+-- JWT ka full form JSON Web Token hai.
+-- JWT ek compact aur URL-safe token format hai jo Client aur Server ke beech information securely transfer karne ke liye use hota hai.
+-- JWT Authentication mein user successfully login karta hai, toh server ek JWT Token generate karke client ko send karta hai.
+-- Client is token ko future requests ke saath server ko send karta hai.
+-- Server token verify karke identify karta hai ki request authenticated user ki taraf se aayi hai ya nahi.
+-- JWT commonly authentication aur authorization workflows mein use hota hai.
+-- In Short: JWT ek token-based authentication mechanism hai jisme server user ko authenticate karne ke baad ek token issue karta hai, aur client future requests mein us token ko send karta hai.
+1. Header (Metadata)
+    - Batata hai ki token ka type JWT hai aur signing ke liye kaunsa algorithm use hua hai (e.g., HS256 ya RS256).
+2. Payload (Claims / User Data):
+    - Isme user ki details hoti hain (e.g., userId: 101, role: "admin", exp: 1735689600).
+    - Important Security Rule: Payload sirf Base64Url Encoded hota hai, Encrypted nahi! Koi bhi ise decode karke padh sakta hai, isliye JWT payload mein kabhi bhi password ya credit card number nahi rakhte.
+3. Signature (Tamper-Proof Lock):
+    - Server Header + Payload ko apne ek Secret Key ke saath hash karke Signature banata hai. Agar hacker payload mein role: "user" ko badal kar "admin" kar de, toh signature toot jayega aur server request reject kar dega.
+
+## Q13 : Why Need JWT ?
+-- Purane Session-based login system mein server ko har logged-in user ka record apni memory (RAM/Database) mein sambhal kar rakhna padta tha.
+-- Agar ek saath 10 lakh users login kar lein, toh server ki memory full ho jati hai aur multiple servers ke beech session share karna mushkil ho jata hai.
+-- JWT (JSON Web Token) ek aisa Stateless (bina server memory kharch kiye) digital pass hai jisme user ki saari zaroori pehchan likhi hoti hai aur uspar server ki ek secret digital mohar (signature) lagi hoti hai—taaki server ko database check kiye bina hi pata chal jaye ki user asli hai!
+-- Example : Socho tum kisi VIP Concert ya Airport mein ja rahe ho:
+    - Purana Session System: Security guard ke paas ek mota register hai. Tum apna token number dete ho, guard har baar register khol kar tumhara naam check karta hai tab entry deta hai (Bahut time aur mehnat lagti hai!).
+    - JWT System = Hologram Stamp Wala VIP Boarding Pass:
+        - Jab tum ticket counter (Login) par apna ID card dikhate ho, toh officer tumhe ek printed VIP Pass deta hai jisme likha hai: "Naam: Amit | Seat: VIP-1 | Valid Till: 10 PM", aur neeche officer apna unique secret digital signature (stamp) laga deta hai.
+        - Ab jab tum concert ke kisi bhi gate par jaoge, toh guard ko koi register check karne ki zaroorat nahi! Wo bas pass par laga Signature verify karega. Agar kisi ne pen se Seat: Normal ko kaat kar VIP-1 likhne ki koshish ki, toh signature match nahi hoga aur guard turant pakad lega ki pass nakli hai!
+
+## Q14 : JWT Authentication Kaise Kaam Karta Hai? (Step-by-Step Flow):
+-- Imagine karo tum ek restaurant ki website par login karte ho, jahan tum food order kar sakte ho.
+-- Yahan : 
+    - Customer = User
+    - Restaurant Website = Client (Browser)
+    - Restaurant Server = Backend Server
+    - Entry Pass = JWT Token
+-- Ab samajhte hain complete flow:
+Step 1: User Login (Client → Server)
+    - Sabse pehle user website par login karta hai.
+    - User apna Email/Username aur Password enter karta hai.
+    - Browser ye credentials HTTP POST Request ke through server ko send karta hai.
+    - Ye request HTTPS ke through send honi chahiye taaki credentials encrypted rahen.
+    Example : 
+    POST /login HTTP/1.1
+    Host: restaurant.com
+    Content-Type: application/json
+
+    {
+        "email": "user@gmail.com",
+        "password": "mypassword123"
+    }
+Step 2 : Server Validates User Credentials
+    - Jab server ko login request receive hoti hai, toh server database mein user ko search karta hai.
+    - Agar user exist karta hai, toh server provided password ko database mein stored password hash ke saath verify karta hai.
+    - Password verification ke liye bcrypt ya Argon2 jaise password hashing algorithms use kiye ja sakte hain.
+    - Agar credentials valid hain, toh user successfully authenticate ho jata hai.
+    - Agar credentials invalid hain, toh server 401 Unauthorized response return karta hai.
+Step 3 : Server Generates JWT Token
+    - User successfully authenticate hone ke baad server ek JWT Token generate karta hai.
+    - Is token mein user se related information store hoti hai, jise Payload (Claims) kehte hain.
+    - Example: User ID, Role, Issued At Time aur Expiration Time.
+    - Server token ko apne Secret Key (Symmetric Algorithm) ya Private Key (Asymmetric Algorithm) se sign karta hai.
+    - Is signing process ki wajah se server future mein verify kar sakta hai ki token genuine hai aur uske contents modify nahi hue hain.
+    Example JWT Payload:
+    {
+        "userId": 101,   -> User ki Unique ID 
+        "role": "customer", -> User ka Role 
+        "iat": 1796380800, -> Token kab Issue hua
+        "exp": 1796384400   -> Token kab Expire.
+    }
+Step 4 : Server Sends JWT to Client
+    - JWT generate hone ke baad server token ko HTTP Response ke through client ko send karta hai.
+    - Client token receive karta hai aur future requests ke liye securely store karta hai.
+    - Commonly JWT ko HttpOnly, Secure aur appropriate SameSite attributes wale Cookie mein store kiya ja sakta hai.
+    Example : 
+        HTTP/1.1 200 OK
+        Content-Type: application/json
+
+        {
+            "message": "Login Successful",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        }
+Step 5 : Client Sends JWT with Future Requests
+    - Ab jab bhi user koi protected resource access karna chahta hai, toh client apni request ke saath JWT Token send karta hai.
+    - Usually JWT ko HTTP Request ke Authorization Header mein send kiya jata hai.
+    - Iske liye commonly Bearer authentication scheme use hoti hai.
+    - Example Request
+        GET /profile HTTP/1.1
+        Host: resturant.com
+        Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+Step 6: Server Verifies JWT Token
+    - Jab server ko JWT Token receive hota hai, toh server token ki verification karta hai.
+    - Server verify karta hai:
+        1. Token ka signature valid hai ya nahi.
+        2. Token expire toh nahi ho gaya
+        3. Token expected issuer aur audience ke liye hai ya nahi, agar ye claims configured hain.
+        4. Token ka algorithm expected algorithm se match karta hai ya nahi.
+    - Agar token valid hai, toh server token ke payload se user ki information extract karta hai.
+    - Uske baad server check karta hai ki user requested resource access karne ke liye authorized hai ya nahi.
+    - Agar token invalid hai, toh server generally 401 Unauthorized return karta hai.
+    - Agar user authenticated hai lekin uske paas required permission nahi hai, toh 403 Forbidden return kiya ja sakta hai.
+Step 7 : Server Sends Protected Resource (Response)
+    - Agar JWT valid hai aur user authorized hai, toh server requested resource access karne deta hai.
+    - Server database se required information retrieve karta hai.
+    - Finally, server client ko successful HTTP Response send karta hai.
+    - Example :
+       HTTP/1.1 200 OK
+       Content-Type: application/json
+
+       {
+            "userId": 101,
+            "name": "Rahul",
+            "email": "user@gmail.com",
+            "role": "customer"
+        }
+
+## Q15 : What is CORS ?
+-- CORS = Cross-Origin Resource Sharing
+-- CORS browser ka security system hai jo check karta hai ki ek website ko doosre server se data access karne ki permission hai ya nahi.
+-- Example
+    - Imagine karo tum ek E-commerce application bana rahe ho.
+    - Frontend: React application
+    - Backend: C# ASP.NET Core Web API
+    - Ab frontend backend ko request bhejta hai :   
+        fetch("https://localhost:5000/api/products");
+    - Browser check karega:
+        "Kya localhost:3000 ko localhost:5000 se data access karne ki permission hai?"
+    - Agar permission nahi hai, toh browser CORS error dega.
+
+## Q14 : Where do we configure CORS in ASP.NET Core?
+-- We configuare CORS in Program.cs using :
+    - AddCors() – To define CORS policies.
+    - UseCors() – To enable CORS middleware.
+
+## Q15 : Can we solve CORS from frontend?
+-- No. CORS permissions must be provided by the server. The browser enforces those permissions.
+
+## Q16 : Browsers CORS Kyun Enforce Karte Hain? 
+-- Imagine karo tumhara ek bank account hai, aur tumne apni banking website open kar rakhi hai.
+-- Tum bank ki website par login ho: "https://mybank.com"
+-- Ab imagine karo: Tum ek unknown website open karte ho:
+    https://hackersite.com
+-- Ye website background mein tumhare bank ko request bhejne ki koshish karti hai.
+-- Example : POST https://mybank.com/transfer
+    - Request ka purpose hai tumhare bank account se kisi doosre account mein money transfer karna.
+-- Problem Kya Ho Sakti Hai ?
+    - Browser ke paas tumhare bank ke login cookies ho sakte hain.
+    - Agar browser bina security check ke har website ko bank ka response read karne de, toh malicious website tumhare private bank data ko access karne ki koshish kar sakti hai.
+-- CORS kya karta hai?
+    -- CORS browser ka security guard hai.
+    -- Jaise bank ka security guard check karta hai ki kaun bank ke andar aa sakta hai, waise hi browser check karta hai ki kaunsi website doosre server ka response read kar sakti hai.
+        - Trusted website → Permission mil sakti hai.
+        - Untrusted website → Response access karne se browser rok sakta hai.
+
+## Q17 : What is the Same-Origin Policy?
+-- Jab tum ek hi browser mein ek saath kai tabs khol kar rakhte ho—maan lo ek tab mein tumhara Bank Account khula hai aur doosre tab mein tum kisi anjani website (ya blog) par click kar dete ho
+-- toh browser ko yeh pakka karna hota hai ki anjani website ka code chupke se tumhare Bank wale tab ka data na padh le
+-- Isi security deewar ko Same-Origin Policy (SOP) kehte hain
+
+## Q18 : What is  HTTP/1.1?
+-- Was Introduced in 1997
+-- Text Based ha And Sequential ha.
+-- Transport Protocol: TCP.
+-- Kaam karne ka tarika: Yeh Plain Text format use karta hai. Ek TCP connection par ek waqt mein sirf ek request-response hi chal sakta hai (Pipelining mein HTTP Head-of-Line Blocking hoti thi).
+-- Workaround: Browsers ek hi domain ke liye 6 parallel TCP connections kholte the (jisse bahut zyada CPU/RAM waste hoti thi) aur har baar heavy text headers repeat hote the.
+
+## Q19 : HTTP/2 :
+-- Was introduced in 2015 
+-- Binary Framing & Multiplexing over TCP
+-- Transport Protocol: TCP (usually with TLS/HTTPS).
+-- Major Upgrades:
+    - Binary Protocol: Text ke bajay 0 aur 1 (Binary frames) mein data bhejta hai—fast aur error-free parsing.
+    - Multiplexing: Ek hi single TCP connection par multiple streams (requests & responses) parallel mein bhej sakta hai—6 alag connections kholne ki zaroorat khatam!
+    - HPACK Header Compression: Baar-baar repeat hone wale headers ko compress karke bandwidth bachata hai.
+-- Limitation: Kyunki neeche abhi bhi TCP hai, agar 1 TCP packet loss ho jaye toh saari parallel HTTP/2 streams freeze ho jati hain (TCP Head-of-Line Blocking).
+
+## Q20 : HTTP/3 ?
+-- 2022
+-- QUIC Protocol over UDP
+-- Transport Protocol: QUIC (built on top of UDP), jisme TLS 1.3 encryption andar hi built-in hoti hai.
+-- Major Upgrades:
+    -- Zero TCP Head-of-Line Blocking: QUIC mein har stream independent hoti hai. Ek stream ka packet loss baaki streams ko block nahi karta.
+    -- Faster Connection Setup (0-RTT / 1-RTT): TCP + TLS ke alag-alag handshakes (2–3 round trips) ke bajay QUIC ek hi step mein connection aur encryption dono setup kar leta hai.
+    -- Connection Migration: Agar tum ghar ke Wi-Fi se nikal kar Mobile 5G par switch hote ho, toh IP badalne par bhi tumhara download ya video call nahi tootti—kyunki QUIC IP ke bajay ek unique Connection ID use karta hai!
+
+# 6. DNS 
+## 1. What is DNS ?
+-- DNS stands for Domain Name System.
+-- DNS internet ki phone directory ki tarah hota hai.
+-- Jaise tum apne mobile mein kisi person ka naam save karte ho, aur phone uska number find kar leta hai.
+-- Waise hi DNS website ke naam ko uske IP address mein convert karta hai.
+-- Example : www.google.com  ==> 142.250.x.x (illustrative IP)
+
+## 2. why do we need it?
+-- Imagine karo agar DNS nahi hota.
+-- Tumhe har website ka IP address yaad rakhna padta
+-- Bahut difficult hota, right?
+-- DNS ki wajah se humein IP addresses yaad nahi rakhne padte. Hum easy domain names use kar sakte hain.
+-- DNS = Human-friendly name → Machine-friendly IP address.
+
+## 3. How to Get Ip Address of a WebSite In C# ?
+-- IPHostEntry entry = Dns.GetHostEntry("WebSite.com");
+
+## 4. Explain the complete DNS Resolution Process.
+- Step 1 : Browser and Operating System check
+    -- Tum browser mein enter karte ho: https://www.mybank.com
+    -- Browser aur operating system check karte hain ki is domain ka IP address already available hai ya nahi.
+    -- Common Places To Check :
+        - Browser DNS Cache
+        - Operating System DNS cache
+        - Hosts file
+    -- Agar IP address mil gaya: DNS resolution ke further steps ki zaroorat nahi ho sakti.
+    -- Agar nahi mila: Request DNS resolver ko bheji jaati hai.
+    **InShort : check Own or opearting system cache , if not avilable pass to DNS Recursive Resolver**
+
+- Step 2 : DNS Recursive Resolver
+    -- Ab request DNS Recursive Resolver ke paas jaati hai.
+    -- Example : 
+        Google DNS : 8.8.8.8
+        Cloudfare DNS : 1.1.1.1
+    -- Resolver ka kaam hai domain ka IP address find karna.
+    -- Sabse pehle resolver apna DNS cache check karta hai.
+    -- Agar cache mein IP available hai aur TTL expire nahi hua, toh wahi IP return kar deta hai.
+    -- Otherwise, resolver DNS hierarchy se answer find karta hai.
+    **InShort : Check Own Cache , If Not Found Go To Root DNS Server**
+
+- Step 3: Root DNS Server
+    -- Agar resolver ko IP nahi milta, toh woh Root DNS Server se query karta hai.
+    -- Resolver poochta hai: "www.mybank.com ka IP address kahan milega?"
+    -- Root server directly IP address nahi deta.
+    -- Woh batata hai: "Is domain ka extension .com hai. Tum .com TLD DNS servers se contact karo."
+    **InShort : This Provide The Extention ".com , .org" And Tell DNS Resolvr To Connect with TLD DNS Server**
+
+- Step 4 : TLD DNS Server
+    -- TLD stands for Top-Level Domain.
+    -- Example : .com , .org , .in , .net
+    -- Ab resolver .com TLD DNS Server ko query karta hai.
+    -- TLD server check karta hai ki mybank.com ka authoritative DNS server kaunsa hai.
+    -- Woh resolver ko authoritative name server ki information deta hai.
+    **InShort : Provide the Authorized DNS Server For Website**
+
+- Step 5 : Authoritative DNS Server
+    -- Finally resolver authoritative DNS server ke paas pahunchta hai.
+    -- Ye server domain ke actual DNS records maintain karta hai.
+    -- Resolver poochta hai : "What is the A record for www.mybank.com?"
+    -- Authoritative server response deta hai:
+        www.mybank.com
+
+        Type: A
+        IP: 203.0.113.10
+        TTL: 3600 seconds
+    -- Ab resolver IP address ko cache karta hai aur client ko return kar deta hai.
+    **InShort : Resolve the DNS name And Provide With Ip and TTL Time**
+
+- Step 6 : Browser connects to the server
+    -- Ab browser ke paas IP address aa gaya.
+    -- Browser us IP address se connection establish karta hai.
+    -- Agar HTTPS hai, toh aage TCP connection aur TLS handshake jaise steps hote hain.
+    -- Finally browser HTTP request bhejta hai aur bank website ka response receive karta hai.
+
+## 5. What are Recursive and Iterative DNS Queries?
+-- Resursive DNS Query : Client resolver se kehta hai: "Mujhe final IP address chahiye. Tum poora process complete karke do."
+
+-- Iterative Query: Resolver DNS servers se kehta hai: "Agar tumhare paas answer nahi hai, toh mujhe next DNS server ka address bata do."
+
+## 6. What are Root, TLD and Authoritative DNS Servers?
+- Root DNS Server : This Provide The Extention ".com , .org" And Tell DNS Resolvr To Connect with TLD DNS Server.
+
+- TLD DNS Server : Provide the Authorized DNS Server For Website
+
+- Authoritative DNS Servers : This Provide the Actual Ip Address To DNS Recursive Resolver
+
+## 7. What is DNS Caching and TTL?
+-- Imagine tumne ek baar www.mybank.com ka IP address find kar liya.
+-- Agar tum dobara same website open karte ho, toh har baar Root, TLD aur Authoritative DNS servers ko query karne ki zaroorat nahi hoti.
+-- DNS result cache mein store ho sakta hai.
+-- TTL = Time To Live
+-- TTL batata hai ki DNS record kitne time tak cache mein valid reh sakta hai.
+-- Example
+     Domain: www.mybank.com
+    IP: 203.0.113.10
+    TTL: 3600 seconds (1 Hour)
+
+## 8. What are A, AAAA, CNAME and MX Records?
+- A Record – Domain to IPv4 Address - Ye domain name ko IPv4 address se map karta hai.
+- AAAA Record – Domain to IPv6 Address - Ye domain name ko IPv6 address se map karta hai.
+- CNAME Record – Domain to Another Domain - CNAME ek domain name ko doosre domain name ka alias banata hai.
+- MX Record – Mail Exchange Record - MX Record batata hai ki kisi domain ke emails receive karne ke liye kaunsa mail server responsible hai.
+
+## 9. What happens when DNS resolution fails?
+When DNS resolution fails, the client cannot resolve the domain name into an IP address. Therefore, it cannot establish a new connection to the destination server using that hostname. Common reasons include DNS server unavailability, incorrect domain names, network issues, and DNS configuration problems. In C#, we handle these failures using exception handling, controlled retries, logging, and monitoring.
+
+## 10. Why does DNS use UDP? Can DNS use TCP?
+DNS primarily uses **UDP (port 53)** because DNS queries and responses are usually small, and UDP has low overhead.
+
+### Why does DNS use UDP?
+1. UDP is connectionless; it does not require a TCP three-way handshake.
+2. It has a smaller header (8 bytes), so overhead is low.
+3. DNS queries and responses are generally small.
+4. It provides faster communication for typical DNS lookups.
+
+**Example:** When we access `www.google.com`, our system sends a DNS query to resolve the domain into an IP address. UDP allows this request-response communication without establishing a TCP connection first.
+
+### Can DNS use TCP?
+Yes. DNS can also use TCP on port 53.
+
+TCP is used in situations such as:
+1. **Large DNS responses:** If a UDP response is truncated, the client may retry using TCP.
+2. **Zone transfers:** DNS servers use TCP to transfer DNS zone data.
+3. **Reliable data transfer:** TCP provides ordered and reliable delivery.
+
+### UDP vs TCP in DNS
+
+| UDP | TCP |
+|---|---|
+| Connectionless | Connection-oriented |
+| Low overhead | Higher overhead |
+| Usually used for normal DNS queries | Used for zone transfers and large responses |
+| No delivery guarantee | Reliable delivery |
+
+### Interview-ready answer
+
+DNS primarily uses UDP because most DNS queries and responses are small, and UDP provides low overhead without requiring a connection setup. However, DNS can also use TCP, especially for zone transfers and when a DNS response is too large or gets truncated over UDP.
+
+**Important:** DNS uses both UDP and TCP, generally on port 53.
