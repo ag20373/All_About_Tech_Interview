@@ -2209,3 +2209,208 @@ TCP is used in situations such as:
 DNS primarily uses UDP because most DNS queries and responses are small, and UDP provides low overhead without requiring a connection setup. However, DNS can also use TCP, especially for zone transfers and when a DNS response is too large or gets truncated over UDP.
 
 **Important:** DNS uses both UDP and TCP, generally on port 53.
+
+# 7. Network Security
+## Q1 : What is Encryption ?
+-- Internet pe Koi bi bheja jua message Jasa OTP , Password , Whatsapp message .
+-- Hum nahi chata koi vo data bich pe padh saka.
+-- Tho data hacker se bachna ka liya secret code (Ciphertext) mein badla jata hai—ise Encryption kehte hain.
+-- Types : Symmetric And Asymmetric.
+
+## Q2 : What is Symmetric Encryption ?
+-- Symmetric Encryption (Single Shared key) : 
+    - Mechanism: Sender aur Receiver dono ke paas ek hi Secret Key hoti hai. Sender Plaintext + Secret Key se data encrypt karta hai, aur Receiver Ciphertext + Same Secret Key se decrypt karta hai.
+    - Speed & Efficiency: Yeh mathematical calculations mein bahut lightweight hoti hai—isliye 100x se 1000x faster hoti hai aur bade files, video streams, ya poora HTTPS web traffic encrypt karne ke liye use hoti hai.
+    - Famous Algorithms: AES (Advanced Encryption Standard - AES-128, AES-256), ChaCha20, DES (purana).
+    - Main Challenge: Key Exchange Problem — internet par pehli baar dono parties ke beech wo single secret key safely kaise share ki jaye?
+
+## Q3 : What is Asymmetric Encryption ?
+-- Asymmetric Encryption (Public Key + Private Key Pair):
+    - Mechanism: Isme mathematically linked 2 keys ka pair banta hai:
+        - Public Key : Duniya mein kisi ke saath bhi openly share ki ja sakti hai (e.g., website ke SSL Certificate mein hoti hai).
+        - Private Key: Server ya owner apne paas strictly secret rakhta hai—kabhi internet par nahi bhejta.
+        - Rule: Jo data Public Key se encrypt hota hai, wo sirf Private Key se decrypt ho sakta hai (aur Digital Signatures mein iska ulta hota hai!).
+    - Speed & Efficiency: Isme bade prime numbers aur complex math (RSA/Elliptic Curve) lagti hai, isliye yeh bahut slow aur CPU-heavy hoti hai.
+    - Famous Algorithms: RSA, ECC (Elliptic Curve Cryptography), Diffie-Hellman (ECDHE).
+
+## Q4 : Difference In Encryption And Hashing ?
+-- Encryption (Confidentiality — Two-Way Reversible Process) :
+    - Kaise kaam karta hai? Plaintext data ko ek Encryption Algorithm (e.g., AES, RSA) aur ek Key ki madad se unreadable Ciphertext mein badla jata hai. Sahi Decryption Key hone par use wapas original Plaintext mein recover kiya ja sakta hai.
+    - Goal: Data Confidentiality (Data in transit aur data at rest ko chori hone se bachana).
+    - Use Cases: HTTPS/TLS traffic, WhatsApp end-to-end encrypted messages, VPN tunnels, aur cloud disk encryption.
+
+-- Hashing (Integrity & Password Verification — One-Way Irreversible Process):
+    - Kaise kaam karta hai? Kisi bhi size ke input data (ek word ya 10 GB ki movie file) ko ek Cryptographic Hash Function (e.g., SHA-256, bcrypt, Argon2) se guzara jata hai, jo ek fixed-length unique string (Hash Digest) banata hai.
+    - Key Properties:
+        - One-Way (Irreversible): Hash se original input kabhi wapas nahi nikala ja sakta (koi decryption key nahi hoti).
+        - Deterministic: Same input hamesha exact same hash output dega.
+    - Goal: Data Integrity (file tampering check karna) aur Secure Password Storage (Salted Hashing ke saath).
+
+## Q5 : What is SSL and TSL ?
+-- Defination
+    - Jab tum kisi website par HTTPS aur browser mein Padlock 🔒 icon dekhte ho,
+    - toh tumhara data ek secure tunnel ke andar encrypt hokar jata hai.
+    - Is security system ka purana naam SSL (Secure Sockets Layer) tha, aur jab isme purani galtiyan aur security holes mile, toh scientists ne ise upgrade karke ek naya, super-strong naam aur version banaya jise TLS (Transport Layer Security) kehte hain.
+
+-- SSL 
+    - Secure Sockets Layers
+    - Legacy & Deprecated
+    - History : Netscape ne 1990s mein develop kiya(SSL 1.0 kabhi releae nahi hua , SSL 2.0 1995 mein aur SSL 3.0 1996 mein aaya).
+    - Status Today : 100% Deprecated (Banned) by IETF (Internet Engineering Task Force). Isme serious cryptographic vulnerabilities thin (jaise POODLE, DROWN, aur weak RC4/MD5 ciphers), isliye modern browsers aur servers SSL ko completely block karte hain.
+
+-- TLS
+    - Transport Layer Security
+    - Modern Standard
+    - History: 1999 mein IETF ne SSL 3.0 ko upgrade karke standard banaya aur iska naam TLS 1.0 rakha (yani TLS 1.0 basically SSL 3.1 tha). Uske baad TLS 1.1 (2006), TLS 1.2 (2008), aur TLS 1.3 (2018) aaye.
+    - Status Today: Aaj ke internet par sirf TLS 1.2 aur TLS 1.3 hi active aur secure maane jaate hain (TLS 1.0 aur 1.1 bhi 2020–2021 mein retire ho chuke hain).
+
+-- TLS Mein SSL Ke Muqable Kya Bade Upgrades Hue?
+    - Faster Handshake (TLS 1.3): Purane SSL aur TLS 1.2 mein handshake ke liye 2 Round-Trips (2-RTT) lagte the; modern TLS 1.3 ne ise sirf 1-RTT (aur repeat visits par 0-RTT) kar diya hai, jisse HTTPS websites bahut fast khulti hain.
+    - Stronger Cipher Suites: TLS ne purane kamzor algorithms (MD5, SHA-1, RC4, static RSA key exchange) ko hata kar modern AEAD ciphers (AES-GCM, ChaCha20-Poly1305) aur Perfect Forward Secrecy (ECDHE) ko mandatory kar diya.
+    - Better Message Authentication: SSL mein purana MAC (Message Authentication Code) use hota tha, jabki TLS modern HMAC use karta hai taaki data tampering bilkul na ho sake.
+
+## Q6 : What is a Digital Certificate ?
+-- Jab tum kisi website (jaise sbi.co.in ya amazon.in) par apna password ya card number daalte ho, toh sirf encryption kaafi nahi hai—tumhe yeh bhi 100% pakka karna padta hai ki saamne wala server asli SBI hi hai, koi hacker nakli website bana kar tumhari chabi toh nahi le raha! Is identity ko verify karne ke liye website ke paas ek digital ID card hota hai jise Digital Certificate (SSL/TLS Certificate) kehte hain, aur jis bharosemand sanstha ne us par apni sarkari mohar lagayi hoti hai use Certificate Authority (CA) kehte hain.
+-- Yeh ek cryptographically signed electronic file hoti hai jo kisi website ki public key ko uske asli Domain Name / Organization ke saath bind (jodti) hai.
+-- Iske andar kya-kya hota hai?
+    - Subject / Domain Name: Kis website ke liye hai (e.g., *.google.com).
+    - Subject's Public Key: Website ki Public Key (taaki browser TLS handshake mein encrypted session key bhej sake).
+    - Issuer: Kis CA ne is certificate ko issue kiya hai.
+    - Validity Period: Issue date aur Expiry date.
+    - CA's Digital Signature: Sabse zaroori hissa—CA ne apni Private Key se is certificate ke hash ko sign kiya hota hai taaki koi isme badlav na kar sake.
+
+## Q7 : What is a Certificate Authority (CA — The Trusted Third Party)?
+-- Kaam: CA ek globally trusted organization hoti hai (jaise DigiCert, Let's Encrypt, GlobalSign, Sectigo) jo certificate issue karne se pehle verify karti hai ki apply karne wala insaan waqai us domain ka malik hai (via DNS record ya HTTP file challenge).
+-- Browser Kaise Verify Karta Hai? (Chain of Trust):
+    - Tumhare Operating System (Windows/macOS/Android) aur Web Browser (Chrome/Safari) ke andar pehle se hi duniya ki top trusted Root CAs ke Public Keys (Root Store) installed hote hain.
+    - Jab website apna certificate bhejti hai, toh browser apne Root Store mein maujood CA ki Public Key se us certificate ka Digital Signature verify karta hai.
+    - Agar signature valid hai, domain name match karta hai, aur certificate expire nahi hua hai—toh browser URL bar mein Padlock 🔒 icon dikha deta hai! (Agar match nahi hua, toh "Your connection is not private" ka red warning screen aa jata hai).
+
+## Q8 : What is a Man-in-the-Middle Attack?
+-- Jab tum apne phone ya laptop se internet par koi message, password, ya bank detail bhejte ho, toh wo data hawa (Wi-Fi signals) aur kai cables/routers se hokar server tak pahunchta hai. 
+-- Agar is raaste ke beech mein koi hacker chupke se baith jaye aur tumhare aur server ke beech jaane wale har message ko chori se padhe ya badal de (aur tumhe aur server ko lage ki tum dono seedha ek-doosre se baat kar rahe ho), toh is cyber attack ko Man-in-the-Middle (MitM) Attack kehte hain.
+-- MitM Attack Kya Hai?
+    "Man-in-the-Middle (MitM) ek eavesdropping aur tampering attack hai jisme attacker khud ko Client (User) aur Server (Website/Router) ke beech position kar leta hai—data ko intercept karne, padhne (sniffing), ya modify karne ke liye."
+
+## Q9 : Hackers Beech Mein Kaise Ghuste Hain? (Common MitM Techniques):
+-- Unsecured Public Wi-Fi / Evil Twin Attack:
+    "Hacker railway station ya cafe mein "Free_Airport_WiFi" naam ka nakli hotspot bana leta hai. Jaise hi tum connect hote ho, tumhara poora internet traffic hacker ke laptop se hokar guzarta hai!"
+
+-- ARP Spoofing / Poisoning (Local Network):
+    "Local Wi-Fi par hacker fake ARP messages bhej kar tumhare laptop ko bolta hai "Main hi Wi-Fi Router hoon" aur Router ko bolta hai "Main hi tumhara laptop hoon"."
+
+-- DNS Spoofing / Cache Poisoning:
+    "Hacker DNS record badal kar sbi.co.in ko apne fake server ke IP par redirect kar deta hai."
+
+-- SSL Stripping (HTTPS Downgrade):  
+    "Agar website par HSTS enabled nahi hai, toh hacker user ke connection ko HTTPS se force karke plain-text HTTP par le aata hai taaki password saaf padh sake."
+
+## Q10 : MitM Attack Se Kaise Bacha Jata Hai? (Defense Mechanisms):
+-- HTTPS with TLS 1.2 / 1.3:
+    "End-to-end encryption ki wajah se hacker agar packet pakad bhi le, toh use sirf unreadable gibberish dikhega (aur Certificate Authority signature check nakli website ko pakad lega)."
+
+-- HSTS (HTTP Strict Transport Security):
+    "Browser ko force karta hai ki wo sirf aur sirf HTTPS par hi connect kare—SSL Stripping attack ko rokta hai."
+
+-- VPN (Virtual Private Network): 
+    "Public Wi-Fi par bhi tumhare device se VPN server tak ek encrypted tunnel bana deta hai."
+
+-- DNSSEC & Certificate Pinning:
+    "Fake DNS responses aur fake certificates ko block karta hai."
+
+## Q11 : Explain DDos Attack ?
+-- Purpose : 
+    - Jab koi website ya online service (jaise bank, e-commerce app, ya gaming server) chalti hai, toh uske server ki ek fixed capacity hoti hai—jaise ek second mein 10,000 users ko handle karna.
+    - Agar koi attacker jaan-boojh kar ek hi samay par laakhon-karodon fake requests us server par bhej de, toh server ki capacity full ho jati hai aur asli (genuine) users us website ko open hi nahi kar paate. Isi cyber attack ko DDoS (Distributed Denial of Service) Attack kehte hain.
+
+-- Example : 
+    -- Socho ek Famous Restaurant (Web Server) hai jisme sirf 10 tables hain aur 1 counter hai:
+    -- DoS (Denial of Service — Ek Akela Shararti Insaan):
+        - Ek akela banda counter par khada hokar baar-baar nakli orders bolta rehta hai ("100 pizza likho... nahi cancel karo... 200 burger likho..."), 
+        - jisse cashier itna busy ho jata hai ki peeche khade asli customers order hi nahi de paate! 
+        - (Lekin restaurant guard us 1 bande ko pakad kar bahar nikal sakta hai—yani 1 IP block karna aasan hai).
+    -- DDos  (Distributed Denial of Service — 50,000 Bhaade ki Bheed / Botnet):
+        - Ab dushman ne poore shehar se 50,000 nakli customers bhej diye jo ek hi second mein restaurant ke gate, phone lines, aur tables par bheed laga kar khade ho gaye (bina kuch kharide)!
+        - Ab guard ko samajh hi nahi aa raha ki in 50,000 logon mein se asli customer kaun hai aur nakli bheed kaun hai—aur poora restaurant thapp (crash) ho gaya!
+
+## Q12 : DDoS Kaise Kiya Jata Hai? (Botnet Architecture) ?
+-- Attacker pehle malware ke zariye duniya bhar ke laakhon computers, routers, CCTV cameras, aur IoT devices ko hack karke apne control mein le leta hai—is army ko Botnet (Zombies) kehte hain.
+-- Phir attacker ek command bhejta hai, aur wo saare lakhon devices ek saath target server par traffic ki baadh (flood) chhod dete hain. Kyunki traffic hazaaron alag-alag IP addresses se aata hai, isliye sirf ek IP block karke ise roka nahi ja sakta!
+
+# 8. Routing_Switching_NAT
+## Q1 : What is Routing? 
+Concept : 
+   - Jab tum Jammu mein baithe apne laptop se kisi Mumbai ya USA ke server ko data bhejte ho, toh tumhara data seedha ek lambi taar se wahan nahi jaata
+   - balki beech mein 15–20 alag-alag networks aur intersections se hokar guzarta hai. 
+   - Har intersection par ek intelligent device khada hota hai jise Router kehte hain, jo decide karta hai ki is data packet ko manzil tak pahunchane ke liye kaunsa rasta (path) sabse best aur fastest hai.
+   - Isi rasta chunne aur data aage bhejne ke process ko Routing kehte hain.
+
+Defination : 
+    - Routing ek Network Layer (Layer 3) Process hai jisme Routers alag - alag IP networks ko aapas mein jodte hain.
+    - Routing Algorithms/ Protocols Jaise OSPF , BGP , RIP ke use karke source se destination tak optimal Path calcaute karte hain.
+
+## Q2 : Router Packet Ko Step-by-Step Kaise Forward Karta Hai? 
+-- Total 5 Steps Hota ha 
+-- Step 1 — Layer 2 Header Strip & Checksum Verify:
+    - Router incoming Ethernet frame ke MAC header hatata hai .
+    - packet ke IP header ka Checksum check karta hai ki data corrupt toh nai hua,
+
+-- Step 2 — Destination IP Address Read:
+    - Router IP header ke andar se Destination IP Address (e.g., 142.250.190.46) padhta hai.
+
+-- Step 3 - Routing Table Lookup (Longest Prefix Match):
+    - Router apni memory mein maujood Routing Table check karta hai ki is Destination IP ke liye kaunsa network subnet sabse exact match karta hai (Longest Prefix Match rule).
+    - Isse use Next-Hop IP Address aur Outgoing Interface mil jata hai. (Agar koi route match nahi hota, toh packet Default Gateway (0.0.0.0/0) par bhej diya jata hai, ya drop karke ICMP Destination Unreachable bheja jata hai).
+
+-- Step 4 - Decrement TTL (Time-To-Live): 
+    - Router IP header ki TTL value ko 1 se kam karta hai (TTL = TTL - 1). Agar TTL == 0 ho jaye, toh infinite network loop rokne ke liye packet drop kar diya jata hai!
+
+-- Step 5 — Layer 2 Re-Encapsulation (ARP Lookup) & Forward: 
+    - Next-Hop Router ka MAC Address dhoondhne ke liye router apna ARP Table check karta hai, ek naya Ethernet Frame (New Source & Dest MAC) lagata hai, aur packet ko outgoing port se aage bhej deta hai!
+
+## Q3 : What is ARP ?
+-- Concept :
+    - Jab tumhare laptop ko apne hi Wi-Fi network par kisi doosre computer ya router ko data bhejna hota hai,
+    - toh uske paas saamne wale ka IP Address (jaise 192.168.1.1) toh hota hai—lekin local network (LAN/Wi-Fi) ki cables aur switches IP address nahi samajhte
+    - unhe device ka Physical Hardware Address (MAC Address) chahiye hota hai! Isliye IP address se us device ka asli MAC address pata lagane ke liye ek protocol kaam karta hai jise ARP (Address Resolution Protocol) kehte hain.
+
+-- Defination :
+    - ARP Means Address Resolution Protocol.
+    - fundamental network protocol hai jo ek 32-bit IPv4 Address ko uske corresponding 48-bit Physical MAC Address mein resolve karta hai (within the same Local Area Network / Subnet).
+    - Yeh OSI Layer 2 aur Layer 3 ke beech bridge ka kaam karta hai (IPv6 mein ARP ki jagah NDP — Neighbor Discovery Protocol use hota hai).
+
+## Q4 : ARP Kaise Kaam Karta Hai?
+Concept : 
+    -- Maan lo Host A (192.168.1.10) ko Host B (192.168.1.20) ko packet bhejna hai:
+    -- Step 1  — Check Local ARP Cache:
+        - Host A sabse pehle apne OS ki ARP Table / Cache (arp -a command) check karta hai ki kya 192.168.1.20 ka MAC address pehle se saved hai.
+        - Agar mil gaya -> seedha frame bhej deta hai!
+    -- Step 2 - ARP Request (Broadcast — FF:FF:FF:FF:FF:FF):
+        - Cache miss hone par Host A ek ARP Request packet banata hai: "Who has 192.168.1.20? Tell 192.168.1.10 (MAC: AA:AA...)."
+        - Kyunki Host B ka MAC address nahi pata, isliye Layer 2 frame ka Destination MAC FF:FF:FF:FF:FF:FF (Layer 2 Broadcast) rakha jata hai—jise network switch us subnet ke har ek device ko bhej deta hai.
+    -- Step 3 — ARP Reply (Unicast) :
+        - Saare devices packet khol kar Target IP check karte hain. Sirf Host B (192.168.1.20) dekhta hai ki yeh IP usi ka hai!
+        - Host B ek ARP Reply bhejta hai: "I am 192.168.1.20, and my MAC is BB:BB:BB:22:22:22." Yeh reply Unicast hota hai (seedha Host A ke MAC address par).
+    -- Step 4 - Update ARP Cache & Send Data:
+        - Host A apne ARP Cache mein 192.168.1.20 -> BB:BB:BB:22:22:22 store kar leta hai (kuch minutes ke TTL ke liye, usually 2–20 mins) aur ab asli IP packet ko Ethernet frame mein pack karke bhej deta hai.
+
+Example : 
+    -- Socho tum ek 50 Students wale Classroom (Local LAN Network) mein khade ho aur tumhe "Roll No. 15 (IP: 192.168.1.15)" ko ek notebook deni hai, par tumhe uska chehra nahi pata:
+    -- Step 1 — ARP Request (Poore Class mein Zor se Bolna / Broadcast)
+        - Tum class ke darwaze par khade hokar sabko sunai de itni zor se poochte ho: "Hello Class! Jiska bhi Roll No. 15 hai, please apna haath uthaye aur apna naam/bench bataye!"
+    -- Step 2 — ARP Reply (Sirf Asli Bande ka Jawab / Unicast)
+        - Baaki 49 students apna-apna roll number check karte hain—match nahi hota toh chup rehte hain.
+        - Sirf Roll No. 15 wala student khada hota hai aur seedha tumhe kehta hai: "Main hoon Roll No. 15, aur mera chehra/bench yeh hai (MAC: AA:BB:CC:11:22:33)!"
+    -- Step 3 — ARP Cache (Apni Diary mein Note Kar Lena)
+        - Tum apni diary mein likh lete ho ki Roll No. 15 = AA:BB:CC:11:22:33, taaki agli baar poore class mein chillana na pade!
+
+## Q5 : What is the difference between Layer 2 and Layer 3 Switching?
+"Sir, the core difference between Layer 2 and Layer 3 Switching lies in the OSI layer they operate at and the addresses they use to forward traffic:
+
+1. Layer 2 Switching operates at the Data Link Layer and forwards Ethernet frames within a single local subnet or VLAN using MAC addresses stored in a MAC Address (CAM) table. It cannot route traffic between different subnets. 
+2. Layer 3 Switching (Multilayer Switching) combines Layer 2 switching with Layer 3 Network Layer routing inside a single device. It inspects IP addresses to perform high-speed Inter-VLAN routing between different subnets using specialized ASIC hardware, making it significantly faster for internal LAN routing than a traditional CPU-based router."
+
+## Q6 : What is ICMP? How do Ping and Traceroute work?
+"Sir, ICMP (Internet Control Message Protocol) is a Layer 3 (Network Layer) protocol used by network devices and routers to send diagnostic messages and report errors—such as 'Destination Unreachable' or 'Time Exceeded'—since IP itself lacks built-in error reporting.
+
+1. Ping tests host reachability and round-trip latency by sending an ICMP Echo Request (Type 8) to a target IP and measuring the time it takes to receive an ICMP Echo Reply (Type 0). 2. Traceroute maps the exact hop-by-hop path to a destination by exploiting the IP TTL (Time-To-Live) field. It sends packets starting with TTL = 1, incrementing by 1 for each step. Every router along the path decrements the TTL to zero, drops the packet, and returns an ICMP Time Exceeded (Type 11) message—revealing that router's IP and latency until the final destination is reached."
