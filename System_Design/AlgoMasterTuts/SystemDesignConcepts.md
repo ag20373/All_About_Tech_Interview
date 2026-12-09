@@ -11,7 +11,7 @@
 -- Sab Infomation Ek Single Server pr Deploy kri And Sab Pefectly Chla
 -- In Fact , Ek Server Enough hota ha To handle 1000 user And Store their information Like Photos , data.
 
-![alt text](image.png)
+![alt text](/System_Design/AlgoMasterTuts/Photos/image.png)
 
 -- Now Imagine Kro Million of people Tumra app use krta ha shuru kr de.
 -- Tumra Photo Upload krna ka Code tho same hi rehna wala ha , But ab ek asa Problem Tum ko solve krna ha Jo Bilkul hi alag ha ek type se.
