@@ -58,6 +58,7 @@ class Program
 }
 ```
 ### 5. Ven Diagram
+```text
 OOP (Object-Oriented Programming)
       +---------------------------------------------+
       |                                             |
@@ -74,7 +75,7 @@ OOP (Object-Oriented Programming)
       |   [Encapsulation]      [Abstraction]        |
       |   [Inheritance]        [Polymorphism]       |
       +---------------------------------------------+
-
+```
 
 ## 2. What are the four fundamental pillars of OOP?
 ### 1. Simple Explanation (Restaurant Example)
@@ -150,6 +151,7 @@ class Program
 }
 ```
 5. Venn Diagram
+```text
                +---------------------------------------+
                |             ENCAPSULATION             |
                |   (Bundles Data + Methods Safely)     |
@@ -171,7 +173,7 @@ class Program
                |             POLYMORPHISM              |
                |  (One Interface, Multiple Behaviors)  |
                +---------------------------------------+
-
+```text
 
 ## 3. What is a class? Explain with an example.
 
@@ -237,6 +239,7 @@ class Program
 }
 ```
 ### 5. Ven Diagram
+```text
           +-----------------------+       +-----------------------+
           |         CLASS         |       |        OBJECT         |
           |  (Blueprint/Template) |       |   (Real Instance)     |
@@ -250,7 +253,7 @@ class Program
           |          | - Methods / Behaviors (Actions) |          |
           |          | - Access Modifiers              |          |
           +----------+---------------------------------+----------+
-
+```
 
 ## 4. What is an object? How is it different from a class?
 
@@ -324,6 +327,7 @@ class Program
 ```
 
 ### 5. Ven Diagram
+```text
 +-----------------------+       +-----------------------+
           |         CLASS         |       |        OBJECT         |
           |  (Design / Blueprint) |       |   (Working Instance)  |
@@ -339,6 +343,7 @@ class Program
           |          | - Part of OOP Architecture      |          |
           +----------+---------------------------------+----------+
 
+```
 
 ## 5. What are state, behavior, and identity of an object?
 
@@ -409,6 +414,7 @@ class Program
 ```
 
 ### 5. Ven Diagram
+```text
 +-------------------------------+
                     |             STATE             |
                     |  (Properties & Current Data)  |
@@ -428,7 +434,7 @@ class Program
           +-------------------------+------------------------+
                                     |
             (Behavior modifies State; Identity keeps it unique)
-
+```
 
 ## 6. What are the advantages and disadvantages of OOP?
 
@@ -497,6 +503,7 @@ class Program
 ```
 
 ### 5. Ven Diagram
+```text
           +-----------------------+       +-----------------------+
           |    ADVANTAGES OF OOP  |       | DISADVANTAGES OF OOP  |
           |                       |       |                       |
@@ -510,7 +517,7 @@ class Program
           |          | - Trade-off: Structure vs Speed |          |
           |          | - Core of Modern C# / .NET Apps |          |
           +----------+---------------------------------+----------+
-
+```
 
 
 ## 7. What is the difference between procedural programming and object-oriented programming?
@@ -613,6 +620,7 @@ class Program
 }
 ```
 ### 5. Venn Diagram
+```text
 +-----------------------+       +-----------------------+
           |  PROCEDURAL (POP)     |       |   OBJECT-ORIENTED     |
           |                       |       |        (OOP)          |
@@ -626,9 +634,8 @@ class Program
           |          | - Loops (for, while) & If-Else  |          |
           |          | - Modular Code Blocks           |          |
           +----------+---------------------------------+----------+
+```
 
-
-## 8. What are the differences between a real-world object and a programming object?
 ## 8. What are the differences between a real-world object and a programming object?
 
 ### 1. Simple Explanation (Restaurant Example)
@@ -696,6 +703,7 @@ class Program
 ```
 
 ### 5. Venn Diagram
+```text
 +-----------------------+       +-----------------------+
           |   REAL-WORLD OBJECT   |       |  PROGRAMMING OBJECT   |
           |  (Physical Entity)    |       |  (Software Instance)  |
@@ -711,5 +719,6 @@ class Program
           |          | - Has Unique Identity           |          |
           +----------+---------------------------------+----------+
 
+```
 
 

@@ -235,3 +235,8 @@ For every important OOPs concept, prepare these four things:
 - [ ] Best Practices (100)
 
 **Goal:** Complete all 100 questions with conceptual clarity, code examples, and practical understanding before moving to Low-Level Design (LLD).
+
+
+
+# Interview
+Q1 : 
