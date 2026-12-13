@@ -20,6 +20,24 @@
 7. What is the difference between procedural programming and object-oriented programming?
 8. What are the differences between a real-world object and a programming object?
 
+Follow Up
+
+## Section 1: Important & Practical Follow-Up Questions (OOP Fundamentals)
+
+1. **Kya hum ek hi Class ke multiple Objects bana sakte hain?** Agar haan, toh kya har object ke liye memory alag-alag allocate hoti hai? *(e.g., Ek hi `Order` class se 1,000 clients ke orders banana)*
+2. **Kya do Objects ki State (data) bilkul same hone par bhi unki Identity alag hoti hai?** Isko code/memory mein kaise verify karte hain? *(e.g., Same client ke do identical orders)*
+3. **Kya bina Object banaye hum kisi Class ke members (variables ya methods) ko access kar sakte hain?** *(Hint: `static` keyword ka concept—jaise `BrokerConfig.EXCHANGE_NAME`)*
+4. **Agar ek Class mein sirf variables (data) hon aur koi methods (behavior) na hon, toh kya wo valid Class hai?** Real-world mein aisi classes kahan use hoti hain? *(Hint: DTO / Model / POJO classes—jaise `OrderRequestDTO`)*
+5. **Jab ek Object ka kaam khatam ho jaata hai, toh RAM se uski memory kaise free hoti hai?** *(Garbage Collection / Destructors ka basic idea)*
+
+---
+
+6. **Encapsulation aur Abstraction mein exact practical difference kya hai?** Log aksar dono ko ek hi samajhte hain—ek line mein difference kaise samjhaoge?
+7. **Agar main kisi Class ke saare fields `public` rakh doon (getters/setters na banaun), toh real-world Trading System mein kya nuksan ho sakta hai?**
+8. **Kya hum Inheritance ko har jagah use kar sakte hain jahan code common dikhe?** Kab Inheritance use karna galat decision hota hai? *(Hint: "IS-A" relationship vs "HAS-A" relationship—e.g., `Order` HAS-A `Margin`, isse inherit nahi karna chahiye)*
+9. **Kya ek Class bina Inheritance ke Polymorphism dikha sakti hai?** *(Hint: Method Overloading—jaise `placeOrder(symbol, qty)` aur `placeOrder(symbol, qty, limitPrice)`)*
+10. **Real-world project mein OOP kab overkill (unnecessary) ho sakta hai?** Kab Procedural ya Functional approach zyada better rehti hai? *(e.g., Chhoti data-cleaning scripts ya simple Cron jobs)*
+
 ---
 
 ## Section 2: Classes, Objects & Constructors (Questions 9–16)
