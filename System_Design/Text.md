@@ -238,5 +238,4 @@ For every important OOPs concept, prepare these four things:
 
 
 
-# Interview
-Q1 : 
+

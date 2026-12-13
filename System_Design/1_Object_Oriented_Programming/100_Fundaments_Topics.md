@@ -173,7 +173,7 @@ class Program
                |             POLYMORPHISM              |
                |  (One Interface, Multiple Behaviors)  |
                +---------------------------------------+
-```text
+```
 
 ## 3. What is a class? Explain with an example.
 
@@ -721,4 +721,1140 @@ class Program
 
 ```
 
+# Scetion 2 : Classes, Objects & Constructors (Questions 9–16) 
+## 9. What is a constructor, and why is it used?
+
+### 1. Simple Explanation (Restaurant Example)
+Socho tumhare restaurant mein ek naya **Table** lagaya gaya hai. Jaise hi naya table aata hai, staff turant us par kuch basic cheezein set karta hai—jaise `TableNumber` lagana, `4 Chairs` rakhna, aur `IsClean = true` set karna—taaki table customer ke baithne ke liye bilkul ready rahe.
+
+Programming mein yahi kaam **Constructor** karta hai!
+Jab bhi tum `new` keyword likh kar ek naya Object banate ho, toh Constructor automatically chal padta hai aur us object ki starting values (initial setup) set kar deta hai.
+
+**Yeh kyun zaroori hai?**
+Taaki koi bhi object adhoore ya galat setup ke saath na bane—jaise bina table number ke koi table na ban jaye.
+
+### 2. Technical Definition
+**Constructor** ek special method (function) hota hai jo har **Class** ke andar hota hai. Jaise hi tum `new` keyword use karke us class ka **Object** banate ho, Constructor **apne aap (automatically)** run ho jata hai.
+
+**Iske 3 simple rules hain:**
+1. **Same Naam:** Constructor ka naam aur Class ka naam **100% same** hota hai.
+2. **No Return Type:** Yeh kuch bhi return nahi karta, isliye iske aage `int`, `string`, ya `void` bhi nahi likhte.
+3. **Auto-Start:** Ise alag se call karne ki zaroorat nahi hoti—object bante hi yeh khud start ho jata hai.
+
+**Yeh kyun use hota hai?**
+- **Starting Values Set Karne Ke Liye:** Object bante hi uske variables ko default ya shuruati values dene ke liye (jaise `OrderId = 101`).
+- **Zaroori Data Lene Ke Liye:** Yeh pakka karne ke liye ki koi bhi object bina zaroori details ke na bane (jaise bina `DishName` ke koi order create na ho sake).
+- **Setup Karne Ke Liye:** Object ke kaam shuru karne se pehle zaroori cheezein (jaise list ya connection) ready karne ke liye.
+
+### 4. C# Code
+```csharp
+using System;
+
+public class RestaurantOrder
+{
+    public int OrderId { get; set; }
+    public string DishName { get; set; }
+    public string Status { get; set; }
+
+    // 1. Default (Parameterless) Constructor
+    public RestaurantOrder()
+    {
+        OrderId = 0;
+        DishName = "Water & Menu";
+        Status = "Table Seated";
+        Console.WriteLine("[Default Constructor] New table initialized automatically!");
+    }
+
+    // 2. Parameterized Constructor (Forces initial values when creating an object)
+    public RestaurantOrder(int orderId, string dishName)
+    {
+        OrderId = orderId;
+        DishName = dishName;
+        Status = "Preparing in Kitchen";
+        Console.WriteLine($"[Parameterized Constructor] Order #{OrderId} ({DishName}) created!");
+    }
+
+    public void ShowOrder()
+    {
+        Console.WriteLine($"Order #{OrderId} | Dish: {DishName} | Status: {Status}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        // Calls Default Constructor automatically
+        RestaurantOrder order1 = new RestaurantOrder();
+        order1.ShowOrder();
+
+        Console.WriteLine();
+
+        // Calls Parameterized Constructor automatically
+        RestaurantOrder order2 = new RestaurantOrder(105, "Paneer Tikka");
+        order2.ShowOrder();
+    }
+}
+```
+### 5. Visual Representation
+```text
+[ PROGRAM EXECUTION ]                         [ OBJECT CREATION IN HEAP ]
+  new RestaurantOrder(105, "Paneer Tikka")
+               |
+               v
+  1. Allocates Memory in RAM
+               |
+               v
+  2. Automatically Triggers Constructor ----> +----------------------------------+
+     RestaurantOrder(int id, string dish)     |    RestaurantOrder Object        |
+               |                              |----------------------------------|
+               +--- Initializes Fields -----> | OrderId  = 105                   |
+                                              | DishName = "Paneer Tikka"        |
+                                              | Status   = "Preparing in Kitchen"|
+                                              +----------------------------------+
+                                                               |
+                                                               v
+                                              3. Ready-to-Use Object Returned!
+```
+
+
+## 10. What are the Different Types of Constructors?
+
+### 1. Simple Explanation (Hindi + English)
+
+Constructor ek special method hota hai jo automatically call hota hai jab hum kisi class ka object create karte hain.
+
+Iska main purpose object ko initialize karna hota hai, yaani object ke variables ko initial values provide karna.
+
+**Restaurant Example:**
+
+Suppose hum ek Restaurant Management System bana rahe hain.
+
+Jab bhi koi new `Restaurant` object create hota hai, toh humein us restaurant ka:
+- Name
+- Location
+- Owner Name
+
+initialize karna hota hai.
+
+Hum different constructors use karke object ko different ways mein initialize kar sakte hain.
+
+**C# mein constructors ke main types:**
+
+1. Default Constructor
+2. Parameterized Constructor
+3. Copy Constructor
+4. Static Constructor
+5. Private Constructor
+
+> Note: C# mein technically Default aur Parameterless Constructor same nahi hain. Default constructor compiler automatically provide karta hai, jabki parameterless constructor explicitly bhi define kiya ja sakta hai.
+
+---
+
+### 2. Technical Definition
+
+A constructor is a special member of a class that is automatically invoked when an instance of a class is created.
+
+It is primarily used to initialize the data members of an object.
+
+**Important Characteristics:**
+
+- Constructor ka name class ke name ke same hota hai.
+- Constructor ka koi return type nahi hota, not even `void`.
+- Constructor automatically execute hota hai during object initialization.
+- Constructors can be overloaded.
+- Constructors can have access modifiers such as public, private, and protected.
+
+---
+
+### 3. Different Types of Constructors
+
+#### 1. Default Constructor
+
+A default constructor is a constructor automatically provided by the C# compiler when a class does not explicitly define any instance constructor.
+
+**Restaurant Example:**
+
+Jab restaurant create hota hai aur hum koi details provide nahi karte, toh object default values ke saath initialize hota hai.
+
+**C# Code:**
+
+    class Restaurant
+    {
+        public string Name;
+        public int TableCount;
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            Restaurant r = new Restaurant();
+
+            Console.WriteLine(r.Name);       // null
+            Console.WriteLine(r.TableCount); // 0
+        }
+    }
+
+**Important:** Agar hum khud koi instance constructor define kar dete hain, toh compiler automatically default constructor provide nahi karta.
+
+#### 2. Parameterized Constructor
+
+A parameterized constructor is a constructor that accepts parameters to initialize an object with specific values.
+
+**Restaurant Example:**
+
+Restaurant create karte time hum uska name aur table count provide karte hain.
+
+**C# Code:**
+
+    class Restaurant
+    {
+        public string Name;
+        public int TableCount;
+
+        public Restaurant(string name, int tableCount)
+        {
+            Name = name;
+            TableCount = tableCount;
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            Restaurant r = new Restaurant("Food Palace", 20);
+
+            Console.WriteLine(r.Name);
+            Console.WriteLine(r.TableCount);
+        }
+    }
+
+#### 3. Copy Constructor
+
+A copy constructor is a constructor that creates a new object by copying the values of another existing object.
+
+**Restaurant Example:**
+
+Suppose humare paas ek restaurant object already hai. Ab hum us restaurant ki details copy karke ek new restaurant object create karna chahte hain.
+
+**C# Code:**
+
+    class Restaurant
+    {
+        public string Name;
+        public int TableCount;
+
+        public Restaurant(string name, int tableCount)
+        {
+            Name = name;
+            TableCount = tableCount;
+        }
+
+        public Restaurant(Restaurant other)
+        {
+            Name = other.Name;
+            TableCount = other.TableCount;
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            Restaurant r1 = new Restaurant("Food Palace", 20);
+
+            Restaurant r2 = new Restaurant(r1);
+
+            Console.WriteLine(r2.Name);
+            Console.WriteLine(r2.TableCount);
+        }
+    }
+
+**Important:** C# automatically copy constructor provide nahi karta. Humein ise manually define karna hota hai. Above example performs a shallow copy of the fields.
+
+#### 4. Static Constructor
+
+A static constructor is used to initialize static members of a class.
+
+It is automatically executed once before the class is first used.
+
+**Restaurant Example:**
+
+Suppose restaurant system mein ek common tax percentage hai jo sabhi restaurant objects ke liye same hai.
+
+Hum ise static constructor se initialize kar sakte hain.
+
+**C# Code:**
+
+    class Restaurant
+    {
+        public static double TaxPercentage;
+
+        static Restaurant()
+        {
+            TaxPercentage = 5.0;
+            Console.WriteLine("Static Constructor Called");
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            Console.WriteLine(Restaurant.TaxPercentage);
+        }
+    }
+
+**Important Characteristics:**
+
+- Static constructor ko explicitly call nahi kar sakte.
+- Isme access modifier nahi hota.
+- Isme parameters nahi hote.
+- Ek class mein sirf ek static constructor ho sakta hai.
+- Ye automatically sirf ek baar execute hota hai per type initialization.
+
+#### 5. Private Constructor
+
+A private constructor is a constructor that can only be accessed from within the same class.
+
+It prevents objects from being created directly outside the class.
+
+**Restaurant Example:**
+
+Suppose hum chahte hain ki Restaurant class ka object sirf class ke internal methods se create ho.
+
+**C# Code:**
+
+    class Restaurant
+    {
+        private Restaurant()
+        {
+            Console.WriteLine("Private Constructor Called");
+        }
+
+        public static Restaurant CreateRestaurant()
+        {
+            return new Restaurant();
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            Restaurant r = Restaurant.CreateRestaurant();
+        }
+    }
+
+**Important:** Private constructors are commonly used in Singleton Design Pattern and utility classes.
+
+---
+
+### 4. Constructor Types - Quick Comparison
+
+| Constructor | Purpose |
+|---|---|
+| Default | Compiler-provided initialization |
+| Parameterized | Initialize object using parameters |
+| Copy | Create object by copying another object |
+| Static | Initialize static members |
+| Private | Restrict object creation from outside the class |
+
+---
+
+### 5. Visual Diagram
+
+```mermaid
+flowchart TD
+    A[Constructors in C#]
+    A --> B[Instance Constructors]
+    A --> C[Static Constructor]
+
+    B --> D[Default Constructor]
+    B --> E[Parameterized Constructor]
+    B --> F[Copy Constructor]
+    B --> G[Private Constructor]
+
+    C --> H[Initialize Static Members]
+```
+
+---
+
+### 6. Interview Important Points
+
+1. Constructor ka return type nahi hota.
+2. Constructor ka name class ke name ke same hota hai.
+3. Constructors can be overloaded.
+4. C# compiler provides a default parameterless constructor only when no instance constructor is declared.
+5. Static constructor executes once per type initialization.
+6. Copy constructor is not automatically provided by C#.
+7. Private constructors restrict object creation from outside the class.
+8. Constructors cannot be inherited.
+9. Constructors cannot be overridden.
+10. Constructors can use constructor chaining through `this()` and `base()`.
+
+### 7. Interview One-Line Answer
+
+C# provides different constructor patterns such as Default, Parameterized, Copy, Static, and Private Constructors. They are used to initialize objects, copy existing objects, initialize static members, and control object creation.
+
+
+
+
+## 11. What is a Default Constructor?
+
+### 1. Simple Explanation (Hindi + English)
+
+Default Constructor ek aisa constructor hota hai jo C# compiler automatically provide karta hai jab hum class mein koi bhi instance constructor define nahi karte.
+
+Iska purpose object ko default values ke saath initialize karna hota hai.
+
+**Restaurant Example:**
+
+Suppose hum ek Restaurant class banate hain. Jab hum restaurant ka object create karte hain without passing any information, toh compiler-provided default constructor object ko initialize karta hai.
+
+For example:
+- Name = null
+- TableCount = 0
+- IsOpen = false
+
+### 2. Technical Definition
+
+A Default Constructor is a parameterless constructor automatically provided by the C# compiler when no instance constructor is explicitly defined in a class.
+
+**Important Points:**
+
+- It does not accept any parameters.
+- It initializes fields with their default values.
+- It is provided automatically by the compiler.
+- If we define any instance constructor, the compiler does not automatically provide a default constructor.
+
+### 3. C# Code
+
+```csharp
+using System;
+
+class Restaurant
+{
+    public string Name;
+    public int TableCount;
+    public bool IsOpen;
+}
+
+class Program
+{
+    static void Main()
+    {
+        Restaurant r = new Restaurant();
+
+        Console.WriteLine(r.Name);       // null
+        Console.WriteLine(r.TableCount); // 0
+        Console.WriteLine(r.IsOpen);     // False
+    }
+}
+```
+
+**Important Note:**
+
+If we define a parameterized constructor, the compiler will not automatically generate a default constructor.
+
+### 4. Visual Diagram
+
+```mermaid
+flowchart TD
+    A[Create Restaurant Object]
+    A --> B[Compiler Provided Default Constructor]
+    B --> C[Initialize Fields]
+    C --> D[Name = null]
+    C --> E[TableCount = 0]
+    C --> F[IsOpen = false]
+```
+
+---
+
+## 12. What is a Parameterized Constructor?
+
+### 1. Simple Explanation (Hindi + English)
+
+Parameterized Constructor ek aisa constructor hota hai jo parameters accept karta hai.
+
+Iska use object create karte time uski properties ko specific values assign karne ke liye hota hai.
+
+**Restaurant Example:**
+
+Suppose hum ek Restaurant object create kar rahe hain.
+
+Humein restaurant ka:
+- Name
+- Location
+- TableCount
+
+object create karte time hi provide karna hai.
+
+Toh hum Parameterized Constructor use karenge.
+
+### 2. Technical Definition
+
+A Parameterized Constructor is a constructor that accepts one or more parameters and uses them to initialize the instance members of a class.
+
+**Important Points:**
+
+- It accepts parameters.
+- It initializes objects with user-provided values.
+- It helps initialize objects in different ways.
+- It can be overloaded with different parameter lists.
+
+### 3. C# Code
+
+```csharp
+using System;
+
+class Restaurant
+{
+    public string Name;
+    public string Location;
+    public int TableCount;
+
+    public Restaurant(string name, string location, int tableCount)
+    {
+        Name = name;
+        Location = location;
+        TableCount = tableCount;
+    }
+
+    public void Display()
+    {
+        Console.WriteLine(Name);
+        Console.WriteLine(Location);
+        Console.WriteLine(TableCount);
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Restaurant r = new Restaurant("Food Palace", "Delhi", 20);
+
+        r.Display();
+    }
+}
+```
+
+**Output:**
+
+```text
+Food Palace
+Delhi
+20
+```
+
+### 4. Visual Diagram
+
+```mermaid
+flowchart TD
+    A[Create Restaurant Object]
+    A --> B[Pass Constructor Parameters]
+    B --> C[Name = Food Palace]
+    B --> D[Location = Delhi]
+    B --> E[TableCount = 20]
+    C --> F[Initialized Restaurant Object]
+    D --> F
+    E --> F
+```
+
+---
+
+## 13. What is a Copy Constructor?
+
+### 1. Simple Explanation (Hindi + English)
+
+Copy Constructor ek special constructor hota hai jo existing object ki values ko copy karke ek new object create karta hai.
+
+Simple words mein, agar humare paas ek restaurant object already exist karta hai aur humein uski details ke saath ek new object banana hai, toh hum Copy Constructor use kar sakte hain.
+
+**Restaurant Example:**
+
+Suppose humare paas ek restaurant hai:
+
+- Name = Food Palace
+- TableCount = 20
+
+Ab hum ek new restaurant object create karna chahte hain jismein same details hon.
+
+Toh hum existing restaurant object ko Copy Constructor mein pass karenge.
+
+### 2. Technical Definition
+
+A Copy Constructor is a user-defined constructor that creates a new object by initializing its members using the values of another object of the same class.
+
+**Important Points:**
+
+- It accepts an object of the same class as a parameter.
+- It creates a new object.
+- It copies values from an existing object.
+- C# does not automatically provide a copy constructor.
+- Copying reference-type fields directly generally creates a shallow copy.
+
+### 3. C# Code
+
+```csharp
+using System;
+
+class Restaurant
+{
+    public string Name;
+    public int TableCount;
+
+    // Parameterized Constructor
+    public Restaurant(string name, int tableCount)
+    {
+        Name = name;
+        TableCount = tableCount;
+    }
+
+    // Copy Constructor
+    public Restaurant(Restaurant other)
+    {
+        Name = other.Name;
+        TableCount = other.TableCount;
+    }
+
+    public void Display()
+    {
+        Console.WriteLine(Name);
+        Console.WriteLine(TableCount);
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        // Original Object
+        Restaurant r1 = new Restaurant("Food Palace", 20);
+
+        // Copy Constructor
+        Restaurant r2 = new Restaurant(r1);
+
+        r1.Display();
+        r2.Display();
+    }
+}
+```
+
+**Output:**
+
+```text
+Food Palace
+20
+Food Palace
+20
+```
+
+**Important Difference:**
+
+Copy Constructor creates a new object. It does not simply assign one object reference to another.
+
+For example:
+
+```csharp
+Restaurant r2 = r1;
+```
+
+This does not call a copy constructor. Both variables refer to the same object.
+
+### 4. Visual Diagram
+
+```mermaid
+flowchart TD
+    A[Original Object r1]
+    A --> B[Name = Food Palace]
+    A --> C[TableCount = 20]
+
+    A --> D[Copy Constructor]
+    D --> E[New Object r2]
+
+    E --> F[Name = Food Palace]
+    E --> G[TableCount = 20]
+```
+
+---
+
+## 14. What is Constructor Overloading?
+
+### 1. Simple Explanation (Hindi + English)
+
+Constructor Overloading ka matlab hai ek hi class mein multiple constructors define karna, lekin unke parameters different hone chahiye.
+
+Hum different constructors ke through object ko different ways mein initialize kar sakte hain.
+
+**Restaurant Example:**
+
+Suppose hum Restaurant class ka object create karna chahte hain.
+
+Kabhi hum sirf restaurant ka name provide karenge.
+
+Kabhi name aur location provide karenge.
+
+Aur kabhi name, location aur table count provide karenge.
+
+Toh hum Constructor Overloading use kar sakte hain.
+
+### 2. Technical Definition
+
+Constructor Overloading is a feature in C# that allows a class to have multiple constructors with different parameter lists.
+
+The constructors must differ in their parameter signatures, such as:
+
+- Number of parameters.
+- Types of parameters.
+- Order of parameter types.
+
+**Important Points:**
+
+- All constructors have the same name as the class.
+- Each constructor can perform different initialization.
+- Constructors must have different signatures.
+- Return type cannot be used to overload constructors.
+
+### 3. C# Code
+
+```csharp
+using System;
+
+class Restaurant
+{
+    public string Name;
+    public string Location;
+    public int TableCount;
+
+    // Constructor 1
+    public Restaurant()
+    {
+        Name = "Unknown";
+        Location = "Unknown";
+        TableCount = 0;
+    }
+
+    // Constructor 2
+    public Restaurant(string name)
+    {
+        Name = name;
+        Location = "Unknown";
+        TableCount = 0;
+    }
+
+    // Constructor 3
+    public Restaurant(string name, string location)
+    {
+        Name = name;
+        Location = location;
+        TableCount = 0;
+    }
+
+    // Constructor 4
+    public Restaurant(string name, string location, int tableCount)
+    {
+        Name = name;
+        Location = location;
+        TableCount = tableCount;
+    }
+
+    public void Display()
+    {
+        Console.WriteLine($"{Name}, {Location}, {TableCount}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Restaurant r1 = new Restaurant();
+
+        Restaurant r2 = new Restaurant("Food Palace");
+
+        Restaurant r3 = new Restaurant("Food Palace", "Delhi");
+
+        Restaurant r4 = new Restaurant("Food Palace", "Delhi", 20);
+
+        r1.Display();
+        r2.Display();
+        r3.Display();
+        r4.Display();
+    }
+}
+```
+
+**Output:**
+
+```text
+Unknown, Unknown, 0
+Food Palace, Unknown, 0
+Food Palace, Delhi, 0
+Food Palace, Delhi, 20
+```
+
+### 4. Visual Diagram
+
+```mermaid
+flowchart TD
+    A[Restaurant Class]
+    A --> B[Constructor]
+    A --> C[Constructor with Name]
+    A --> D[Constructor with Name and Location]
+    A --> E[Constructor with Name Location and TableCount]
+
+    B --> F[Object r1]
+    C --> G[Object r2]
+    D --> H[Object r3]
+    E --> I[Object r4]
+```
+
+---
+
+## 15. Can a Constructor Be Private? If Yes, Why?
+
+### 1. Simple Explanation (Hindi + English)
+
+Yes, C# mein constructor private ho sakta hai.
+
+Private Constructor ka use tab hota hai jab hum class ke bahar se directly object creation prevent karna chahte hain.
+
+Simple words mein, agar constructor private hai, toh hum class ke bahar `new` keyword use karke us class ka object directly create nahi kar sakte.
+
+**Restaurant Example:**
+
+Suppose hum ek Restaurant Management System bana rahe hain.
+
+Hum chahte hain ki Restaurant class ka sirf ek hi object create ho aur sabhi users usi object ko access karein.
+
+Toh hum Private Constructor use kar sakte hain.
+
+Ye concept Singleton Design Pattern mein commonly use hota hai.
+
+### 2. Technical Definition
+
+A Private Constructor is a constructor declared with the private access modifier that prevents objects of a class from being instantiated directly from outside the class.
+
+**Why do we use Private Constructors?**
+
+1. To restrict object creation.
+2. To implement Singleton Design Pattern.
+3. To create utility classes that should not be instantiated.
+4. To control object creation through static methods.
+
+### 3. C# Code
+
+```csharp
+using System;
+
+class Restaurant
+{
+    private static Restaurant instance;
+
+    // Private Constructor
+    private Restaurant()
+    {
+        Console.WriteLine("Restaurant Object Created");
+    }
+
+    // Public Static Method
+    public static Restaurant GetInstance()
+    {
+        if (instance == null)
+        {
+            instance = new Restaurant();
+        }
+
+        return instance;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        // Cannot directly create object:
+        // Restaurant r1 = new Restaurant();
+
+        Restaurant r1 = Restaurant.GetInstance();
+
+        Restaurant r2 = Restaurant.GetInstance();
+
+        Console.WriteLine(r1 == r2); // True
+    }
+}
+```
+
+**Output:**
+
+```text
+Restaurant Object Created
+True
+```
+
+**Explanation:**
+
+- Constructor is private, so direct object creation is restricted.
+- `GetInstance()` is a public static method.
+- First call creates the object.
+- Second call returns the existing object.
+- Both variables refer to the same instance.
+
+**Important:** This example demonstrates the Singleton concept for a single-threaded scenario. For multithreaded applications, thread safety must also be considered.
+
+### 4. Visual Diagram
+
+```mermaid
+flowchart TD
+    A[External Code]
+    A --> B[GetInstance Method]
+    B --> C{Instance Exists?}
+
+    C -->|No| D[Create Object using Private Constructor]
+    C -->|Yes| E[Return Existing Object]
+
+    D --> F[Return Instance]
+    E --> F
+```
+
+---
+
+## 16. What is Constructor Chaining? Explain with an Example.
+
+### 1. Simple Explanation (Hindi + English)
+
+Constructor Chaining ka matlab hai ek constructor ke andar se same class ya parent class ke kisi doosre constructor ko call karna.
+
+Iska main purpose duplicate initialization code ko avoid karna aur code reusability improve karna hota hai.
+
+C# mein constructor chaining ke liye mainly do keywords use hote hain:
+
+1. `this()` - Same class ke another constructor ko call karta hai.
+2. `base()` - Parent class ke constructor ko call karta hai.
+
+**Restaurant Example:**
+
+Suppose hum ek Restaurant class bana rahe hain.
+
+Usmein multiple constructors hain:
+
+- Constructor 1: Only restaurant name.
+- Constructor 2: Restaurant name and location.
+- Constructor 3: Restaurant name, location and table count.
+
+Agar har constructor mein same initialization code likhenge, toh code duplicate hoga.
+
+Instead, hum `this()` use karke ek constructor se doosre constructor ko call kar sakte hain.
+
+### 2. Technical Definition
+
+Constructor Chaining is a technique in which one constructor calls another constructor of the same class or its base class to reuse initialization logic.
+
+C# supports constructor chaining using:
+
+**1. this():**
+
+Used to call another constructor within the same class.
+
+**2. base():**
+
+Used to call a constructor of the parent class.
+
+### 3. C# Code
+
+#### A. Constructor Chaining Using this()
+
+```csharp
+using System;
+
+class Restaurant
+{
+    public string Name;
+    public string Location;
+    public int TableCount;
+
+    // Constructor 1
+    public Restaurant() : this("Unknown")
+    {
+        Console.WriteLine("Default Constructor Called");
+    }
+
+    // Constructor 2
+    public Restaurant(string name) : this(name, "Unknown")
+    {
+        Console.WriteLine("One Parameter Constructor Called");
+    }
+
+    // Constructor 3
+    public Restaurant(string name, string location) : this(name, location, 0)
+    {
+        Console.WriteLine("Two Parameter Constructor Called");
+    }
+
+    // Constructor 4
+    public Restaurant(string name, string location, int tableCount)
+    {
+        Name = name;
+        Location = location;
+        TableCount = tableCount;
+
+        Console.WriteLine("Three Parameter Constructor Called");
+    }
+
+    public void Display()
+    {
+        Console.WriteLine($"{Name}, {Location}, {TableCount}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Restaurant r = new Restaurant("Food Palace", "Delhi", 20);
+
+        r.Display();
+    }
+}
+```
+
+**Output:**
+
+```text
+Three Parameter Constructor Called
+Two Parameter Constructor Called
+One Parameter Constructor Called
+Food Palace, Delhi, 20
+```
+
+**Explanation:**
+
+When we create:
+
+```csharp
+Restaurant r = new Restaurant("Food Palace", "Delhi", 20);
+```
+
+Only the three-parameter constructor is directly called.
+
+However, if we create an object using the default constructor:
+
+```csharp
+Restaurant r = new Restaurant();
+```
+
+The execution chain will be:
+
+1. Default constructor calls one-parameter constructor.
+2. One-parameter constructor calls two-parameter constructor.
+3. Two-parameter constructor calls three-parameter constructor.
+4. Three-parameter constructor initializes the fields.
+5. Control returns to the previous constructors.
+
+#### B. Constructor Chaining Using base()
+
+`base()` is used to call the parent class constructor.
+
+```csharp
+using System;
+
+class Restaurant
+{
+    public string Name;
+
+    public Restaurant(string name)
+    {
+        Name = name;
+        Console.WriteLine("Parent Constructor Called");
+    }
+}
+
+class PremiumRestaurant : Restaurant
+{
+    public int TableCount;
+
+    public PremiumRestaurant(string name, int tableCount)
+        : base(name)
+    {
+        TableCount = tableCount;
+
+        Console.WriteLine("Child Constructor Called");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        PremiumRestaurant r = new PremiumRestaurant("Food Palace", 20);
+    }
+}
+```
+
+**Output:**
+
+```text
+Parent Constructor Called
+Child Constructor Called
+```
+
+**Explanation:**
+
+- `PremiumRestaurant` inherits from `Restaurant`.
+- `base(name)` calls the parent class constructor.
+- Parent constructor initializes the restaurant name.
+- Child constructor initializes the table count.
+
+### 4. Visual Diagram
+
+**Constructor Chaining Using this():**
+
+```mermaid
+flowchart TD
+    A[Default Constructor]
+    A -->|this Unknown| B[One Parameter Constructor]
+    B -->|this name Unknown| C[Two Parameter Constructor]
+    C -->|this name location 0| D[Three Parameter Constructor]
+    D --> E[Initialize Object]
+```
+
+**Constructor Chaining Using base():**
+
+```mermaid
+flowchart TD
+    A[Create PremiumRestaurant Object]
+    A --> B[Child Constructor]
+    B -->|base name| C[Parent Constructor]
+    C --> D[Initialize Parent Members]
+    D --> E[Return to Child Constructor]
+    E --> F[Initialize Child Members]
+    F --> G[Object Created]
+```
+
+### 5. Important Interview Points
+
+1. `this()` calls another constructor of the same class.
+2. `base()` calls a constructor of the parent class.
+3. Constructor chaining improves code reusability.
+4. Constructor chaining reduces duplicate initialization code.
+5. A constructor initializer must appear after the constructor parameter list.
+6. You cannot use both `this()` and `base()` in the same constructor initializer.
+7. A constructor cannot call itself directly or create an indirect constructor cycle.
+8. When using `this()`, the called constructor executes before the body of the calling constructor.
+9. When using `base()`, the parent constructor executes before the child constructor body.
+
+### 6. Interview One-Line Answers
+
+| Question | Short Answer |
+|---|---|
+| Default Constructor | Compiler-provided parameterless constructor when no instance constructor is declared. |
+| Parameterized Constructor | Constructor that accepts parameters to initialize an object. |
+| Copy Constructor | Constructor that creates a new object by copying another object's values. |
+| Constructor Overloading | Defining multiple constructors with different parameter signatures. |
+| Private Constructor | Constructor that restricts direct object creation from outside the class. |
+| Constructor Chaining | Calling another constructor using `this()` or `base()`. |
 
