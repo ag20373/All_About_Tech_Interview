@@ -822,3 +822,603 @@ flowchart TD
 - **Thread-Safe Singleton:** Basic Singleton implementation automatically thread-safe nahi hoti; `lock`, `Lazy<T>` ya static initialization use kar sakte hain.
 
 - **Constructor vs Object Creation:** Constructor initialization perform karta hai, jabki object creation ke dauran runtime object ke liye memory allocate aur initialize karta hai.
+
+
+# Encapsulation
+
+## Q1 : What is Encapsulation?
+
+### Concept
+
+- Encapsulation ka matlab hai Data (Variables / Fields) aur un par kaam karne wale Methods (Functions) ko ek hi single unit (Class) ke andar bind (wrap) karna.
+- Iska ek important purpose external code ko internal data ka uncontrolled direct access dene se prevent karna hai.
+- Encapsulation ke through hum decide kar sakte hain ki class ke internal data ko kaun read ya modify kar sakta hai aur kis tarah se kar sakta hai.
+
+### Important Points
+
+- Class ki sensitive information ko generally `private` rakha jaata hai.
+- Isse external classes internal fields ko directly modify nahi kar sakti.
+- Private fields ko access karne ke liye public Properties (`get` / `set`) ya Methods provide kiye ja sakte hain.
+- Setter ya Business Methods ke andar validation aur business rules implement kar sakte hain.
+- Har private field ke liye public getter/setter banana mandatory nahi hai. Sirf required operations expose karne chahiye.
+
+### Example
+
+- Trading window par client apna `AvailableBalance` dekh sakta hai through `GetBalance()`.
+- Lekin client directly `account.AvailableBalance = 500000` karke apna balance modify nahi kar sakta.
+- Balance update karne ke liye client ko proper controlled methods (`DepositFunds()` ya `WithdrawFunds()`) use karne padte hain.
+- Order place karte time system sufficient funds / margin, valid quantity aur other business rules check karta hai.
+- Is tarah account ki internal state controlled aur consistent rehti hai.
+
+---
+
+## Q2 : How is Encapsulation implemented in a programming language?
+
+### Step-by-Step Implementation Process
+
+#### Step 1: Class ke andar Data aur Methods ko Bundle karna
+
+- Sabse pehle ek `Class` banate hain jismein related variables (State) aur un par kaam karne wale functions (Behaviour) ek hi jagah rakhe jaate hain.
+- Isse related data aur operations logically ek single unit mein organize ho jaate hain.
+
+#### Step 2: Fields / Variables ko `private` banana (Data Hiding)
+
+- Class ke sensitive variables ko `private` access modifier ke saath declare karte hain.
+- Iska matlab hai ki external classes un fields ko directly access ya modify nahi kar sakti.
+- Class apne internal data ko khud control karti hai.
+
+#### Step 3: Public Getters and Setters (ya Properties) provide karna
+
+- Private data ko controlled access dene ke liye public Methods (jaise `GetBalance()`) ya Properties (`get` / `set`) provide karte hain.
+- `get` ka use data read karne ke liye hota hai.
+- `set` ka use data update karne ke liye hota hai.
+- Setter ke andar validation logic implement kar sakte hain.
+- Agar kisi property ko external classes ke liye read-only rakhna hai, toh sirf `get` ya `private set` use kar sakte hain.
+
+#### Step 4: Business Methods ke through Controlled Modification
+
+- Har field ko directly update karne ki permission dena zaroori nahi hai.
+- Business-sensitive data ko update karne ke liye meaningful methods provide kar sakte hain.
+- In methods ke andar validation, business rules, logging aur authorization checks implement kiye ja sakte hain.
+
+### Code Example (C# - Trading System)
+
+C# mein Encapsulation ko Private Fields, Properties (`get` / `set`) aur Business Methods ke through implement kiya ja sakta hai.
+
+```csharp
+using System;
+
+class Order
+{
+    // 1. Private Fields
+    private string _orderId;
+    private int _quantity;
+    private decimal _limitPrice;
+
+    // 2. Read-Only Property
+    public string OrderId
+    {
+        get { return _orderId; }
+    }
+
+    // 3. Property with Validation
+    public int Quantity
+    {
+        get { return _quantity; }
+
+        private set
+        {
+            if (value <= 0)
+                throw new ArgumentException(
+                    "Quantity 0 se zyada honi chahiye!");
+
+            _quantity = value;
+        }
+    }
+
+    public decimal LimitPrice
+    {
+        get { return _limitPrice; }
+    }
+
+    // Constructor
+    public Order(string orderId, int quantity, decimal limitPrice)
+    {
+        if (string.IsNullOrWhiteSpace(orderId))
+            throw new ArgumentException("Invalid Order ID");
+
+        if (limitPrice <= 0)
+            throw new ArgumentException("Price must be positive");
+
+        _orderId = orderId;
+        Quantity = quantity;
+        _limitPrice = limitPrice;
+    }
+
+    // 4. Controlled Business Method
+    public void ModifyLimitPrice(decimal newPrice, bool isMarketOpen)
+    {
+        if (!isMarketOpen)
+            throw new InvalidOperationException(
+                "Market band hai, price modify nahi ho sakta.");
+
+        if (newPrice <= 0)
+            throw new ArgumentException("Invalid Price");
+
+        _limitPrice = newPrice;
+    }
+}
+```
+
+### Code Explanation
+
+- `_orderId`, `_quantity` aur `_limitPrice` private fields hain.
+- External classes in fields ko directly access nahi kar sakti.
+- `OrderId` property sirf read access provide karti hai.
+- `Quantity` property mein validation hai aur uska setter private hai.
+- `LimitPrice` property external classes ko sirf read access deti hai.
+- `ModifyLimitPrice()` method market status aur new price validate karne ke baad hi price update karta hai.
+- Constructor bhi initial values validate karta hai, taaki invalid Order object create na ho.
+
+**Important:** Invalid value milne par sirf error print karke return karna kabhi-kabhi dangerous ho sakta hai, kyunki object invalid ya unexpected state mein reh sakta hai. Business requirements ke according exception throw karna ya explicit failure result return karna better approach hai.
+
+---
+
+## Q3 : What is the difference between Encapsulation and Data Hiding?
+
+### Concept
+
+#### Encapsulation
+
+- Related variables (Data) aur methods (Behaviour) ko ek single unit (Class) mein bundle karna.
+- Code Organization, Modularity aur Controlled Access par focus karta hai.
+- Encapsulated class ke andar members `public`, `private`, `protected` ya other access modifiers ke saath ho sakte hain.
+- Iska purpose class ke internal state aur behaviour ko logically organize karna hai.
+
+#### Data Hiding
+
+- Sensitive data ko external code ke direct access se protect karna.
+- Iska focus internal implementation aur sensitive information ko hide karna hai.
+- Access Modifiers (`private`, `protected`, etc.) ke through direct access restrict kiya ja sakta hai.
+- Example: Client Margin, Available Balance aur API Credentials ko direct external modification se protect karna.
+- Data Hiding, Encapsulation ko achieve karne ka ek important mechanism hai.
+
+### Main Difference
+
+| Encapsulation | Data Hiding |
+|---|---|
+| Data aur Methods ko bundle karta hai. | Internal data ka direct access restrict karta hai. |
+| Organization aur controlled access par focus. | Protection aur access restriction par focus. |
+| Class ke through implement hota hai. | Access modifiers aur controlled interfaces se implement hota hai. |
+
+---
+
+## Q4 : What are Access Modifiers?
+
+### Definition
+
+- Access Modifiers programming languages mein special keywords hote hain jo control karte hain ki kisi Class, Fields, Properties, Constructors aur Methods ko code ke kaunse parts se access kiya ja sakta hai.
+- Ye Encapsulation aur Data Hiding implement karne ke important tools hain.
+- Inke through hum decide karte hain ki kaunsi functionality external code ko expose karni hai aur kaunsi internal rakhni hai.
+
+### Types of Access Modifiers in C#
+
+#### 1. public (Accessible Wherever the Containing Type Is Accessible)
+
+- `public` sabse less restrictive accessibility level hai.
+- Public members ko un locations se access kiya ja sakta hai jahan containing type accessible ho aur required assembly reference available ho.
+- Example:
+    - Trading Application mein public `GetBalance()` method.
+    - Public API method jo external modules ko required functionality provide karta hai.
+
+#### 2. private (Only Within the Containing Type)
+
+- `private` sabse restrictive normal member accessibility level hai.
+- Private members ko sirf usi containing class ya type ke andar access kiya ja sakta hai.
+- Child classes bhi parent class ke private members ko directly access nahi kar sakti.
+- Example:
+    - Trading Account ka internal `_availableBalance` field.
+    - Internal API key ya sensitive calculation state.
+    - Account ke internal validation rules.
+
+#### 3. protected (Containing Type + Derived Classes)
+
+- `protected` members ko containing class aur uski derived (child) classes ke andar access kiya ja sakta hai.
+- Derived class same ya different assembly mein ho sakti hai, subject to C# protected access rules.
+- Unrelated external classes protected members ko directly access nahi kar sakti.
+- Example:
+    - Parent TradingAccount class mein protected transaction validation method.
+    - Different account types (EquityAccount, DerivativesAccount) common protected logic reuse kar sakte hain.
+
+#### 4. internal (Same Assembly)
+
+- `internal` members ko same Assembly ke andar access kiya ja sakta hai.
+- Different assembly ke external code se normally directly access nahi kiya ja sakta.
+- Ek project generally ek assembly generate karta hai, lekin Project aur Assembly technically same cheez nahi hain.
+- Example:
+    - Risk Engine assembly ke internal calculation helpers.
+    - Internal margin calculation implementation jise assembly ke other components use karte hain.
+
+#### 5. protected internal
+
+- Iska matlab hai `protected OR internal`.
+- Member ko same assembly ke code se access kiya ja sakta hai.
+- Different assembly mein derived classes bhi access kar sakti hain, subject to protected access rules.
+
+#### 6. private protected
+
+- Iska matlab hai `protected AND same assembly`.
+- Member ko same assembly ke andar containing class aur uski derived classes access kar sakti hain.
+- Different assembly ki derived class is member ko access nahi kar sakti.
+
+### Important Points
+
+- `public` ka matlab blindly poore world se accessible hona nahi hai; containing type ki accessibility bhi matter karti hai.
+- `private` child classes ko directly access nahi hota.
+- `protected` inheritance ke through controlled access provide karta hai.
+- `internal` ka exact meaning Same Assembly hai, necessarily Same Project nahi.
+- `protected internal` mein OR condition hoti hai.
+- `private protected` mein AND condition hoti hai.
+- Top-level class ka default accessibility generally `internal` hota hai.
+- Class members ka default accessibility generally `private` hota hai.
+
+---
+
+## Q5 : Why should class variables generally be declared private?
+
+1. **Data Validation & Integrity (Galat Data Rokna)**
+    - Private fields ko controlled methods ya properties ke through update karte hain.
+    - Isse invalid values store hone se prevent kar sakte hain.
+    - Example: Order Quantity zero ya negative nahi honi chahiye.
+
+2. **Preventing Accidental or Unauthorized Modification**
+    - External classes fields ko directly overwrite nahi kar sakti.
+    - Sirf approved methods ke through data modify hota hai.
+    - Example: Client directly Available Balance change nahi kar sakta.
+
+3. **Loose Coupling & Easy Maintenance**
+    - External classes internal fields par directly dependent nahi hoti.
+    - Internal implementation change karne par external code mein minimum changes karne padte hain.
+
+4. **Side Effects, Logging & Auditing**
+    - Data update hone par logging aur auditing implement kar sakte hain.
+    - Example: Client Margin update hone par old value, new value, timestamp aur request details log karna.
+
+5. **Debugging Aasan Hota Hai**
+    - Data modification ka ek controlled point maintain hota hai.
+    - Isse identify karna easy hota hai ki data kab aur kis operation ke through change hua.
+
+6. **Business Rules Maintain Karna**
+    - Business-sensitive fields ko update karne se pehle required rules validate kar sakte hain.
+    - Example: Order place karne se pehle sufficient margin check karna.
+
+---
+
+## Q6 : How does Encapsulation improve Security, Maintainability, and Flexibility?
+
+### 1. Security (Data Integrity & Controlled Access)
+
+- Unauthorized direct modification ko restrict karta hai.
+- Sensitive fields ko private rakhkar controlled access provide karta hai.
+- Validation aur authorization checks ko appropriate methods mein implement kar sakte hain.
+
+Example:
+
+- Trading System mein Client Margin aur Available Balance ko directly modify nahi karna chahiye.
+- Balance update karne ke liye DepositFunds() aur WithdrawFunds() jaise methods provide kar sakte hain.
+- Order placement ke time system sufficient margin aur other business rules check karta hai.
+
+**Important:** Encapsulation code-level access control provide karta hai. Ye automatically authentication, authorization ya encryption ka replacement nahi hai.
+
+### 2. Maintainability (Aasan Debugging & Clean Code)
+
+- Single Point of Control: Jab data update karne ka logic controlled methods mein hota hai, toh bug find aur fix karna easy ho jaata hai.
+- Validation, Logging aur Exception Handling ko centrally maintain kar sakte hain.
+
+Example:
+
+- Suppose hamare Trading System mein multiple modules SPAN Margin ko use, update aur read karte hain.
+- Instead of directly accessing SPAN Margin fields in different modules, hum common methods provide kar sakte hain.
+- Example: `GetRequiredMargin()` aur `UpdateMargin()`.
+- In methods ke andar logging, request details aur exception handling maintain kar sakte hain.
+- Isse debugging aur future changes easier ho jaate hain.
+
+### 3. Flexibility (Future Changes Bina External Code Break Kiye)
+
+- Internal implementation ko change kar sakte hain bina external classes ko unnecessarily modify kiye.
+- Data type, calculation formula ya internal logic change karne par public interface same rakha ja sakta hai, provided existing behaviour and contract remain compatible.
+
+Example:
+
+- Maan lo pehle hum sirf SPAN Margin fetch aur update kar rahe the.
+- Ab requirement aati hai ki SPAN Margin ke saath Premium bhi add karke Full and Final Margin return karna hai.
+- Agar external modules ek common method `GetRequiredMargin()` use kar rahe hain, toh hum us method ke internal calculation mein Premium add kar sakte hain.
+- External modules ko calculation ka internal implementation change karne ki zaroorat nahi padegi.
+
+---
+
+## Q7 : Possible Follow-up Questions – Important Points About Encapsulation
+
+### Important
+#### 1. Encapsulation Fundamentals
+
+- Encapsulation ka main purpose Data aur Behaviour ko ek single unit (Class) mein bundle karna aur controlled access provide karna hai.
+- Encapsulation aur Data Hiding related concepts hain, lekin exactly same nahi hain.
+- Encapsulation ka focus organization, modularity aur controlled access par hai.
+- Data Hiding ka focus internal data ko external direct access se protect karna hai.
+- Encapsulation sirf Classes tak limited nahi hai; C# Structs mein bhi private fields aur public methods/properties use kar sakte hain.
+- Har field ko private banana technically mandatory nahi hai, lekin sensitive fields ko generally private rakhna best practice hai.
+
+#### 2. Fields vs Properties
+
+- **Field:** Class ke andar actual data store karta hai.
+- **Property:** Data ko controlled read/write access provide karti hai.
+- Property ke andar `get` aur `set` accessors ho sakte hain.
+- Auto-Implemented Property mein compiler automatically backing field generate karta hai.
+- Custom Property mein hum manually backing field declare kar sakte hain.
+- Property ke andar validation, logging aur additional logic implement kar sakte hain.
+
+#### 3. Different Types of Properties
+
+- **Read-Write Property:** `get` aur `set` dono available hote hain.
+- **Read-Only Property:** Sirf `get` available hota hai.
+- **Private Setter:** External classes property read kar sakti hain, lekin modify nahi.
+- **Write-Only Property:** Sirf `set` available ho sakta hai, lekin generally avoid kiya jaata hai.
+- **Init-Only Property:** `init` accessor ke through object initialization ke time value assign kar sakte hain.
+- **Computed Property:** Existing data ya calculation ke basis par value return karti hai.
+
+Example:
+
+```csharp
+public decimal TotalValue => Price * Quantity;
+```
+
+#### 4. What is a Backing Field?
+
+- Backing Field ek private field hoti hai jo Property ka actual data store karti hai.
+- Jab property mein custom validation ya additional logic likhna ho, tab backing field useful hoti hai.
+- Example: `_balance` private field aur `Balance` public property.
+
+#### 5. Can We Achieve Encapsulation Without Getters and Setters?
+
+- Yes, Getters aur Setters mandatory nahi hain.
+- Private fields aur public business methods ke through bhi encapsulation achieve kar sakte hain.
+- Example: `DepositFunds()`, `WithdrawFunds()`, `PlaceOrder()` aur `CancelOrder()`.
+- Har field ke liye public setter provide karna zaroori nahi hai.
+- Business-sensitive data ke liye meaningful methods generally better design provide karte hain.
+
+#### 6. Can We Have a Read-Only Object?
+
+- Yes, object ko Immutable design kiya ja sakta hai.
+- Immutable object create hone ke baad uski state change nahi hoti.
+- C# mein get-only properties, `readonly` fields aur `init` properties useful hain.
+- Immutable objects multithreaded applications mein useful hote hain kyunki shared state modification ka risk reduce hota hai.
+- Important: `readonly` reference ka matlab referenced object automatically immutable ho gaya, aisa nahi hai.
+
+#### 7. Can Child Classes Access Private Members?
+
+- Child class parent class ke private members ko directly access nahi kar sakti.
+- Protected members ko derived classes access kar sakti hain.
+- Parent class ke public/protected methods ke through private data ko indirectly access karna possible hai, depending on exposed functionality.
+- Inheritance mein unnecessary protected members expose karne se parent aur child classes ke beech tight coupling badh sakti hai.
+
+#### 8. Does Private Mean Completely Secure?
+
+- `private` normal external code ko direct access se restrict karta hai.
+- Lekin private ko complete security mechanism ya encryption nahi samajhna chahiye.
+- Reflection aur advanced runtime mechanisms ke through private members inspect ya access kiye ja sakte hain, subject to runtime restrictions.
+- Sensitive information ke liye authentication, authorization, encryption aur secure storage bhi required hain.
+- Encapsulation primarily code-level access control aur data integrity ke liye hai.
+
+#### 9. Encapsulation vs Abstraction
+
+- Encapsulation Data aur Behaviour ko bundle karta hai aur controlled access provide karta hai.
+- Abstraction unnecessary implementation details hide karke essential functionality expose karta hai.
+- Encapsulation ka focus internal state aur access control par hai.
+- Abstraction ka focus complexity hide karke simple interface provide karna hai.
+- Dono concepts ek saath use ho sakte hain.
+
+Trading Example:
+
+- Client ko `PlaceOrder()` method available hai.
+- Client ko internally Margin Calculation, Risk Validation aur Order Routing ka implementation jaanne ki zaroorat nahi.
+- Ye Abstraction ka example hai.
+- Order ki internal state ko controlled methods ke through manage karna Encapsulation ka example hai.
+
+#### 10. Does Encapsulation Improve Performance?
+
+- Encapsulation ka primary purpose performance improve karna nahi hai.
+- Iska main focus maintainability, data integrity, modularity aur controlled access hai.
+- Properties aur methods ka overhead generally negligible hota hai, lekin actual performance implementation aur runtime par depend karti hai.
+- Performance-critical applications mein profiling ke basis par decision lena chahiye.
+
+#### 11. Can a Class Have Public Fields?
+
+- Yes, C# mein public fields allowed hain.
+- Lekin generally public fields avoid karne chahiye, especially jab validation aur controlled modification required ho.
+- Public fields external classes ko direct read/write access provide karte hain.
+- Properties better option hain kyunki future mein validation aur additional logic add kar sakte hain.
+
+#### 12. What Happens If We Don't Use Encapsulation?
+
+- External classes internal data ko directly modify kar sakti hain.
+- Invalid values object ki state inconsistent kar sakti hain.
+- Business rules multiple locations par duplicate ho sakte hain.
+- Debugging aur maintenance difficult ho sakti hai.
+- Internal implementation change karne par multiple external classes update karni pad sakti hain.
+
+#### 13. Encapsulation and Loose Coupling
+
+- External classes ko internal fields ke bajay public methods aur properties ke through interact karna chahiye.
+- Isse external classes internal implementation par tightly dependent nahi hoti.
+- Internal implementation change karne par external code mein minimum changes karne padte hain.
+- Isse code flexibility aur maintainability improve hoti hai.
+
+#### 14. Encapsulation and Inheritance
+
+- Parent class ke private members child class ko directly accessible nahi hote.
+- Protected members derived classes ko controlled access provide karte hain.
+- Public members accessible hote hain wherever the containing type is accessible.
+- Protected members ka excessive use inheritance hierarchy ko tightly coupled bana sakta hai.
+
+#### 15. Encapsulation and Thread Safety
+
+- Private fields automatically thread-safe nahi ho jaate.
+- Agar multiple threads same object ke data ko simultaneously read/write kar rahe hain, toh race conditions ho sakti hain.
+- Thread safety ke liye `lock`, `Interlocked`, immutable objects ya other synchronization mechanisms use kar sakte hain.
+- Encapsulation synchronization logic ko centrally implement karne mein help kar sakta hai, lekin khud synchronization provide nahi karta.
+
+#### 16. Can We Break Encapsulation Using Reflection?
+
+- Reflection ke through C# runtime mein private members inspect kiye ja sakte hain.
+- Kuch situations mein reflection ke through private fields access ya modify bhi kiye ja sakte hain.
+- Lekin normal application code mein private members ko directly expose nahi karna chahiye.
+- Reflection ko complete security boundary bypass karne ka guaranteed method nahi samajhna chahiye.
+
+#### 17. Can We Change the Data Type Without Affecting External Classes?
+
+- Agar external classes public interface ke through interact kar rahi hain, toh internal implementation change karna easier ho sakta hai.
+- Lekin agar public Property ka data type change kar diya, toh external consumers break ho sakte hain.
+- Isliye public interface aur its contract ko stable rakhna important hai.
+- Encapsulation internal implementation changes ko isolate karta hai, lekin public contract changes ko automatically prevent nahi karta.
+
+---
+
+### Edge Cases – Important Interview Points
+
+#### 1. Invalid Value Passed Through a Setter
+
+- Agar setter mein validation nahi hai, toh invalid data object mein store ho sakta hai.
+- Example: Quantity = -10.
+- Solution: Setter ya appropriate business method mein validation implement karo.
+- Invalid input ke case mein exception throw karo ya explicit failure result return karo.
+
+#### 2. Constructor Se Invalid Data Pass Hona
+
+- Sirf setter mein validation karna sufficient nahi hai.
+- Object create hote waqt constructor bhi invalid data receive kar sakta hai.
+- Constructor mein bhi required validation honi chahiye.
+- Goal ye hona chahiye ki object invalid initial state mein create hi na ho.
+
+#### 3. Public Getter but Private Setter
+
+- Agar property mein `public get` aur `private set` hai, toh external classes value read kar sakti hain, lekin directly update nahi.
+- Class ke internal methods aur constructor property ko update kar sakte hain.
+- Example: `public decimal Balance { get; private set; }`.
+
+#### 4. Read-Only Property but Mutable Reference
+
+- Sirf get-only property hone ka matlab ye nahi ki referenced object bhi immutable hai.
+- Example: Property ek List return karti hai; external code us List ke elements modify kar sakta hai.
+- Solution: Read-only collection expose karo ya defensive copy return karo, as required.
+
+#### 5. Returning Internal Collections
+
+- Agar class apni internal List ko directly return kar deti hai, toh external code collection modify kar sakta hai.
+- Isse encapsulation break ho sakta hai.
+- Solution: Read-only wrapper, immutable collection ya defensive copy use kar sakte hain.
+
+#### 6. Multiple Methods Updating the Same Field
+
+- Agar multiple methods same field ko update karte hain, toh validation rules inconsistent ho sakte hain.
+- Solution: Common validation logic aur controlled update methods maintain karo.
+
+#### 7. Invalid State Due to Partial Updates
+
+- Agar ek business operation multiple fields update karta hai aur beech mein exception aa jaata hai, toh object partially updated reh sakta hai.
+- Example: Order Quantity update ho gayi, lekin corresponding Margin update fail ho gaya.
+- Solution: Operation ko atomic design karo, required validation pehle complete karo aur transaction/business consistency maintain karo.
+
+#### 8. Concurrent Access
+
+- Do threads ek hi time par Balance read aur update kar sakte hain.
+- Isse race condition ya incorrect balance calculation ho sakti hai.
+- Solution: Appropriate synchronization ya atomic operations use karo.
+- Private fields alone concurrency problems solve nahi karte.
+
+#### 9. Logging Sensitive Data
+
+- Encapsulation ke through logging add kar sakte hain.
+- Lekin API Keys, Passwords aur sensitive credentials ko logs mein plain text store nahi karna chahiye.
+- Required information ko mask ya redact karna chahiye.
+
+#### 10. Validation in Property vs Business Method
+
+- Simple validation property setter mein implement kar sakte hain.
+- Complex business rules ke liye dedicated business methods better hote hain.
+- Example: Quantity positive hona property validation ho sakta hai, lekin sufficient margin check karna order placement business rule hai.
+
+---
+
+### Real-World Situation-Based Interview Points
+
+#### Situation 1: Client Directly Available Balance Update Karna Chahta Hai
+
+- Balance ko private field ya private setter ke through protect karenge.
+- Client ko `DepositFunds()` aur `WithdrawFunds()` jaise methods provide karenge.
+- Har operation ke andar validation aur required authorization checks honge.
+
+#### Situation 2: Multiple Modules SPAN Margin Use Karte Hain
+
+- Har module ko internal Margin field ka direct access dene ke bajay common methods provide karenge.
+- Example: `GetRequiredMargin()`.
+- Future mein Premium ya additional charges add karne par internal calculation update kar sakte hain.
+- External modules ko calculation details jaanne ki zaroorat nahi hogi.
+
+#### Situation 3: Order Quantity Negative Ho Jaati Hai
+
+- Quantity ko private field rakhenge.
+- Setter ya business method mein positive quantity validate karenge.
+- Invalid input ko reject karenge.
+- Isse invalid Order state create hone se prevent kar sakte hain.
+
+#### Situation 4: Market Closed Hai, Lekin Client Price Modify Karna Chahta Hai
+
+- Direct price modification allow nahi karenge.
+- `ModifyLimitPrice()` method ke andar Market Status validate karenge.
+- Market closed hone par operation reject karenge.
+- Isse business rules centrally maintain honge.
+
+#### Situation 5: Multiple Threads Same Account Balance Update Kar Rahe Hain
+
+- Balance ko private rakhna sufficient nahi hoga.
+- Concurrent updates ko synchronize karna padega.
+- Appropriate locking, atomic operations ya transaction-level consistency use karni padegi.
+- Isse race conditions prevent karne mein help milegi.
+
+#### Situation 6: Future Mein Margin Calculation Formula Change Hota Hai
+
+- Internal calculation ko common method ke andar encapsulate rakhenge.
+- External modules ko direct formula ya internal fields access nahi karne denge.
+- Formula update karne par external dependencies minimum rahengi.
+
+#### Situation 7: External Module Internal API Key Access Karna Chahta Hai
+
+- API Key ko private ya secure configuration/storage mechanism mein maintain karenge.
+- External modules ko raw key expose nahi karenge.
+- Required operation ke liye controlled service/interface provide karenge.
+- Credentials ko logs ya client-facing responses mein expose nahi karenge.
+
+#### Situation 8: External Module Internal List Modify Kar Deta Hai
+
+- Internal collection ko directly return nahi karenge.
+- Read-only collection ya defensive copy expose karenge.
+- Isse external code internal collection ko unexpectedly modify nahi kar payega.
+
+---
+
+## Q8 : Interview Summary – Encapsulation
+
+- **Encapsulation:** Data aur Behaviour ko ek single unit mein bundle karna.
+- **Data Hiding:** Internal data ko external direct access se protect karna.
+- **Private Fields:** Direct external modification ko restrict karna.
+- **Properties:** Data ko controlled read/write access provide karna.
+- **Business Methods:** Business rules ke according data modify karna.
+- **Access Modifiers:** Members ki accessibility control karna.
+- **Validation:** Object ki state ko valid aur consistent maintain karna.
+- **Loose Coupling:** Internal implementation aur external classes ke beech dependency reduce karna.
+- **Maintainability:** Future changes aur debugging ko easier banana.
+- **Abstraction:** Implementation details hide karke essential functionality expose karna.
+- **Thread Safety:** Private fields automatically thread-safe nahi hote.
+- **Immutable Objects:** Object ki state create hone ke baad change nahi hoti.
+- **Edge Cases:** Invalid input, mutable references, partial updates aur concurrent access ko handle karna.
