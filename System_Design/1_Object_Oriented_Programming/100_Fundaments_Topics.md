@@ -1858,3 +1858,514 @@ flowchart TD
 | Private Constructor | Constructor that restricts direct object creation from outside the class. |
 | Constructor Chaining | Calling another constructor using `this()` or `base()`. |
 
+
+# Section 3: Encapsulation (Questions 17–22)
+## Q17: What is Encapsulation?
+
+- **Core Definition:** Encapsulation ka matlab hai **Data (variables/fields)** aur us data par kaam karne wale **Methods (functions)** ko ek hi single unit (**Class**) ke andar bind (wrap) karna, aur bahar ke code ko data ka **direct access** dene se rokna.
+- **Data Hiding & Security:** Ismein class ke sensitive fields ko **`private`** rakha jaata hai taaki koi bahar se directly unhe modify na kar sake. Access sirf controlled **`public` methods (Getters/Setters ya Properties)** ke through milta hai, jahan hum validation logic laga sakte hain.
+- **Real-World Analogy:** Ek **Capsule (medicine)** ki tarah—uske andar alag-alag chemicals (data + methods) ek protective shell (Class) ke andar safe band rehte hain.
+
+---
+
+### Example: Trading System (`TradingAccount` Class)
+- Trading window par client apna **`availableBalance`** dekh sakta hai (`GetBalance()`).
+- Lekin client directly screen par jaakar `account.availableBalance = 500000` set nahi kar sakta.
+- Balance update karne ke liye client ko proper controlled methods (`DepositFunds()` ya `PlaceOrder()`) call karne padte hain, jahan system pehle check karta hai ki amount valid hai ya nahi aur sufficient funds hain ya nahi.
+
+### Code Example (C#)
+```csharp
+class TradingAccount
+{
+    // Private field: Bahar se directly access/modify nahi ho sakta
+    private decimal _availableBalance;
+
+    public TradingAccount(decimal initialDeposit)
+    {
+        if (initialDeposit > 0)
+            _availableBalance = initialDeposit;
+    }
+
+    // Controlled Read Access (Getter)
+    public decimal GetAvailableBalance()
+    {
+        return _availableBalance;
+    }
+
+    // Controlled Write Access with Validation (Setter / Business Method)
+    public void DepositFunds(decimal amount)
+    {
+        if (amount <= 0)
+        {
+            Console.WriteLine("Invalid deposit amount!");
+            return;
+        }
+        _availableBalance += amount;
+    }
+
+    public bool DeductMargin(decimal marginRequired)
+    {
+        if (marginRequired > _availableBalance)
+        {
+            Console.WriteLine("Insufficient margin!");
+            return false;
+        }
+        _availableBalance -= marginRequired;
+        return true;
+    }
+}
+```
+
+## Q18: How is Encapsulation implemented in a programming language?
+
+Programming languages (jaise C#, Java, C++) mein Encapsulation ko implement karne ke liye mainly **2 core mechanisms** ka use hota hai:
+1. **Access Modifiers** (Data ko hide aur restrict karne ke liye)
+2. **Controlled Access Methods / Properties** (Getters & Setters ke through validated access dene ke liye)
+
+---
+
+### Step-by-Step Implementation Process
+
+#### Step 1: Class ke andar Data aur Methods ko Bundle karna
+- Sabse pehle ek `Class` banate hain jismein related variables (state) aur un par kaam karne wale functions (behavior) ek hi jagah rakhe jaate hain.
+
+#### Step 2: Fields / Variables ko `private` banana (Data Hiding)
+- Class ke sensitive variables ko **`private`** access modifier ke saath declare karte hain.
+- Iska matlab hai ki koi bhi external class ya user in variables ko directly read ya modify nahi kar sakta.
+
+#### Step 3: `public` Getters aur Setters (ya Properties) dena
+- Private data ko safely access karne ke liye **`public` methods** (jaise `GetBalance()`) ya **Properties (`get; set;`)** banate hain.
+- **Validation Logic:** Setter ya business method ke andar hum `if-else` rules lagate hain taaki sirf valid data hi save ho. *(Agar kisi field ko sirf read-only rakhna ho, toh sirf `get` dete hain aur `set` hata dete hain.)*
+
+---
+
+### Code Example (C# - Trading System)
+
+C# mein Encapsulation ko **Properties (`get` / `set`)** aur **Business Methods** dono tareekon se implement kiya jaata hai:
+
+```csharp
+class Order
+{
+    // 1. Private fields (Direct bahar se access blocked)
+    private string _orderId;
+    private int _quantity;
+    private decimal _limitPrice;
+
+    // 2. Read-Only Property (Sirf 'get' hai, bahar se koi OrderId change nahi kar sakta)
+    public string OrderId
+    {
+        get { return _orderId; }
+    }
+
+    // 3. Property with Validation (Controlled 'set')
+    public int Quantity
+    {
+        get { return _quantity; }
+        set
+        {
+            if (value <= 0)
+            {
+                Console.WriteLine("Error: Quantity 0 se zyada honi chahiye!");
+                return;
+            }
+            _quantity = value;
+        }
+    }
+
+    // Constructor
+    public Order(string orderId, int quantity, decimal limitPrice)
+    {
+        _orderId = orderId;
+        Quantity = quantity; // Setter ke through validation check hogi
+        _limitPrice = limitPrice;
+    }
+
+    // 4. Controlled Business Method (Direct price edit ki jagah proper method)
+    public void ModifyLimitPrice(decimal newPrice, bool isMarketOpen)
+    {
+        if (!isMarketOpen)
+        {
+            Console.WriteLine("Market band hai, price modify nahi ho sakta.");
+            return;
+        }
+        if (newPrice > 0)
+        {
+            _limitPrice = newPrice;
+        }
+    }
+}
+```
+
+## Q19: What is the difference between Encapsulation and Data Hiding?
+
+Log aksar **Encapsulation** aur **Data Hiding** ko ek hi samajh lete hain, lekin dono mein ek clear difference hai:
+- **Encapsulation** ek **packaging/bundling mechanism** hai (Data + Methods ko ek Class mein band karna).
+- **Data Hiding** ek **security technique** hai (Data ko unauthorized direct access se chhupana, jo Encapsulation ka ek part/outcome hai).
+
+> **One-Line Rule:** **Encapsulation** = *Data ko wrap karna* | **Data Hiding** = *Data ko restrict/protect karna*.
+
+---
+
+### Side-by-Side Comparison
+
+| Feature | Encapsulation | Data Hiding |
+| :--- | :--- | :--- |
+| **Core Purpose** | Related variables (data) aur methods (code) ko ek single unit (`Class`) mein bundle karna. | Sensitive data ko external code ke direct access se protect karna. |
+| **Focus** | **Code Organization & Modularity** par focus karta hai. | **Data Security & Privacy** par focus karta hai. |
+| **How it Works** | `Class` banakar data aur functions ko ek saath group kiya jaata hai. | Access modifiers (`private`, `protected`) lagakar direct access block kiya jaata hai. |
+| **Access Modifiers** | Encapsulated class ke andar members `public`, `private`, ya `protected` kuch bhi ho sakte hain. | Data hiding specifically `private` (ya `protected`) access modifiers par depend karti hai. |
+| **Relationship** | Ye ek broader concept (umbrella) hai. | Ye Encapsulation ko achieve karne ka ek hissa (subset) hai. |
+
+---
+
+### Example: Trading System (`MarginAccount` Class)
+
+1. **Encapsulation (Bundling):**
+   - Humne ek `MarginAccount` class banayi jismein `availableCash`, `usedMargin`, `CalculateMargin()`, aur `AddFunds()` sab ek hi jagah bundle hain. Ye **Encapsulation** hai.
+2. **Data Hiding (Security):**
+   - Humne `_availableCash` ko **`private`** rakha taaki koi external code directly `account._availableCash = 999999` na kar sake, aur access sirf `AddFunds()` method ke through diya. Ye **Data Hiding** hai.
+
+### Code Example (C#)
+
+```csharp
+// ENCAPSULATION: Data aur methods ko ek single Class mein bundle kiya
+class MarginAccount
+{
+    // DATA HIDING: 'private' lagakar direct access se chhupaya
+    private decimal _availableCash;
+
+    // Public member (Encapsulation ka part hai, par Data Hiding nahi)
+    public string AccountType = "FnO Margin";
+
+    public void AddFunds(decimal amount)
+    {
+        if (amount > 0)
+        {
+            _availableCash += amount; // Controlled access
+        }
+    }
+
+    public decimal GetBalance()
+    {
+        return _availableCash;
+    }
+}
+```
+
+## Q20: What are Access Modifiers? Explain public, private, protected, and default.
+
+- **Core Definition:** **Access Modifiers** OOP languages mein special keywords hote hain jo ye control karte hain ki kisi **Class**, uske **Fields (variables)**, **Constructors**, aur **Methods** ko code ke kaunse hisse se access kiya ja sakta hai.
+- **Main Purpose:** Ye **Encapsulation** aur **Data Hiding** ko implement karne ka main tool hain—taaki sensitive data secure rahe aur sirf wahi cheezein bahar dikhein jo zaroori hain.
+
+---
+
+### 1. `public` (Open to Everyone)
+- **Scope:** Sabse kam restrictive. `public` members ko **poore program mein kahin se bhi** (same class, child class, ya kisi doosri class/project se) access kiya ja sakta hai.
+- **Trading System Example:** `PlaceOrder()` method ya `OrderId` property—jinhe trading UI aur external services se call karna zaroori hota hai.
+
+---
+
+### 2. `private` (Strictly Within Same Class)
+- **Scope:** Sabse zyada restrictive. `private` members ko **sirf usi Class ke andar** access kiya ja sakta hai jismein wo declare hue hain. Child classes ya bahar ki koi bhi class unhe directly access nahi kar sakti.
+- **Trading System Example:** `_availableBalance` ya `_apiSecretKey`—taaki koi external code directly balance ya secret key ko change na kar sake.
+
+---
+
+### 3. `protected` (Same Class + Child Classes)
+- **Scope:** `protected` members ko **usi Class ke andar** aur uski **Derived (Child) classes** ke andar access kiya ja sakta hai (bhale hi child class doosre package/project mein ho). Lekin unrelated external classes unhe access nahi kar saktin.
+- **Trading System Example:** Base `Account` class mein `CalculateBaseBrokerage()` method—jise sirf child classes (`RetailAccount`, `NRIAccount`) use ya override kar sakti hain, bahar ka UI directly nahi.
+
+---
+
+### 4. `default` (No Modifier Specified)
+Jab hum kisi class ya member ke aage koi access modifier nahi likhte, toh compiler ek **default access level** apply karta hai. *(Note: C# aur Java mein default behavior thoda alag hota hai)*:
+
+- **In C# (Default Behavior):**
+  - **Class members** (fields, methods) ke liye default **`private`** hota hai.
+  - **Top-level Class / Struct** ke liye default **`internal`** hota hai (matlab sirf same project/assembly ke andar accessible).
+- **In Java (Package-Private):**
+  - Java mein jab koi modifier nahi likhte, toh use **`default` (package-private)** kehte hain—ye **same package** ki sabhi classes ke liye accessible hota hai, par doosre package ke liye nahi.
+
+---
+
+### Quick Comparison Table
+
+| Access Modifier | Same Class | Child Class (Same Package/Project) | Non-Child Class (Same Package/Project) | Child Class (Different Package/Project) | Anywhere Else (Outside) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`public`** | Yes | Yes | Yes | Yes | Yes |
+| **`protected`** | Yes | Yes | Yes (Java) / No (C#) | Yes | No |
+| **`default` (Java)** | Yes | Yes | Yes | No | No |
+| **`internal` (C#)** | Yes | Yes | Yes | No | No |
+| **`private`** | Yes | No | No | No | No |
+
+---
+
+### Code Example (C# - Trading System)
+
+```csharp
+class BaseTradingAccount
+{
+    // 1. private: Sirf BaseTradingAccount ke andar accessible
+    private string _kycDocumentId = "PAN1234X";
+
+    // 2. protected: BaseTradingAccount aur iski Child classes mein accessible
+    protected decimal BaseBrokerageRate = 20.0m;
+
+    // 3. default (No modifier on member -> C# mein automatic 'private' hota hai)
+    int _internalAuditCount = 0;
+
+    // 4. public: Kahin se bhi accessible
+    public string ClientName { get; set; }
+
+    public void ShowKycStatus()
+    {
+        // Same class mein private aur default members access ho sakte hain
+        _internalAuditCount++;
+        Console.WriteLine($"KYC Verified with ID: {_kycDocumentId}");
+    }
+}
+
+class NRITradingAccount : BaseTradingAccount
+{
+    public void ApplyNriCharges()
+    {
+        // Allowed: 'protected' member child class mein accessible hai
+        decimal nriBrokerage = BaseBrokerageRate + 50.0m;
+
+        // Error: '_kycDocumentId' private hai, child class mein bhi accessible nahi hai
+        // Console.WriteLine(_kycDocumentId);
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        NRITradingAccount acc = new NRITradingAccount();
+
+        // Allowed: 'public' member har jagah accessible hai
+        acc.ClientName = "Amit";
+        acc.ShowKycStatus();
+
+        // Error: 'protected' member unrelated class mein accessible nahi hai
+        // Console.WriteLine(acc.BaseBrokerageRate);
+    }
+}
+```
+
+## Q21: Why should class variables generally be declared private?
+
+OOP mein class variables (fields) ko generally **`private`** declare karna best practice maana jaata hai taaki **Encapsulation** aur **Data Integrity** maintain rahe. Agar variables `public` honge, toh program ka koi bhi hissa unhe bina kisi check ya rule ke directly badal sakta hai.
+
+---
+
+### Top 5 Reasons to Keep Class Variables `private`
+
+1. **Data Validation & Integrity (Galat Data Rokna):**
+   - Agar variable `private` hai, toh bahar ka code use sirf `public` **Setter / Property / Method** ke through hi update kar sakta hai.
+   - Wahan hum validation laga sakte hain (e.g., `quantity > 0` ya `balance >= 0`), jisse invalid ya corrupt data object mein store hone se ruk jaata hai.
+2. **Preventing Accidental or Unauthorized Modification:**
+   - Kuch fields sirf internal logic ke liye hoti hain ya **Read-Only** honi chahiye (jaise `TradeId`, `ExecutedPrice`, `AccountCreatedDate`). `private` rakhne se koi galti se bhi unhe overwrite nahi kar sakta.
+3. **Loose Coupling & Easy Maintenance:**
+   - Jab variables `private` hote hain, toh external classes aapke internal variable names ya data types par depend nahi kartin.
+   - Kal ko agar aap internal variable ka naam ya calculation logic change karte hain (e.g., `decimal` ki jagah custom `Money` struct use karna), toh bahar ki classes ka code break nahi hota—sirf getter/setter update karna padta hai.
+4. **Side-Effects, Logging & Auditing:**
+   - Real-world systems (especially FinTech/Trading) mein jab bhi koi critical value change hoti hai, toh audit log banana, cache clear karna, ya notification bhejna zaroori hota hai. Setter method ke andar ye triggers easily lagaye ja sakte hain.
+5. **Debugging Aasan Hota Hai:**
+   - Agar kisi field mein galat value aa gayi hai aur wo `public` hai, toh poora project search karna padega ki kisne value badli. Agar wo `private` hai, toh sirf uske setter method mein breakpoint lagakar turant bug pakda ja sakta hai.
+
+---
+
+### Code Example (C# - Trading System)
+
+```csharp
+class ClientWallet
+{
+    // Private variable: Koi bhi bahar se directly balance corrupt nahi kar sakta
+    private decimal _balance;
+
+    // Read-only property: Bahar se sirf balance dekh sakte hain
+    public decimal Balance
+    {
+        get { return _balance; }
+    }
+
+    // Controlled method with validation + audit logging
+    public void Withdraw(decimal amount)
+    {
+        if (amount <= 0)
+        {
+            Console.WriteLine("Error: Withdrawal amount 0 se zyada hona chahiye.");
+            return;
+        }
+
+        if (amount > _balance)
+        {
+            Console.WriteLine("Error: Insufficient balance!");
+            return;
+        }
+
+        _balance -= amount;
+        Console.WriteLine($"Audit Log: Rs.{amount} withdrawn. Remaining: Rs.{_balance}");
+    }
+}
+```
+
+## Q22: How does encapsulation improve security, maintainability, and flexibility?
+
+Encapsulation sirf data ko hide karne ka tareeka nahi hai, balki ye ek software design strategy hai jo aapke codebase ko teen major fayde deti hai: **Security**, **Maintainability**, aur **Flexibility**.
+
+---
+
+### 1. Security (Data Integrity & Controlled Access)
+- **Unauthorized Access Rokna:** Sensitive variables ko `private` rakhne se bahar ka koi bhi code unhe directly read ya overwrite nahi kar sakta.
+- **Validation Gatekeeper:** Data sirf `public` methods ya properties (getters/setters) ke through access hota hai, jahan hum business rules aur validation checks laga sakte hain.
+- **Read-Only / Write-Only Control:** Hum decide kar sakte hain ki kaunsa field sirf dekhne ke liye hai (sirf `get`, jaise `TradeId`) aur kaunsa update ho sakta hai.
+- **Trading System Example:** Client apna `AvailableMargin` dekh sakta hai, lekin directly `account.AvailableMargin = 1000000` nahi kar sakta—margin sirf validated `DepositFunds()` ya `PlaceOrder()` method se hi update hoga.
+
+---
+
+### 2. Maintainability (Aasan Debugging & Clean Code)
+- **Single Point of Control:** Jab kisi variable ko change karne ka logic sirf ek setter ya method ke andar hota hai, toh bug dhundhna aur fix karna bahut aasan ho jaata hai.
+- **Modular & Isolated Code:** Har class apne data aur behavior ko khud manage karti hai. Ek class ke andar koi bug aaye toh poora system nahi toot-ta, aur developer ko sirf usi ek class ko check karna padta hai.
+- **Trading System Example:** Agar order quantity galat save ho rahi hai, toh humein poore 50,000 lines ke codebase ko search karne ki zarurat nahi—bas `Order` class ke `Quantity` setter mein breakpoint lagakar check kar sakte hain.
+
+---
+
+### 3. Flexibility (Future Changes Bina Code Break Kiye)
+- **Loose Coupling:** External classes ko aapke internal variables ya data structure se koi matlab nahi hota; wo sirf aapke `public` methods/properties ke signature par depend karti hain.
+- **Internal Implementation Change:** Kal ko agar aapko internal calculation formula ya data type badalna pade, toh aap class ke andar changes kar sakte hain **bina un classes ko tode jo is class ko use kar rahi hain**.
+- **Trading System Example:** Maan lo pehle aap `AvailableBalance` ko ek simple `_cashBalance` variable se return kar rahe the. Baad mein requirement badli ki `AvailableBalance = _cashBalance + _pledgedCollateralMargin` hona chahiye. Encapsulation ki wajah se aap bas `GetAvailableBalance()` method ke andar ka formula badloge, aur frontend/API ka koi bhi code break nahi hoga.
+
+---
+
+### Code Example (C# - Trading System)
+
+```csharp
+class MarginCalculator
+{
+    // Private internal fields (Hidden from outside)
+    private decimal _cashBalance;
+    private decimal _collateralValue;
+
+    public MarginCalculator(decimal cash, decimal collateral)
+    {
+        _cashBalance = cash;
+        _collateralValue = collateral;
+    }
+
+    // FLEXIBILITY: Kal ko formula badal bhi dein, bahar ke callers ko fark nahi padega
+    public decimal GetTotalAvailableMargin()
+    {
+        // Internal logic: 100% cash + 90% collateral (after 10% haircut)
+        return _cashBalance + (_collateralValue * 0.90m);
+    }
+
+    // SECURITY & MAINTAINABILITY: Single controlled entry point with validation
+    public void AddCash(decimal amount)
+    {
+        if (amount <= 0)
+        {
+            Console.WriteLine("Error: Amount positive hona chahiye.");
+            return;
+        }
+        _cashBalance += amount;
+    }
+}
+```
+
+## Encapsulation: Important & Practical Follow-Up Questions
+
+### 1. Getters, Setters & C# Properties
+1. **Getters aur Setters (C# mein Properties `{ get; set; }`) kya hote hain?** Har private variable ke liye blindly getter-setter bana dene se kya Encapsulation break hota hai?
+2. **Read-Only aur Write-Only Properties C# mein kaise banate hain?** Real-world Trading System mein inka use kahan hota hai? *(Hint: `OrderId` read-only hota hai, aur `Password` ya `ApiSecret` write-only ho sakta hai)*
+3. **Auto-Implemented Properties (`public string Symbol { get; set; }`) aur Backing Field Properties (`_symbol`) mein kya difference hai?** Kab kaunsa use karna chahiye?
+
+---
+
+### 2. Deep-Dive & Edge-Case Scenarios (Interview Favorites)
+4. **Agar ek class mein `private List<Order> _orders` hai aur hum `public List<Order> GetOrders() { return _orders; }` return kar dein, toh kya ye Encapsulation break karta hai?** *(Hint: Reference leak! Bahar ka code `GetOrders().Clear()` karke aapki private list khali kar sakta hai—iska solution `IReadOnlyList` ya copy return karna hota hai.)*
+5. **Kya Reflection (C# mein `System.Reflection`) ke through kisi class ke `private` fields ko access ya modify kiya ja sakta hai?** Agar haan, toh phir Encapsulation ko security feature kyun kehte hain?
+6. **C# ke sabhi Access Modifiers (`public`, `private`, `protected`, `internal`, `protected internal`, `private protected`) mein exact difference kya hai?**
+7. **Encapsulation vs Abstraction mein exact difference kya hai?** Dono ek saath kaise kaam karte hain?
+8. **Anemic Domain Model vs Rich Domain Model kya hota hai?** *(Hint: Sirf getters/setters wali data classes vs asli business logic wali encapsulated classes—jaise `account.Balance = account.Balance - 500` vs `account.DeductMargin(500)`)*
+9. **Kya `struct` (Value Type) mein bhi Encapsulation implement ki ja sakti hai?** C# mein `class` aur `struct` ke encapsulation behavior mein kya fark hota hai?
+10. **Immutability (`readonly` fields / `init` accessor in C#) Encapsulation ko aur strong kaise banati hai?** *(e.g., Ek baar `Trade` execute hone ke baad uska object kabhi change na ho sake)*
+
+
+# Section 4: Abstraction (Questions 23–28)
+
+23. What is abstraction?
+24. How can abstraction be implemented using abstract classes?
+25. How can abstraction be implemented using interfaces?
+26. What is the difference between abstraction and encapsulation?
+27. Can we create an object of an abstract class? Why or why not?
+28. What is the difference between an abstract class and a concrete class?
+
+---
+
+# Section 5: Inheritance (Questions 29–37)
+
+29. What is inheritance, and why is it used?
+30. What are the different types of inheritance?
+31. What is single inheritance?
+32. What is multilevel inheritance?
+33. What is hierarchical inheritance?
+34. What is multiple inheritance?
+35. What is hybrid inheritance?
+36. What are the advantages and disadvantages of inheritance?
+37. What is the difference between inheritance and composition?
+
+---
+
+# Section 6: Polymorphism (Questions 38–47)
+
+38. What is polymorphism?
+39. What are the different types of polymorphism?
+40. What is compile-time polymorphism?
+41. What is runtime polymorphism?
+42. What is method overloading?
+43. What is method overriding?
+44. What is the difference between method overloading and overriding?
+45. What is dynamic method dispatch?
+46. What is static binding vs dynamic binding?
+47. What is the difference between early binding and late binding?
+
+---
+
+# Section 7: Advanced OOPs Concepts (Questions 48–55)
+
+48. What is a virtual function?
+49. What is a pure virtual function?
+50. What is a virtual destructor, and why is it important?
+51. What is the diamond problem in inheritance?
+52. How can the diamond problem be resolved?
+53. What is the `this` keyword?
+54. What is the `super` keyword?
+55. What is object slicing?
+
+---
+
+# Section 8: Relationships Between Objects (Questions 56–62)
+
+56. What is association?
+57. What is aggregation?
+58. What is composition?
+59. What is the difference between aggregation and composition?
+60. What is the difference between association and inheritance?
+61. What is dependency between classes?
+62. Explain IS-A and HAS-A relationships with examples.
+
+---
+
+# Section 9: Static, Final & Memory Concepts (Questions 63–69)
+
+63. What is a static variable?
+64. What is a static method?
+65. What is the difference between static and instance members?
+66. What is the `final` keyword?
+67. What is the difference between final, finally, and finalize in Java?
+68. What is the difference between stack and heap memory?
+69. What is object lifecycle and garbage collection?
+
+---
