@@ -1748,3 +1748,654 @@ class EquityOrderProcessor : IOrderProcessor
 - Abstract Class common state aur implementation share karne ke liye useful hai.
 - Interface common contract aur capabilities define karne ke liye useful hai.
 - Modern C# interfaces mein default implementations possible hain, isliye interface ko sirf abstract method declarations tak limited nahi samajhna chahiye.
+
+# Part 2 - Questions on Delegates, Event and Delegates vs Events.
+## 1. What is a Delegate?
+
+### Concept Clear Karo
+
+Delegate C# mein ek **type-safe method reference** hota hai. Iska use kisi method ka reference store karne aur us method ko indirectly call karne ke liye hota hai.
+
+Simple words mein, Delegate ek aisa variable hai jo kisi method ko point kar sakta hai.
+
+**Real-Life Example:**
+
+Suppose tum restaurant mein ho:
+
+- Tum waiter ko order dete ho.
+- Waiter tumhara order chef tak pahunchata hai.
+- Chef food prepare karta hai.
+- Waiter tumhe food deliver karta hai.
+
+Waiter ek mediator ki tarah kaam karta hai. Similarly, Delegate bhi method ko reference karke zarurat padne par execute karwata hai.
+
+### Definition & Real-World Usage
+
+**Definition:**
+
+A delegate is a type-safe reference to a method. It defines the method signature, including its return type and parameters, that the referenced method must follow.
+
+**Simple Hinglish:**
+
+Delegate ek reference type hai jo aise method ka reference hold kar sakta hai jiski signature delegate ke return type aur parameters se match karti ho.
+
+**Important Points:**
+
+- Delegate method ka reference store karta hai, method ka actual code nahi.
+- Delegate type-safe hota hai.
+- Delegate ke through method ko indirectly call kar sakte hain.
+- Ek delegate multiple methods ko reference kar sakta hai (Multicast Delegate).
+- Delegates ka use Events, Callbacks aur asynchronous programming mein hota hai.
+
+### Real-World Backend Project Perspective
+
+Suppose tum E-commerce application develop kar rahe ho. Kisi method ko payment processing complete hone ke baad execute hone wala callback pass karna ho, toh delegate useful ho sakta hai.
+
+For example, payment complete hone par order confirmation method ko callback ke form mein pass kiya ja sakta hai.
+
+---
+
+## 2. How to Create a Delegate?
+
+### Concept Clear Karo
+
+C# mein delegate create karne ke liye `delegate` keyword use hota hai.
+
+**Syntax:**
+
+```csharp
+access_modifier delegate return_type DelegateName(parameters);
+```
+
+### Example
+
+```csharp
+using System;
+
+public delegate void MyDelegate();
+
+class Program
+{
+    static void SayHello()
+    {
+        Console.WriteLine("Hello World!");
+    }
+
+    static void Main()
+    {
+        // Creating delegate instance
+        MyDelegate obj = SayHello;
+
+        // Invoking delegate
+        obj();
+    }
+}
+```
+
+**Output:**
+
+```text
+Hello World!
+```
+
+### Step-by-Step Explanation
+
+1. `public delegate void MyDelegate();`
+   - Humne MyDelegate naam ka delegate create kiya.
+   - Iska return type `void` hai aur koi parameter nahi hai.
+
+2. `static void SayHello()`
+   - Ye normal method hai.
+   - Iski signature delegate ke saath match karti hai.
+
+3. `MyDelegate obj = SayHello;`
+   - Delegate ka instance create kiya.
+   - Ab `obj`, `SayHello` method ko reference karta hai.
+
+4. `obj();`
+   - Delegate invoke hota hai aur `SayHello` method execute hota hai.
+
+### Delegate Signature Example
+
+Delegate aur method ki signature match honi chahiye.
+
+```csharp
+using System;
+
+public delegate int Calculate(int a, int b);
+
+class Program
+{
+    static int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    static void Main()
+    {
+        Calculate obj = Add;
+
+        int result = obj(10, 20);
+
+        Console.WriteLine(result);
+    }
+}
+```
+
+**Output:**
+
+```text
+30
+```
+
+Yahan delegate aur method dono ka return type `int` hai aur parameters `(int, int)` hain, isliye signature match karti hai.
+
+### Real-World Backend Project Perspective
+
+Delegates callbacks, custom validation logic, filtering logic aur methods ko parameters ke form mein pass karne ke kaam aate hain.
+
+C# mein `Action`, `Func` aur `Predicate` built-in generic delegate types hain. Inka use karke har baar custom delegate declare karna zaroori nahi hota.
+
+---
+
+## 3. What is a Multicast Delegate?
+
+### Concept Clear Karo
+
+Multicast Delegate C# ka aisa delegate hota hai jo **ek se zyada methods ko reference kar sakta hai aur unhe ek hi invocation ke through execute kar sakta hai.**
+
+Simple words mein, ek delegate multiple methods ki invocation list maintain kar sakta hai.
+
+**Real-Life Example:**
+
+Suppose tum E-commerce application mein order place karte ho. Order successfully place hone ke baad:
+
+1. Customer ko email notification send karna.
+2. Inventory update karna.
+3. Admin ko notification send karna.
+
+Ek hi delegate invocation ke through ye multiple methods execute karwaye ja sakte hain.
+
+### Definition & Real-World Usage
+
+**Definition:**
+
+A Multicast Delegate is a delegate that holds references to multiple methods and invokes those methods sequentially when the delegate is called.
+
+**Important Points:**
+
+- Multiple methods add karne ke liye `+=` operator use hota hai.
+- Methods remove karne ke liye `-=` operator use hota hai.
+- Methods invocation list ke order mein execute hote hain.
+- `void` return type wale multicast delegates common hain.
+- Agar kisi method se unhandled exception throw hoti hai, toh invocation ruk sakta hai aur baad ke methods execute nahi honge.
+
+### Working of Multicast Delegate
+
+```csharp
+using System;
+
+public delegate void MyDelegate();
+
+class Program
+{
+    static void SendEmail()
+    {
+        Console.WriteLine("Email Sent");
+    }
+
+    static void SendSMS()
+    {
+        Console.WriteLine("SMS Sent");
+    }
+
+    static void UpdateDatabase()
+    {
+        Console.WriteLine("Database Updated");
+    }
+
+    static void Main()
+    {
+        MyDelegate obj = SendEmail;
+
+        obj += SendSMS;
+        obj += UpdateDatabase;
+
+        obj();
+    }
+}
+```
+
+**Output:**
+
+```text
+Email Sent
+SMS Sent
+Database Updated
+```
+
+**Step-by-Step Explanation:**
+
+1. `MyDelegate obj = SendEmail;`
+   - Delegate initially SendEmail method ko reference karta hai.
+
+2. `obj += SendSMS;`
+   - SendSMS method invocation list mein add ho jata hai.
+
+3. `obj += UpdateDatabase;`
+   - UpdateDatabase method bhi invocation list mein add ho jata hai.
+
+4. `obj();`
+   - Delegate invoke hota hai aur list ke methods sequentially execute hote hain.
+
+**Invocation List:**
+
+```text
+MyDelegate
+    |
+    |---- SendEmail()
+    |
+    |---- SendSMS()
+    |
+    |---- UpdateDatabase()
+```
+
+### How to Remove a Method?
+
+```csharp
+using System;
+
+public delegate void MyDelegate();
+
+class Program
+{
+    static void Method1()
+    {
+        Console.WriteLine("Method 1");
+    }
+
+    static void Method2()
+    {
+        Console.WriteLine("Method 2");
+    }
+
+    static void Method3()
+    {
+        Console.WriteLine("Method 3");
+    }
+
+    static void Main()
+    {
+        MyDelegate obj = Method1;
+
+        obj += Method2;
+        obj += Method3;
+
+        // Removing Method2
+        obj -= Method2;
+
+        obj();
+    }
+}
+```
+
+**Output:**
+
+```text
+Method 1
+Method 3
+```
+
+### Important Interview Points
+
+**Q1. Can a Multicast Delegate hold multiple methods?**
+
+Yes, a Multicast Delegate multiple methods ko apni invocation list mein hold kar sakta hai.
+
+**Q2. Which operators add and remove methods?**
+
+- `+=` : Adds a method.
+- `-=` : Removes a method.
+
+**Q3. Can a Multicast Delegate have a return type?**
+
+Yes. Lekin multiple methods return values provide karein, toh normal invocation mein caller ko last executed method ka return value milta hai. Previous return values available nahi rehte.
+
+**Q4. Where are Multicast Delegates used?**
+
+- Event handling.
+- Callback mechanisms.
+- Multiple notification handlers.
+- Multiple methods execute karne ke liye.
+
+---
+
+## 4. What is an Event?
+
+### Concept Clear Karo
+
+Event C# ka ek mechanism hai jo kisi particular action ya occurrence ke hone par doosre objects ko notify karne ki facility provide karta hai.
+
+Simple words mein, Event ka matlab hai kisi action ke hone par interested objects ko inform karna.
+
+**Real-Life Example:**
+
+Suppose tum ek YouTube channel subscribe karte ho.
+
+- Creator ek new video upload karta hai.
+- YouTube system subscribers ko identify karta hai.
+- Subscribers ko notification send kar di jaati hai.
+
+Yahan:
+
+- New video upload hona = Event.
+- Subscribers = Event Subscribers.
+- Notification receive karna = Event Handler.
+
+### Definition & Real-World Usage
+
+**Definition:**
+
+An Event is a mechanism in C# that allows an object to notify other objects when something important happens.
+
+**Simple Hinglish:**
+
+Event ek notification mechanism hai jo ek object ko doosre objects ko inform karne ki permission deta hai jab koi particular action perform hota hai.
+
+**Important Points:**
+
+- Events internally Delegates par based hote hain.
+- Multiple methods ek hi event ko subscribe kar sakte hain.
+- Event ko `event` keyword se declare kiya jata hai.
+- Event ko normally declaring class ke andar se raise kiya jata hai.
+- Other classes event ko subscribe aur unsubscribe kar sakti hain.
+
+### Real-World Backend Project Perspective
+
+Suppose tum E-commerce application develop kar rahe ho. Jab customer successfully order place karta hai, toh `OrderPlaced` event raise ho sakta hai.
+
+Interested components is event ko subscribe kar sakte hain:
+
+1. Email Notification Handler.
+2. Inventory Handler.
+3. Admin Notification Handler.
+4. Order Confirmation Handler.
+
+Isse publisher ko har subscriber ki implementation details jaanne ki zarurat nahi hoti aur coupling kam karne mein help milti hai.
+
+---
+
+## 5. How to Create an Event?
+
+### Concept Clear Karo
+
+C# mein Event create karne ke liye `event` keyword use hota hai. Event declare karne ke liye delegate type ki zarurat hoti hai.
+
+**Syntax:**
+
+```csharp
+public event DelegateName EventName;
+```
+
+### Working of Event
+
+Event implement karne ke liye generally ye steps hote hain:
+
+1. Delegate declare karna.
+2. Event declare karna.
+3. Event subscribe karna.
+4. Event raise karna.
+
+### C# Example
+
+```csharp
+using System;
+
+// 1. Delegate Declaration
+public delegate void OrderHandler();
+
+// Publisher Class
+class Order
+{
+    // 2. Event Declaration
+    public event OrderHandler OrderPlaced;
+
+    public void PlaceOrder()
+    {
+        Console.WriteLine("Order Placed Successfully!");
+
+        // 4. Event Raise
+        OrderPlaced?.Invoke();
+    }
+}
+
+// Subscriber Class
+class Notification
+{
+    public void SendEmail()
+    {
+        Console.WriteLine("Email Notification Sent!");
+    }
+
+    public void SendSMS()
+    {
+        Console.WriteLine("SMS Notification Sent!");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Order order = new Order();
+
+        Notification notification = new Notification();
+
+        // 3. Event Subscription
+        order.OrderPlaced += notification.SendEmail;
+        order.OrderPlaced += notification.SendSMS;
+
+        // Raising Event
+        order.PlaceOrder();
+    }
+}
+```
+
+**Output:**
+
+```text
+Order Placed Successfully!
+Email Notification Sent!
+SMS Notification Sent!
+```
+
+### Step-by-Step Explanation
+
+**Step 1: Delegate Declaration**
+
+```csharp
+public delegate void OrderHandler();
+```
+
+Ye define karta hai ki event ko subscribe karne wale methods ki signature kya honi chahiye.
+
+**Step 2: Event Declaration**
+
+```csharp
+public event OrderHandler OrderPlaced;
+```
+
+`event` keyword se OrderPlaced event declare kiya gaya hai. Ye OrderHandler delegate ko use karta hai.
+
+**Step 3: Event Subscription**
+
+```csharp
+order.OrderPlaced += notification.SendEmail;
+order.OrderPlaced += notification.SendSMS;
+```
+
+SendEmail aur SendSMS methods ko event ke saath subscribe kar diya.
+
+**Step 4: Event Raise**
+
+```csharp
+OrderPlaced?.Invoke();
+```
+
+- `?.` null-conditional operator hai.
+- Agar event ke subscribers hain, toh unke methods invoke honge.
+- Agar koi subscriber nahi hai, toh invocation safely skip ho jayega.
+
+### Real-World Backend Project Perspective
+
+| Scenario | Event Example |
+|---|---|
+| E-commerce | OrderPlaced |
+| Payment System | PaymentCompleted |
+| Authentication | UserLoggedIn |
+| Notification System | NotificationCreated |
+| File Processing | FileUploaded |
+
+**Important Note:**
+
+Large backend applications mein Domain Events ka use bhi hota hai. Example: `OrderPlaced` Domain Event ke response mein different handlers email notification aur inventory update jaise operations perform kar sakte hain.
+
+C# in-process events aur distributed messaging (jaise message broker) alag mechanisms hain. Distributed backend systems mein reliable cross-service communication ke liye message brokers use kiye ja sakte hain.
+
+---
+
+## 6. Delegate vs Events
+
+### Concept Clear Karo
+
+Delegate aur Event dono C# mein ek-doosre se related hain, lekin dono ka purpose different hai.
+
+**Delegate:**
+
+Delegate ek type-safe method reference hota hai jo methods ko reference aur invoke kar sakta hai.
+
+**Event:**
+
+Event ek notification mechanism hai jo kisi particular action ke hone par subscribed methods ko notify karta hai.
+
+**Real-Life Example:**
+
+Suppose ek school mein principal announcement karta hai.
+
+- Delegate = Method reference ka mechanism.
+- Event = Announcement hone ki notification.
+- Subscribers = Teachers aur Students jo announcement receive karte hain.
+
+### Difference Between Delegate and Event
+
+| Delegate | Event |
+|---|---|
+| Delegate method ka reference hold karta hai. | Event notification mechanism provide karta hai. |
+| Delegate ko `delegate` keyword se declare karte hain. | Event ko `event` keyword se declare karte hain. |
+| Delegate ko uske accessible scope mein directly invoke kiya ja sakta hai. | Event ko normally sirf declaring class ke andar se raise kiya ja sakta hai. |
+| Delegate variable ko `=` se reassign kiya ja sakta hai. | External subscribers event ko `+=` aur `-=` se subscribe/unsubscribe kar sakte hain. |
+| Delegate callbacks aur methods ko parameters mein pass karne ke liye useful hai. | Event objects ko notify karne ke liye useful hai. |
+| Delegate par direct invocation aur assignment ki flexibility hoti hai. | Event controlled subscription aur encapsulation provide karta hai. |
+| Delegate independently use ho sakta hai. | Event internally delegate type ka use karta hai. |
+
+### Why Do We Need Events If We Already Have Delegates?
+
+Suppose hum ek class mein public delegate field declare karte hain:
+
+```csharp
+public delegate void MyDelegate();
+
+public MyDelegate MyMethod;
+```
+
+Ab external class is delegate ko directly invoke kar sakti hai:
+
+```csharp
+obj.MyMethod?.Invoke();
+```
+
+External class delegate ko overwrite bhi kar sakti hai:
+
+```csharp
+obj.MyMethod = null;
+```
+
+**Problem:**
+
+External classes ko delegate par complete control mil jaata hai. Isse unwanted invocation ya existing subscribers overwrite hone ka risk hota hai.
+
+**Solution: Events**
+
+```csharp
+public delegate void MyDelegate();
+
+public event MyDelegate MyEvent;
+```
+
+Ab external classes event ko subscribe aur unsubscribe kar sakti hain:
+
+```csharp
+obj.MyEvent += MyMethod;
+obj.MyEvent -= MyMethod;
+```
+
+Lekin external classes normally event ko directly invoke ya overwrite nahi kar sakti. Event ko raise karne ka control declaring class ke paas rehta hai.
+
+Isliye Events, Delegates ke upar additional encapsulation aur controlled subscription provide karte hain.
+
+### Real-World Backend Project Perspective
+
+Suppose tum ek Banking Application develop kar rahe ho.
+
+Jab customer money transfer karta hai, toh `MoneyTransferred` event raise ho sakta hai.
+
+Is event ko multiple components subscribe kar sakte hain:
+
+1. Notification Service - Customer ko SMS send karegi.
+2. Email Service - Customer ko email send karegi.
+3. Audit Service - Transaction ka record maintain karegi.
+4. Reporting Service - Transaction report update karegi.
+
+Money Transfer component ko har subscriber ki implementation details jaanne ki zarurat nahi hoti.
+
+Isse coupling reduce hoti hai aur application maintainable banti hai.
+
+### Important Interview Points
+
+**Q1. Can multiple methods subscribe to a single event?**
+
+Yes, multiple methods ek hi event ko subscribe kar sakte hain.
+
+**Q2. Can we invoke an event outside its declaring class?**
+
+Normally no. Event ko sirf declaring type ke andar se raise kiya ja sakta hai.
+
+**Q3. Are Events based on Delegates?**
+
+Yes, Events internally Delegates ka use karte hain.
+
+**Q4. Why are Events preferred over public Delegates for notifications?**
+
+Events encapsulation provide karte hain aur external classes ko direct invocation aur reassignment se prevent karte hain.
+
+**Q5. Where are Events used in real-world projects?**
+
+- Notification Systems.
+- Payment Processing.
+- Order Management.
+- User Authentication.
+- Domain Event Handling.
+
+**Important Interview Conclusion:**
+
+Delegate ek mechanism hai jo methods ko reference aur invoke karta hai, jabki Event ek controlled notification mechanism hai jo Delegates par based hota hai.
+
+**Remember:**
+
+- Delegate = Method Reference.
+- Event = Notification Mechanism.
+- Event internally Delegate ka use karta hai.
+- Events encapsulation provide karte hain.
+- Events mein multiple subscribers ho sakte hain.
+
+# Part 3 
