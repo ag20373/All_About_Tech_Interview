@@ -4599,3 +4599,533 @@ Trading System mein different Order Types ke liye Abstract Class use karenge, ky
 
 Lekin Margin Calculator, Payment Processor aur Notification Service ke liye Interfaces use karenge, kyuki ye different classes ko common capabilities provide karne ka contract dete hain.
 
+# Part 7 – Questions Around Constructors & Parent-Child Constructors
+
+## 1. Why Do We Need Constructors?
+
+### Concept
+
+Constructor ka main purpose hota hai **object create hote hi uski initial state set karna.**
+
+Jab bhi hum `new` keyword se class ka object create karte hain, constructor automatically call hota hai.
+
+Constructor help karta hai:
+- Instance variables ko initialize karne mein.
+- Default values set karne mein.
+- Required data assign karne mein.
+- Object ko valid state mein initialize karne mein.
+- Initial validation aur setup perform karne mein.
+
+### Real-Life Example: Trading Application
+
+Suppose ek customer trading application mein apna account open karta hai.
+
+Backend API se customer ki information receive hoti hai:
+
+- Name
+- Age
+- Location
+- Country
+
+Backend ek new customer object create karta hai.
+
+```csharp
+ObjMember newUser = new ObjMember();
+```
+
+Yeh default constructor call karega.
+
+Alternatively:
+
+```csharp
+ObjMember newUser = new ObjMember(
+    "Amit",
+    28,
+    "Jammu",
+    "India"
+);
+```
+
+Yeh parameterized constructor call karega.
+
+### Example Code
+
+```csharp
+class ObjMember
+{
+    public string Name;
+    public int Age;
+    public string Location;
+    public string Country;
+
+    public decimal Capital = 0;
+    public bool VipClient = false;
+
+    // Default Constructor
+    public ObjMember()
+    {
+        Console.WriteLine("Default Constructor Called");
+    }
+
+    // Parameterized Constructor
+    public ObjMember(string name, int age,
+                     string location, string country)
+    {
+        Name = name;
+        Age = age;
+        Location = location;
+        Country = country;
+    }
+}
+```
+
+### Types of Constructors
+
+**1. Default Constructor**
+
+- A constructor without parameters.
+- If we don't define any instance constructor, the compiler automatically provides a parameterless constructor.
+- If we define our own constructor, the compiler does not automatically provide another default constructor.
+
+```csharp
+class Account
+{
+    public Account()
+    {
+        Console.WriteLine("Default Constructor");
+    }
+}
+```
+
+**2. Parameterized Constructor**
+
+- Accepts parameters.
+- Used to initialize an object with user-provided values.
+
+```csharp
+class Account
+{
+    public string Name;
+
+    public Account(string name)
+    {
+        Name = name;
+    }
+}
+```
+
+**3. Private Constructor**
+
+- A constructor declared with the private access modifier.
+- Prevents code outside the class from directly creating an instance using that constructor.
+- Commonly used in Singleton and utility class patterns.
+
+```csharp
+class Database
+{
+    private Database()
+    {
+        Console.WriteLine("Private Constructor");
+    }
+}
+```
+
+**4. Copy Constructor**
+
+- A constructor that accepts an existing object of the same class.
+- Used to create a new object by copying values from an existing object.
+- C# does not automatically generate copy constructors; we define them ourselves.
+
+```csharp
+class Account
+{
+    public string Name;
+    public decimal Balance;
+
+    public Account(string name, decimal balance)
+    {
+        Name = name;
+        Balance = balance;
+    }
+
+    // Copy Constructor
+    public Account(Account oldAccount)
+    {
+        Name = oldAccount.Name;
+        Balance = oldAccount.Balance;
+    }
+}
+```
+
+Usage:
+
+```csharp
+Account account1 = new Account("Amit", 50000);
+
+Account account2 = new Account(account1);
+```
+
+Now account2 has the copied values of account1, but it is a separate object.
+
+---
+
+## 2. In Parent-Child Classes, Which Constructor Fires First?
+
+### Concept
+
+Jab inheritance hoti hai, aur hum child class ka object create karte hain, toh **parent class ka instance constructor pehle execute hota hai, phir child class ka constructor execute hota hai.**
+
+Reason:
+
+Child class parent class ke members inherit karti hai.
+
+Isliye parent class ka initialization complete hona zaroori hai before child class initialization proceeds.
+
+### Example
+
+```csharp
+class Parent
+{
+    public Parent()
+    {
+        Console.WriteLine("Parent Constructor");
+    }
+}
+
+class Child : Parent
+{
+    public Child()
+    {
+        Console.WriteLine("Child Constructor");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Child obj = new Child();
+    }
+}
+```
+
+### Output
+
+```text
+Parent Constructor
+Child Constructor
+```
+
+### Execution Flow
+
+```text
+new Child()
+     |
+     v
+Parent Constructor
+     |
+     v
+Child Constructor
+```
+
+### Interview Answer
+
+Whenever we create an object of a child class, the parent class constructor executes first, followed by the child class constructor.
+
+This happens because the child object contains the inherited parent-class portion, which must be initialized first.
+
+---
+
+## 3. How Are Initializers Executed?
+
+### Concept
+
+Initializer ka purpose hota hai constructor execute hone se pehle fields ko initial values assign karna.
+
+C# mein instance field initializers execute hote hain before the base class instance constructor executes.
+
+### Example
+
+```csharp
+class Parent
+{
+    int a = 10;
+
+    public Parent()
+    {
+        Console.WriteLine("Parent Constructor");
+    }
+}
+
+class Child : Parent
+{
+    int b = 20;
+
+    public Child()
+    {
+        Console.WriteLine("Child Constructor");
+    }
+}
+```
+
+### Execution Order
+
+```text
+1. Child field initializers execute
+2. Parent field initializers execute
+3. Parent constructor executes
+4. Child constructor executes
+```
+
+### Output
+
+```text
+Parent Constructor
+Child Constructor
+```
+
+Note: Field initializers don't automatically print anything. They initialize fields before constructor bodies execute.
+
+### Important Interview Point
+
+Instance field initializers execute in textual order within their respective class.
+
+The child class field initializers execute before the parent constructor body, but after the child constructor's base-constructor arguments have been evaluated.
+
+---
+
+## 4. How Are Static Constructors Executed in Parent-Child Classes?
+
+### Concept
+
+Static constructors are different from normal constructors.
+
+- Static constructor belongs to the class, not an object.
+- It executes only once per type, per application domain.
+- It cannot have parameters.
+- It cannot have an access modifier.
+- It is used to initialize static fields.
+
+### Example
+
+```csharp
+class Parent
+{
+    static Parent()
+    {
+        Console.WriteLine("Parent Static Constructor");
+    }
+
+    public Parent()
+    {
+        Console.WriteLine("Parent Instance Constructor");
+    }
+}
+
+class Child : Parent
+{
+    static Child()
+    {
+        Console.WriteLine("Child Static Constructor");
+    }
+
+    public Child()
+    {
+        Console.WriteLine("Child Instance Constructor");
+    }
+}
+```
+
+### Execution
+
+```csharp
+Child obj = new Child();
+```
+
+### Output
+
+```text
+Parent Static Constructor
+Child Static Constructor
+Parent Instance Constructor
+Child Instance Constructor
+```
+
+### Explanation
+
+When the Child type is initialized, its base type Parent must also be initialized first.
+
+Therefore:
+
+1. Parent static constructor.
+2. Child static constructor.
+3. Parent instance constructor.
+4. Child instance constructor.
+
+Static constructors execute once, whereas instance constructors execute whenever a new object is created.
+
+---
+
+## 5. When Does a Static Constructor Fire?
+
+### Concept
+
+Static constructor automatically execute hota hai when the runtime initializes a type.
+
+Commonly, this happens before:
+
+1. The first instance of that type is created.
+2. A static member of that type is accessed.
+
+### Example 1: Object Creation
+
+```csharp
+class Trading
+{
+    static Trading()
+    {
+        Console.WriteLine("Static Constructor");
+    }
+
+    public Trading()
+    {
+        Console.WriteLine("Instance Constructor");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Trading obj = new Trading();
+        Trading obj2 = new Trading();
+    }
+}
+```
+
+### Output
+
+```text
+Static Constructor
+Instance Constructor
+Instance Constructor
+```
+
+Notice:
+
+Static constructor executes only once, but instance constructor executes twice.
+
+### Example 2: Static Member Access
+
+```csharp
+class Trading
+{
+    public static int Capital = 50000;
+
+    static Trading()
+    {
+        Console.WriteLine("Static Constructor Called");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine(Trading.Capital);
+    }
+}
+```
+
+### Output
+
+```text
+Static Constructor Called
+50000
+```
+
+### Important Interview Points
+
+- Static constructor is called automatically by CLR.
+- It executes only once per type.
+- It cannot be called manually.
+- It cannot accept parameters.
+- It cannot have access modifiers.
+- It cannot be overloaded.
+- It executes before the first instance creation or qualifying static member access.
+- Static constructors are not inherited.
+- If a static constructor throws an exception, the type initialization fails and the type generally cannot be used successfully afterward.
+
+---
+
+## Quick Revision – Constructor Execution Order
+
+### Normal Parent-Child Object Creation
+
+```text
+Child Object Creation
+        |
+        v
+Child Field Initializers
+        |
+        v
+Parent Field Initializers
+        |
+        v
+Parent Constructor
+        |
+        v
+Child Constructor
+```
+
+### Static + Instance Constructors
+
+```text
+First Child Type Initialization
+        |
+        v
+Parent Static Constructor
+        |
+        v
+Child Static Constructor
+        |
+        v
+Child Object Initialization
+        |
+        v
+Child Field Initializers
+        |
+        v
+Parent Field Initializers
+        |
+        v
+Parent Instance Constructor
+        |
+        v
+Child Instance Constructor
+```
+
+*Note: The static and instance initialization rules above describe the usual case where the child type is initialized as part of creating its first instance, without explicit static-constructor timing changes.*
+
+## Most Important Interview Questions
+
+1. Why do we need constructors?
+2. What is the difference between constructor and method?
+3. Can constructors be overloaded?
+4. Can constructors be inherited?
+5. Can a constructor be private?
+6. What is a copy constructor?
+7. What happens if we don't create a constructor?
+8. What is constructor chaining?
+9. What is the use of `this()`?
+10. What is the use of `base()`?
+11. Which constructor executes first in inheritance?
+12. What is the difference between static and instance constructors?
+13. When does a static constructor execute?
+14. Can we call a static constructor manually?
+15. Can a static constructor be overloaded?
+16. Can a static constructor have parameters?
+17. Do static constructors participate in inheritance?
+18. What happens if a static constructor throws an exception?
+19. What is the execution order of field initializers and constructors?
+20. What happens when both parent and child have static constructors?
