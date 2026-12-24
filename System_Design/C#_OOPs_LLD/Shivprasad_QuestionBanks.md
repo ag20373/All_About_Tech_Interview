@@ -2398,7 +2398,7 @@ Delegate ek mechanism hai jo methods ko reference aur invoke karta hai, jabki Ev
 - Events encapsulation provide karte hain.
 - Events mein multiple subscribers ho sakte hain.
 
-# Part 3 -- OOP, Abstraction, Encapsulation, Inheritance, Overriding & Overloading
+# Part 3 - OOP, Abstraction, Encapsulation, Inheritance, Overriding & Overloading
 
 > **Note:** These notes use **C++ examples**, because `virtual`,
 > abstract classes, and function overriding are commonly discussed in
@@ -5546,3 +5546,237 @@ Child Instance Constructor
 - Parent type initialization happens before child type initialization.
 
 ---
+
+
+
+# Part 8 – Questions Around Shadowing, Sealed, Nested Classes and Partial Classes
+
+## 1. What is Shadowing?
+
+### Concept
+
+- Shadowing ko **Member Hiding** bhi bola jata hai.
+- Shadowing mein child class, parent class ke member ko hide kar deti hai.
+- Parent class ke paas variables, properties aur methods ho sakte hain.
+- Jab child class, parent class se inherit hoti hai aur same name se apna member declare karti hai, toh child class ka member parent class ke member ko hide kar deta hai.
+- Is process ko **Shadowing ya Member Hiding** kehte hain.
+
+### Use Case
+
+- Suppose tumhare paas ek Trading System hai.
+- Is system mein har type ke user ke liye ek common base class hai, jiska naam `User` hai.
+- Is `User` base class mein ek field hai `Brokerage`, jiski default value `1%` hai.
+- Is base class se 4 child classes derived hain.
+- Sabhi child classes common `Brokerage` field ko use karti hain.
+- But ek child class hai `VIPUser`, jahan brokerage `0.1%` set karni hai.
+- Toh VIP users ke case mein hum child class mein same name ka member declare karke parent class ke member ko hide kar sakte hain.
+- Is tarah VIP users ke liye brokerage ki default value `0.1%` ho jayegi.
+
+### Important Points
+
+1. Member Hiding ke liye hum child class mein `new` keyword ka use karte hain.
+
+```csharp
+public new int Capital = 50000;
+```
+
+2. Parent class ke hidden member ko access karne ke liye hum parent class ka reference use kar sakte hain.
+
+```csharp
+((ParentClass)childObj).Capital;
+```
+
+---
+
+## 2. Explain Method Hiding?
+
+### Concept
+
+- Method Hiding, Shadowing ka hi ek part hai.
+- Jab child class, parent class ke method ke same name se apna method declare karti hai, toh child class ka method parent class ke method ko hide kar deta hai.
+- Method Hiding perform karne ke liye hum `new` keyword ka use karte hain.
+
+### Important Points
+
+1. Agar object ko child class reference se access karte hain, toh child class ka method call hota hai.
+2. Agar object ko parent class reference se access karte hain, toh parent class ka method call hota hai.
+3. Method Hiding reference type par depend karti hai, actual object type par nahi.
+4. Method Hiding runtime polymorphism support nahi karti.
+
+---
+
+## 3. Shadowing vs Overriding?
+
+### Shadowing
+
+- Shadowing mein `new` keyword ka use hota hai.
+- Child class, parent class ke member ko hide karti hai.
+- Ismein runtime polymorphism nahi hota.
+- Parent class ka hidden member accessible rehta hai.
+- Method call reference type ke according decide hota hai.
+
+### Overriding
+
+- Overriding mein child class ke andar `override` keyword ka use hota hai.
+- Child class, parent class ke virtual method ki implementation ko replace karti hai.
+- Ismein runtime polymorphism hota hai.
+- Parent class ki implementation ko `base` keyword se access kar sakte hain.
+- Method call actual object type ke according runtime par decide hota hai.
+
+---
+
+## 4. When Do We Need Shadowing?
+
+- Shadowing ki help se hum parent class ke kisi member ko child class mein hide karke uska different implementation ya value provide kar sakte hain.
+- Suppose tumhare paas ek Trading System hai.
+- Is system mein jitne bhi types ke users hain, sabhi ke liye default brokerage `1%` hai.
+- Ye common brokerage value parent `User` class mein define hai.
+- But ek special child class hai `VIPUser`, jahan brokerage `0.1%` hai.
+- Toh hum `VIPUser` class mein `new` keyword ka use karke parent class ke member ko hide kar sakte hain.
+- Is case mein humein sirf usi child class mein Shadowing implement karni hai jahan different requirement hai.
+
+### Why Not Use Overriding?
+
+- Agar hum `virtual` aur `override` ka use karte hain, toh humein un child classes mein method override karna padega jahan different implementation required hai.
+- Lekin Shadowing mein hum sirf required child class mein `new` keyword ka use karke parent member ko hide kar sakte hain.
+- Isliye jab humein parent member ko hide karna ho aur runtime polymorphism ki requirement na ho, tab Shadowing useful ho sakti hai.
+
+---
+
+## 5. Explain Sealed Classes. Can We Create an Instance of a Sealed Class?
+
+### Concept
+
+- Sealed Class ka main purpose inheritance ko prevent karna hota hai.
+- Koi bhi doosri class sealed class ko inherit nahi kar sakti.
+- Lekin hum sealed class ka object create kar sakte hain.
+- Sealed class ke andar methods, properties, fields aur constructors define kar sakte hain.
+- Sealed class declare karne ke liye hum `sealed` keyword ka use karte hain.
+
+### Example
+
+- Suppose hum ek Trading System develop kar rahe hain.
+- Humein ek `BrokerageCalculator` class create karni hai.
+- Hum nahi chahte ki future mein koi child class is Brokerage Calculator ko inherit karke uske existing behaviour ko change kare.
+- Toh hum `BrokerageCalculator` class ko `sealed` declare kar sakte hain.
+- Isse koi bhi class isko inherit nahi kar payegi.
+
+### Important Points
+
+1. We cannot inherit a sealed class.
+2. We can create an instance of a sealed class.
+3. We can seal a method using the `sealed` keyword, but only when overriding an inherited virtual method.
+4. A sealed class cannot declare new virtual methods for further overriding.
+5. A sealed class can have constructors.
+6. A sealed class can contain static and non-static members.
+
+---
+
+## 6. What Are Nested Classes and When Do We Use Them? Can Nested Classes Access Outer Class Variables? Can We Have Public and Protected Access Modifiers in Nested Classes?
+
+### Concept
+
+- Nested Class ka matlab hota hai ek class ke andar doosri class declare karna.
+- Matlab hum ek Outer Class create karte hain aur uske andar ek Inner Class (Nested Class) define kar dete hain.
+- Nested Classes ka use tab karte hain jab ek class ki functionality doosri class se closely related hoti hai.
+- Iski help se hum related classes ko logically ek jagah group kar sakte hain.
+- Isse code organization aur maintainability improve hoti hai.
+
+### Example
+
+- Suppose tumhare paas ek Trading System hai.
+- Is system mein ek `User` class hai.
+- Is `User` class ke andar hum different nested classes define kar sakte hain, jaise:
+  - `KYC` Class
+  - `Banking` Class
+  - `UserSettings` Class
+  - `Margin` Class
+- Is tarah hum user se related functionality ko ek single outer class ke andar logically group kar sakte hain.
+- Future mein agar koi issue aata hai, toh related functionality ko identify aur debug karna easier ho jata hai.
+
+### Can Nested Classes Access Outer Class Variables?
+
+**Yes.**
+
+- Nested class outer class ke members ko access kar sakti hai, including private, public, protected aur internal members, subject to normal accessibility rules.
+- Lekin nested class ko outer class ka object automatically nahi milta.
+- Agar humein outer class ke non-static variables ya methods access karne hain, toh outer class ka object reference required hota hai.
+- Nested class outer class ke private members ko bhi access kar sakti hai.
+
+### Can We Have Public and Protected Access Modifiers in Nested Classes?
+
+**Yes.**
+
+- Hum nested class ke saath `public`, `private`, `protected` aur `internal` jaise access modifiers use kar sakte hain.
+- Nested class ki accessibility uske declared access modifier par depend karti hai.
+- Nested classes ke apne access modifiers ho sakte hain, just like other class members.
+
+---
+
+## 7. Explain Partial Classes? In What Scenarios Do We Use Partial Classes?
+
+### Concept
+
+- Partial Class ka matlab hota hai ek hi class ki definition ko multiple files ya parts mein divide karna.
+- Hum ek class ke different parts ko separate files mein likh sakte hain.
+- Iske liye hum `partial` keyword ka use karte hain.
+- Compile time par compiler in sabhi parts ko combine karke ek single class bana deta hai.
+- Sabhi parts ka class name same hona chahiye aur unhe same namespace aur assembly mein belong karna chahiye.
+
+### Example
+
+Suppose humare paas ek class hai `User`.
+
+Hum complete class ko ek hi file mein likhne ke bajaye multiple files mein divide kar sakte hain:
+
+- `User.cs` – Common user information contain karegi.
+- `User.KYC.cs` – KYC-related functionality contain karegi.
+- `User.Banking.cs` – Banking-related functionality contain karegi.
+- `User.Settings.cs` – User settings contain karegi.
+
+Ye sabhi files milkar ek hi `User` class represent karti hain.
+
+### In What Scenarios Do We Use Partial Classes?
+
+1. **WinForms Applications**
+   - Windows Forms applications mein partial classes ka use commonly hota hai.
+   - Ismein automatically generated Designer Code aur developer-written code ko separate files mein maintain kiya jata hai.
+
+2. **Large Classes**
+   - Jab kisi class ke andar bahut zyada lines of code hoti hain, toh hum usko multiple files mein divide kar sakte hain.
+   - Isse code organization aur readability improve hoti hai.
+
+3. **Team Development**
+   - Multiple developers same class ke different parts par separate files mein work kar sakte hain.
+   - Isse team development easier ho jata hai.
+
+4. **Auto-Generated Code**
+   - Jab tools automatically code generate karte hain, toh Partial Classes ki help se hum apna custom code separate file mein likh sakte hain.
+   - Isse generated code ko directly modify karne ki need nahi hoti.
+   - Future mein code regenerate hone par bhi custom code safe rehta hai.
+
+---
+
+# Part 9 - Questions Around SOLID principles , Dependency injection (DI) and IOC
+## 1 :- What is SOLID ?
+
+
+## 2 :- What is the full form of SOLID ?
+## 3 :- What is the goal of SOLID ?
+## 4 :- Explain SRP with A example ?
+## 5 :- What is the benefit of SRP ?
+## 6 :- Explain OCP with a example ?
+## 7 :- What is the  benefit of OCP ?
+## 8 :- Can you explain LISKOV Principle and it's violation?
+## 9 :- How can we fix LISKOV Problem ?
+## 10 :- Explain Interface Segregation Principle ?
+## 11 :- Is there a connection between LISKOV and ISP ?
+## 12 :- Define dependency inversion ?
+## 13 :- What is higher level module and lower level module ?
+## 14 :- How does dependency inversion benefit, show with an example ?
+## 15 :- Will only Dependency inversion solve decoupling problem ?
+## 16 :- Why do developers  move object creation outside high lever module ?
+## 17 :- Explain IOC ( Inversion of Control) ?
+## 19 :- Explain Dependency Injection with an example ?
+## 20 :- Is SOLID, IOC and DI design pattern or Principle?
+## 21 :- Is only SOLID Enough for good code/ architecture ?
